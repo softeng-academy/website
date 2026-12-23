@@ -10,14 +10,14 @@
     prize, and the material.  */
 
 import { Image }        from "astro:assets"
-import BaseLayout       from "../layouts/BaseLayout.astro"
-import Banner           from "../components/Section-Banner.astro"
-import SectionDidactics from "../components/Section-Didactics.astro"
-import SectionStudio    from "../components/Section-Studio.astro"
-import T                from "../components/Widget-Lang.astro"
-import { navItem }      from "../data/nav.ts"
-import { useLang }      from "../data/i18n.ts"
-import imgThinking      from "../assets/thinking.jpg"
+import BaseLayout       from "../../layouts/BaseLayout.astro"
+import Banner           from "../../components/Section-Banner.astro"
+import SectionDidactics from "../../components/Section-Didactics.astro"
+import SectionStudio    from "../../components/Section-Studio.astro"
+import T                from "../../components/Widget-Lang.astro"
+import { navItem }      from "../../data/nav.ts"
+import { useLang }      from "../../data/i18n.ts"
+import imgThinking      from "../../assets/thinking.jpg"
 
 const { lang, t } = useLang(Astro)
 const page        = navItem(lang, "/didaktik/")

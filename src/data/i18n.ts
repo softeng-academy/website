@@ -4,9 +4,9 @@
 **  Licensed under Apache 2.0 <https://spdx.org/licenses/Apache-2.0>
 */
 
-/*  the two languages of the site: German is the default one, served from
-    the root, and English is served below "/en/" under route paths of its
-    own. The German route paths double as the canonical page keys.  */
+/*  the two languages of the site: German is served below "/de/" and English
+    below "/en/", each under route paths of its own. The German route paths,
+    without their "/de" prefix, double as the canonical page keys.  */
 
 export const langs = [ "de", "en" ] as const
 export type Lang   = typeof langs[number]
@@ -17,43 +17,41 @@ export type L10n<T = string> = Record<Lang, T>
 /*  the name of each language, in the language itself  */
 export const langNames: L10n = { de: "Deutsch", en: "English" }
 
-/*  the English route path of each German one  */
-const routes: Record<string, string> = {
-    "/":             "/en/",
-    "/lehre/":       "/en/teaching/",
-    "/methodik/":    "/en/methodology/",
-    "/didaktik/":    "/en/didactics/",
-    "/vorlesung/":   "/en/lecture/",
-    "/technologie/": "/en/technology/",
-    "/akademie/":    "/en/academy/",
-    "/impressum/":   "/en/imprint/",
-    "/datenschutz/": "/en/privacy/"
+/*  the route path of each page key in each language  */
+const routes: Record<string, L10n> = {
+    "/":             { de: "/de/",             en: "/en/"             },
+    "/lehre/":       { de: "/de/lehre/",       en: "/en/teaching/"    },
+    "/methodik/":    { de: "/de/methodik/",    en: "/en/methodology/" },
+    "/didaktik/":    { de: "/de/didaktik/",    en: "/en/didactics/"   },
+    "/vorlesung/":   { de: "/de/vorlesung/",   en: "/en/lecture/"     },
+    "/technologie/": { de: "/de/technologie/", en: "/en/technology/"  },
+    "/akademie/":    { de: "/de/akademie/",    en: "/en/academy/"     },
+    "/impressum/":   { de: "/de/impressum/",   en: "/en/imprint/"     },
+    "/datenschutz/": { de: "/de/datenschutz/", en: "/en/privacy/"     }
 }
 
-/*  translate a German route path, with its optional fragment, into the
-    route path of the given language  */
+/*  translate a page key, with its optional fragment, into the route path of
+    the given language  */
 export const localPath = (lang: Lang, path: string): string => {
-    if (lang === "de")
-        return path
     const [ page ] = path.split("#", 1)
     const route    = routes[page]
     if (route === undefined)
-        throw new Error(`no English route for route path "${page}"`)
-    return route + path.slice(page.length)
+        throw new Error(`no route for page key "${page}"`)
+    return route[lang] + path.slice(page.length)
 }
 
 /*  the route path of a page in each language, given its path in any of them  */
 export const localPaths = (path: string): L10n => {
-    const page = path.replace(/\/*$/, "/")
-    const de   = routes[page] !== undefined ? page : Object.keys(routes).find((key) => routes[key] === page)
-    if (de === undefined)
+    const page  = path.replace(/\/*$/, "/")
+    const route = Object.values(routes).find((entry) => entry.de === page || entry.en === page)
+    if (route === undefined)
         throw new Error(`no route for route path "${page}"`)
-    return { de, en: routes[de] }
+    return route
 }
 
 /*  the language context of the page currently rendered: its language, a
-    picker of the text in that language, and a translator of German route
-    paths into the ones of that language  */
+    picker of the text in that language, and a translator of page keys into
+    the route paths of that language  */
 export const useLang = (astro: { currentLocale?: string }) => {
     const lang: Lang = astro.currentLocale === "en" ? "en" : "de"
     return {

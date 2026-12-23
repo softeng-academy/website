@@ -300,7 +300,7 @@ const current = Astro.url.pathname.replace(/\/*$/, "/")
         }, { passive: true })
 
         /*  the language switch records the chosen language, so every later
-            visit starts in it (see the language selection of the layout);
+            visit of "/" leads to it (see the script in `pages/index.astro`);
             the fragment is carried along, as both languages share the ids  */
         menu.querySelectorAll("a[data-lang]").forEach(function (link) {
             link.addEventListener("click", function () {

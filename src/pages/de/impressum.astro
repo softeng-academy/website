@@ -7,13 +7,13 @@
 
 /*  the "Impressum" page: the legal provider identification.  */
 
-import BaseLayout   from "../layouts/BaseLayout.astro"
-import Banner       from "../components/Section-Banner.astro"
-import SectionLegal from "../components/Section-Legal.astro"
-import T            from "../components/Widget-Lang.astro"
-import { navItem }  from "../data/nav.ts"
-import { site }     from "../data/site.ts"
-import { useLang }  from "../data/i18n.ts"
+import BaseLayout   from "../../layouts/BaseLayout.astro"
+import Banner       from "../../components/Section-Banner.astro"
+import SectionLegal from "../../components/Section-Legal.astro"
+import T            from "../../components/Widget-Lang.astro"
+import { navItem }  from "../../data/nav.ts"
+import { site }     from "../../data/site.ts"
+import { useLang }  from "../../data/i18n.ts"
 
 const { lang, t } = useLang(Astro)
 const page        = navItem(lang, "/impressum/")

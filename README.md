@@ -22,11 +22,12 @@ npm start preview    # preview the built website
 Structure
 ---------
 
-- `src/pages/`: the pages, one file per route, composed of sections
+- `src/pages/index.astro`: the root page, redirecting to the language of the visitor
+- `src/pages/de/`: the pages, one file per German route, composed of sections
+- `src/pages/en/`: the English routes, each rendering its German page
 - `src/components/Section-*.astro`: the page sections
 - `src/components/Widget-*.astro`: the reusable building blocks
 - `src/components/Feature-*.astro` and `Modal-*.astro`: page-wide behavior
-- `src/pages/en/`: the English routes, each rendering its German page
 - `src/data/`: company facts, navigation, tenets, didactics, and student voices
 - `src/data/i18n.ts`: the languages, the route mapping, and the text picker
 - `src/styles/theme.css`: the SEA colors, fonts, and shared utilities
@@ -37,18 +38,19 @@ Structure
 Languages
 ---------
 
-- The site is bilingual: German is served from `/`, English from `/en/`
-  under route paths of its own (see `routes` in `src/data/i18n.ts`).
+- The site is bilingual: German is served from `/de/`, English from `/en/`,
+  each under route paths of its own (see `routes` in `src/data/i18n.ts`).
 - Every component picks its text via `useLang(Astro)`: `t(de, en)` for
   strings and `href(path)` for internal links, which are always given as
-  German route paths.
+  German route paths without the `/de` prefix.
 - Whole blocks of markup are given once per language, as the sibling
   elements `<T lang="de">` and `<T lang="en">` of `Widget-Lang.astro`.
 - The header carries the language switch, which stores the choice in the
   `localStorage` key `sea-lang`.
-- Without a stored choice, the first German or English entry of the browser
-  languages decides, else English. A page in another language is replaced
-  by its counterpart (see the inline script in `BaseLayout.astro`).
+- The root `/` redirects to `/de/` or `/en/`: the stored choice wins, else
+  the first German or English entry of the browser languages, else English
+  (see the inline script in `src/pages/index.astro`). All other pages are
+  served as requested, without any redirect.
 
 Theme
 -----

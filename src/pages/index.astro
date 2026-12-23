@@ -5,37 +5,63 @@
 **  Licensed under Apache 2.0 <https://spdx.org/licenses/Apache-2.0>
 */
 
-/*  the landing page: the hero, the fields of activity, and the
-    voices of the participants, from which the site header leads on
-    into the individual content pages.  */
+/*  the root page: carries no content of its own, but redirects to the
+    landing page in the language of the visitor.  */
 
-import BaseLayout     from "../layouts/BaseLayout.astro"
-import Hero           from "../components/Section-Title.astro"
-import SectionMission from "../components/Section-Mission.astro"
-import SectionVoices  from "../components/Section-Voices.astro"
-import T              from "../components/Widget-Lang.astro"
-import { voicesHome } from "../data/voices.ts"
+import { site }                        from "../data/site.ts"
+import { langs, langNames, localPath } from "../data/i18n.ts"
+
+const paths = { de: localPath("de", "/"), en: localPath("en", "/") }
 ---
-<BaseLayout>
-    <Hero/>
-    <SectionMission/>
-    <SectionVoices voices={voicesHome}>
-        <T lang="de">Stimmen der <span class="text-accent">Teilnehmer</span></T>
-        <T lang="en">Voices of the <span class="text-accent">Participants</span></T>
-        <Fragment slot="lead">
-            <T lang="de">
-                Wie unsere Lehre ankommt, sagen am besten diejenigen, für die sie gemacht ist: die Studierenden
-                der Vorlesung <b>Software Engineering in Industrial Practice (SEIP)</b> an der Technischen
-                Universität München und die Teilnehmer unserer <b>Schulungen</b> in der Industrie &mdash; in ihren
-                eigenen Worten.
-            </T>
-            <T lang="en">
-                How our teaching is received is best told by those for whom it is made: the students
-                of the lecture <b>Software Engineering in Industrial Practice (SEIP)</b> at the Technical
-                University of Munich (TUM) and the participants of our <b>trainings</b> in industry &mdash; in
-                their own words.
-            </T>
-        </Fragment>
-    </SectionVoices>
-</BaseLayout>
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+        {/*  language selection: the language once chosen by the visitor wins,
+             else the first German or English entry of the browser languages,
+             else English.  */}
+        <script is:inline define:vars={{ paths }}>
+            (function () {
+                let wanted = null
+                try {
+                    wanted = localStorage.getItem("sea-lang")
+                }
+                catch (err) {
+                    /*  without storage the browser languages decide  */
+                }
+                if (wanted !== "de" && wanted !== "en") {
+                    const list = navigator.languages?.length > 0 ?
+                        navigator.languages : [ navigator.language || "" ]
+                    wanted = list
+                        .map((entry) => entry.slice(0, 2).toLowerCase())
+                        .find((code) => code === "de" || code === "en") ?? "en"
+                }
+                location.replace(paths[wanted] + location.search + location.hash)
+            })()
+        </script>
+
+        {/*  without scripting the language is unknown, so English it is  */}
+        <noscript>
+            <meta http-equiv="refresh" content={`0; url=${paths.en}`} />
+        </noscript>
+
+        <link rel="icon" type="image/svg+xml" href="/assets/sea-icon.svg" />
+        {langs.map((code) =>
+            <link rel="alternate" hreflang={code} href={new URL(paths[code], Astro.site).href} />
+        )}
+        <link rel="alternate" hreflang="x-default" href={new URL("/", Astro.site).href} />
+
+        <title>{site.title}</title>
+        <meta name="description" content={site.description.en} />
+    </head>
+    <body>
+        <noscript>
+            {langs.map((code) =>
+                <p><a href={paths[code]} hreflang={code} lang={code}>{langNames[code]}</a></p>
+            )}
+        </noscript>
+    </body>
+</html>
 

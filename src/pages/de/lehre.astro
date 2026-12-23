@@ -9,16 +9,16 @@
     Software Architecture, followed by the book project Vitruv and its
     Vitruv Architecture Tenets.  */
 
-import BaseLayout                                from "../layouts/BaseLayout.astro"
-import Banner                                    from "../components/Section-Banner.astro"
-import SectionTenets                             from "../components/Section-Tenets.astro"
-import SectionVitruv                             from "../components/Section-Vitruv.astro"
-import Diagram                                   from "../components/Widget-Diagram.astro"
-import T                                         from "../components/Widget-Lang.astro"
-import { useLang }                               from "../data/i18n.ts"
-import { navItem }                               from "../data/nav.ts"
-import { tenetsEngineering, tenetsArchitecture } from "../data/tenets.ts"
-import imgWorkflow                               from "../assets/workflow.jpg"
+import BaseLayout                                from "../../layouts/BaseLayout.astro"
+import Banner                                    from "../../components/Section-Banner.astro"
+import SectionTenets                             from "../../components/Section-Tenets.astro"
+import SectionVitruv                             from "../../components/Section-Vitruv.astro"
+import Diagram                                   from "../../components/Widget-Diagram.astro"
+import T                                         from "../../components/Widget-Lang.astro"
+import { useLang }                               from "../../data/i18n.ts"
+import { navItem }                               from "../../data/nav.ts"
+import { tenetsEngineering, tenetsArchitecture } from "../../data/tenets.ts"
+import imgWorkflow                               from "../../assets/workflow.jpg"
 
 const { lang, t } = useLang(Astro)
 const page        = navItem(lang, "/lehre/")

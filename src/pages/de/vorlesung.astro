@@ -8,17 +8,17 @@
 /*  the "Vorlesung" page: the TUM course SEIP at a glance, the ways of
     participating, the voices of the students, and their overall ratings.  */
 
-import BaseLayout        from "../layouts/BaseLayout.astro"
-import Banner            from "../components/Section-Banner.astro"
-import SectionLecture    from "../components/Section-Lecture.astro"
-import SectionVoices     from "../components/Section-Voices.astro"
-import SectionRatings    from "../components/Section-Ratings.astro"
-import Diagram           from "../components/Widget-Diagram.astro"
-import T                 from "../components/Widget-Lang.astro"
-import { navItem }       from "../data/nav.ts"
-import { voicesLecture } from "../data/voices.ts"
-import { useLang }       from "../data/i18n.ts"
-import imgLecture        from "../assets/lecture.png"
+import BaseLayout        from "../../layouts/BaseLayout.astro"
+import Banner            from "../../components/Section-Banner.astro"
+import SectionLecture    from "../../components/Section-Lecture.astro"
+import SectionVoices     from "../../components/Section-Voices.astro"
+import SectionRatings    from "../../components/Section-Ratings.astro"
+import Diagram           from "../../components/Widget-Diagram.astro"
+import T                 from "../../components/Widget-Lang.astro"
+import { navItem }       from "../../data/nav.ts"
+import { voicesLecture } from "../../data/voices.ts"
+import { useLang }       from "../../data/i18n.ts"
+import imgLecture        from "../../assets/lecture.png"
 
 const { lang, t } = useLang(Astro)
 const page        = navItem(lang, "/vorlesung/")

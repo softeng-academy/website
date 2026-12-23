@@ -7,11 +7,11 @@
 
 /*  the "Technologie" page: the Open Source tools supported by the SEA.  */
 
-import BaseLayout        from "../layouts/BaseLayout.astro"
-import Banner            from "../components/Section-Banner.astro"
-import SectionTechnology from "../components/Section-Technology.astro"
-import { navItem }       from "../data/nav.ts"
-import { useLang }       from "../data/i18n.ts"
+import BaseLayout        from "../../layouts/BaseLayout.astro"
+import Banner            from "../../components/Section-Banner.astro"
+import SectionTechnology from "../../components/Section-Technology.astro"
+import { navItem }       from "../../data/nav.ts"
+import { useLang }       from "../../data/i18n.ts"
 
 const { lang, t } = useLang(Astro)
 const page        = navItem(lang, "/technologie/")

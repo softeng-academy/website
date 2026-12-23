@@ -89,18 +89,21 @@ export default defineConfig({
         locally instead of only in production.  */
     trailingSlash: "always",
 
-    /*  German is served from the root and English below "/en/"  */
+    /*  German is served below "/de/" and English below "/en/". The root is no
+        fixed redirect to the default locale, as its own page selects the
+        language of the visitor (see `src/pages/index.astro`).  */
     i18n: {
         locales:       [ "de", "en" ],
         defaultLocale: "de",
-        routing:       { prefixDefaultLocale: false }
+        routing:       { prefixDefaultLocale: true, redirectToDefaultLocale: false }
     },
 
     build: {
         inlineStylesheets: "never"
     },
     integrations: [
-        sitemap(),
+        /*  the root page redirects only, so it is kept out of the sitemap  */
+        sitemap({ filter: (page) => new URL(page).pathname !== "/" }),
         robotsTxt(),
         deHashAssets()
     ],

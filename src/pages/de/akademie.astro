@@ -10,12 +10,12 @@
     company facts.  */
 
 import { Image }      from "astro:assets"
-import BaseLayout     from "../layouts/BaseLayout.astro"
-import Banner         from "../components/Section-Banner.astro"
-import SectionAcademy from "../components/Section-Academy.astro"
-import { navItem }    from "../data/nav.ts"
-import { useLang }    from "../data/i18n.ts"
-import imgCrowd       from "../assets/crowd.jpg"
+import BaseLayout     from "../../layouts/BaseLayout.astro"
+import Banner         from "../../components/Section-Banner.astro"
+import SectionAcademy from "../../components/Section-Academy.astro"
+import { navItem }    from "../../data/nav.ts"
+import { useLang }    from "../../data/i18n.ts"
+import imgCrowd       from "../../assets/crowd.jpg"
 
 const { lang, t } = useLang(Astro)
 const page        = navItem(lang, "/akademie/")

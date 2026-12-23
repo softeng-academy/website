@@ -35,9 +35,10 @@ const pageTitle = title !== undefined ? `${title} — ${site.title}` : site.titl
 const pageDesc  = description ?? site.description[lang]
 const canonical = new URL(Astro.url.pathname, Astro.site).href
 
-/*  the very same page in the other language  */
-const paths = localPaths(Astro.url.pathname)
-const other =lang === "de" ? "en" : "de"
+/*  the very same page in each language, and the one for all other languages:
+    the language-selecting root for the landing page, else the English page  */
+const paths    = localPaths(Astro.url.pathname)
+const xDefault = paths.en === "/en/" ? "/" : paths.en
 ---
 <!DOCTYPE html>
 <html lang={lang}>
@@ -45,39 +46,12 @@ const other =lang === "de" ? "en" : "de"
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-        {/*  language selection: the language once chosen by the visitor wins,
-             else the first German or English entry of the browser languages,
-             else English. A page in another language than that is replaced by
-             its counterpart, before anything is rendered. Crawlers are left
-             alone, so they index both languages.  */}
-        <script is:inline define:vars={{ lang, otherPath: paths[other] }}>
-            (function () {
-                let wanted
-                try {
-                    wanted = localStorage.getItem("sea-lang")
-                }
-                catch (err) {
-                    /*  without storage no choice can be recorded, so keep the page  */
-                    return
-                }
-                if (wanted !== "de" && wanted !== "en") {
-                    const list = navigator.languages?.length > 0 ?
-                        navigator.languages : [ navigator.language || "" ]
-                    wanted = list
-                        .map((entry) => entry.slice(0, 2).toLowerCase())
-                        .find((code) => code === "de" || code === "en") ?? "en"
-                }
-                if (wanted !== lang && !/bot|crawl|spider|slurp|preview/i.test(navigator.userAgent))
-                    location.replace(otherPath +location.search + location.hash)
-            })()
-        </script>
-
         <link rel="icon" type="image/svg+xml" href="/assets/sea-icon.svg" />
         <link rel="canonical" href={canonical} />
         {langs.map((code) =>
             <link rel="alternate" hreflang={code} href={new URL(paths[code], Astro.site).href} />
         )}
-        <link rel="alternate" hreflang="x-default" href={new URL(paths.en, Astro.site).href} />
+        <link rel="alternate" hreflang="x-default" href={new URL(xDefault, Astro.site).href} />
         <meta name="theme-color" content={site.themeColor} />
 
         <title>{pageTitle}</title>
