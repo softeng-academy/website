@@ -53,9 +53,11 @@ const { id } = Astro.props
         .cover-stagger > * { animation: none; }
     }
 
-    /*  the cover headline, set in white on the brown panel  */
+    /*  the cover headline, set in white on the brown panel, and tighter than
+        the regular headings because of its large size  */
     .cover-title {
         color: #FFFFFF;
+        letter-spacing: -0.035em;
         text-wrap: balance;
     }
 
