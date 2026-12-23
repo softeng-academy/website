@@ -24,7 +24,7 @@ const paths = localPaths(Astro.url.pathname)
     slash the nav entries carry (the dev server serves them without one)  */
 const current = Astro.url.pathname.replace(/\/*$/, "/")
 ---
-<header class="fixed inset-x-0 top-0 z-50 border-b border-border/60">
+<header id="site-header" class="fixed inset-x-0 top-0 z-50 border-b border-border/60 transition-shadow data-[scrolled]:shadow-[0_4px_10px_rgb(68_40_12/0.30)]">
     {/*  header background as a separate layer: a `backdrop-filter` on the
          <header> itself would nullify the blur of the mobile nav panel.  */}
     <div
@@ -207,6 +207,17 @@ const current = Astro.url.pathname.replace(/\/*$/, "/")
                 return
             setOpen(false)
         })
+    })()
+
+    /*  drop shadow of the header, cast only while the page is scrolled  */
+    ;(function () {
+        const header = document.getElementById("site-header")
+        if (!header) return
+        const syncScrolled = function () {
+            header.toggleAttribute("data-scrolled", window.scrollY > 0)
+        }
+        syncScrolled()
+        window.addEventListener("scroll", syncScrolled, { passive: true })
     })()
 
     /*  selection of the navigation entries and recording of the language  */
