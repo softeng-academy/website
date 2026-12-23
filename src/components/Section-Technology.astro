@@ -1,0 +1,187 @@
+---
+/*
+**  Software Engineering Academy (SEA) Website
+**  Copyright (c) 2025-2026 Dr. Ralf S. Engelschall <rse@engelschall.com>
+**  Licensed under Apache 2.0 <https://spdx.org/licenses/Apache-2.0>
+*/
+
+/*  "Technology" section: the Open Source tools supported by the SEA, as zig-zag
+    rows of the text and a screenshot of each tool. The details of every tool
+    deliberately stay on its own website.  */
+
+import type { ImageMetadata }  from "astro"
+import type { AstroComponent } from "@lucide/astro"
+import Bot                     from "@lucide/astro/icons/bot"
+import BookOpen                from "@lucide/astro/icons/book-open"
+import PencilRuler             from "@lucide/astro/icons/pencil-ruler"
+import MonitorPlay             from "@lucide/astro/icons/monitor-play"
+import SectionHead             from "./Widget-Section-Head.astro"
+import SplitRow                from "./Widget-Split-Row.astro"
+import Diagram                 from "./Widget-Diagram.astro"
+import T                       from "./Widget-Lang.astro"
+import { useLang }             from "../data/i18n.ts"
+import imgASE                  from "../assets/ase.png"
+import imgSpecBook             from "../assets/specbook.png"
+import imgSketchBook           from "../assets/sketchbook.png"
+import imgLecture              from "../assets/lecture.png"
+
+/*  a supported tool, rendered as one zig-zag row  */
+interface Tool {
+    id:      string
+    icon:    AstroComponent
+    eyebrow: string
+    title:   string
+    lead:    string
+    facts:   string[]
+    links:   { label: string, href: string }[]
+    image:   ImageMetadata
+    alt:     string
+    caption: string
+}
+
+const { t } = useLang(Astro)
+
+/*  the supported tools, in display order  */
+const tools: Tool[] = [
+    { id:      "ase",
+      icon:    Bot,
+      eyebrow: "Agentic Software Engineering",
+      title:   t("ASE: der Agent erledigt die Routine", "ASE: the agent handles the routine"),
+      lead:    t(
+          "ASE verbindet Agentic AI Coding mit klassischem Software Engineering. Der KI-Agent " +
+          "übernimmt die wiederkehrenden Arbeitsschritte, der Mensch behält das Steuer.",
+          "ASE combines Agentic AI Coding with classical Software Engineering. The AI agent " +
+          "takes over the recurring work steps, the human stays at the helm."),
+      facts:   t(
+          [ "Plugin für Anthropic Claude Code CLI, mit reduziertem Umfang auch für GitHub Copilot CLI " +
+            "und OpenAI Codex CLI",
+            "Skills vom Brainstorming über Spezifikation und Architektur bis zu Code und Review",
+            "Aufgabenverwaltung und autonome Agenten für agentische Entwicklungs-Pipelines" ],
+          [ "Plugin for Anthropic Claude Code CLI, with a reduced scope also for GitHub Copilot CLI " +
+            "and OpenAI Codex CLI",
+            "Skills from brainstorming through specification and architecture to code and review",
+            "Task management and autonomous agents for agentic development pipelines" ]),
+      links:   [ { label: t("ase.tools besuchen", "Visit ase.tools"), href: "https://ase.tools" } ],
+      image:   imgASE,
+      alt:     t("Das browserbasierte Task Board von ASE", "The browser-based Task Board of ASE"),
+      caption: t("Das browserbasierte Task Board von ASE", "The browser-based Task Board of ASE") },
+    { id:      "specbook",
+      icon:    BookOpen,
+      eyebrow: "Specification Book",
+      title:   t("SpecBook: Spezifikationen in Markdown", "SpecBook: specifications in Markdown"),
+      lead:    t(
+          "SpecBook hält Spezifikationen in Markdown: vollständig typisiert, gegen ein YAML-Schema " +
+          "geprüft, lesbar für Entwickler und auswertbar für KI-Agenten.",
+          "SpecBook keeps specifications in Markdown: fully typed, checked against a YAML schema, " +
+          "readable by developers and processable by AI agents."),
+      facts:   t(
+          [ "Typisiertes Objektmodell, dessen Schema bestimmt, was eine Spezifikation enthalten darf",
+            "Diagramme entstehen aus den Objekten und ihren Referenzen und bleiben so zum Text konsistent",
+            "Ein Bestand, viele Ausgaben: HTML, PDF, normalisiertes Markdown und maschinenlesbare Formate" ],
+          [ "Typed object model, whose schema determines what a specification may contain",
+            "Diagrams arise from the objects and their references and thus stay consistent with the text",
+            "One source, many outputs: HTML, PDF, normalized Markdown, and machine-readable formats" ]),
+      links:   [ { label: t("specbook.tools besuchen", "Visit specbook.tools"), href: "https://specbook.tools" } ],
+      image:   imgSpecBook,
+      alt:     t("Eine mit SpecBook gerenderte Spezifikation mit Diagramm und Tabellen",
+          "A specification rendered with SpecBook, with diagram and tables"),
+      caption: t("Eine mit SpecBook gerenderte Spezifikation", "A specification rendered with SpecBook") },
+    { id:      "sketchbook",
+      icon:    PencilRuler,
+      eyebrow: "Easy Concept Sketching",
+      title:   t("SketchBook: Konzepte skizzieren", "SketchBook: sketching concepts"),
+      lead:    t(
+          "Mit SketchBook skizziert man Konzepte gemeinsam mit dem KI-Agenten. Gezeichnet wird im " +
+          "Browser, und der Agent sieht jede Seite des Skizzenbuchs als aktuelles Bild.",
+          "With SketchBook one sketches concepts together with the AI agent. The drawing happens in the " +
+          "browser, and the agent sees every page of the sketchbook as a current image."),
+      facts:   t(
+          [ "Zeichenfläche auf Basis von Excalidraw, auf dem Desktop und auf mobilen Geräten",
+            "Ein QR-Code bringt das Skizzenbuch auf Tablet oder Smartphone",
+            "Als CLI, TypeScript-API und MCP-Schnittstelle für Claude Code, GitHub Copilot CLI und " +
+            "OpenAI Codex CLI" ],
+          [ "Drawing canvas based on Excalidraw, on the desktop and on mobile devices",
+            "A QR code brings the sketchbook onto a tablet or smartphone",
+            "As CLI, TypeScript API, and MCP interface for Claude Code, GitHub Copilot CLI, and " +
+            "OpenAI Codex CLI" ]),
+      links:   [ { label: t("sketchbook.tools besuchen", "Visit sketchbook.tools"), href: "https://sketchbook.tools" } ],
+      image:   imgSketchBook,
+      alt:     t("Eine handgezeichnete Skizze zweier Klassen in SketchBook",
+          "A hand-drawn sketch of two classes in SketchBook"),
+      caption: t("Eine handgezeichnete Skizze in SketchBook", "A hand-drawn sketch in SketchBook") },
+    { id:      "huds",
+      icon:    MonitorPlay,
+      eyebrow: "Head-Up-Display Server",
+      title:   t("HUDS: die Technik hinter der Didaktik", "HUDS: the technology behind the didactics"),
+      lead:    t(
+          "HUDS ist die Technik hinter der Multimedialen Didaktik: Einblendungen im Videobild und " +
+          "Rückkopplung mit den Teilnehmern in Echtzeit.",
+          "HUDS is the technology behind the Multimedia Didactics: overlays in the video image and " +
+          "feedback from the participants in real time."),
+      facts:   t(
+          [ "HUDS: der Server für die Head-Up-Displays",
+            "Training HUD: das Head-Up-Display für Vorlesungen und Schulungen",
+            "HUDS Pad: die begleitende Anwendung für die Teilnehmer" ],
+          [ "HUDS: the server for the head-up displays",
+            "Training HUD: the head-up display for lectures and trainings",
+            "HUDS Pad: the companion application for the participants" ]),
+      links:   [ { label: "HUDS",         href: "https://github.com/rse/huds" },
+                 { label: "Training HUD", href: "https://github.com/rse/huds-hud-training" },
+                 { label: "HUDS Pad",     href: "https://github.com/rse/huds-pad" } ],
+      image:   imgLecture,
+      alt:     t("Vorlesung SEIP mit Head-Up-Display, rechts daneben die Anwendung HUDS Pad",
+          "Lecture SEIP with head-up display, to the right of it the application HUDS Pad"),
+      caption: t("Head-Up-Display im Videobild, rechts daneben HUDS Pad",
+          "Head-up display in the video image, to the right of it HUDS Pad") }
+]
+---
+<section id="technology" class="sea-section">
+    <SectionHead>
+        <T lang="de">Technologie für <span class="text-accent">Mensch und KI-Agent</span></T>
+        <T lang="en">Technology for <span class="text-accent">Human and AI Agent</span></T>
+        <Fragment slot="note">
+            <T lang="de">
+                Alles<br/>
+                Open Source<br/>
+                Software!
+            </T>
+            <T lang="en">
+                All<br/>
+                Open Source<br/>
+                Software!
+            </T>
+        </Fragment>
+        <Fragment slot="lead">
+            <T lang="de">
+                Gute Methodik braucht gute Technologie. Die folgenden Werkzeuge sind <b>Open Source Software</b> von{" "}
+                <b>Dr. Ralf S. Engelschall</b> und werden von der{" "}
+                <b>Software Engineering Academy</b> unterstützt. Die Details stehen jeweils auf der eigenen Website
+                des Werkzeugs.
+            </T>
+            <T lang="en">
+                Good methodology needs good technology. The following tools are <b>Open Source Software</b> by{" "}
+                <b>Dr. Ralf S. Engelschall</b> and are supported by the{" "}
+                <b>Software Engineering Academy</b>. The details are found on the tool's own website
+                in each case.
+            </T>
+        </Fragment>
+    </SectionHead>
+
+    <div class="mt-12 flex flex-col gap-16">
+        {tools.map((tool, index) =>
+            <SplitRow id={tool.id} index={index} eyebrow={tool.eyebrow} title={tool.title} icon={tool.icon}>
+                <p>{tool.lead}</p>
+                <ul>
+                    {tool.facts.map((fact) => <li>{fact}</li>)}
+                </ul>
+                <p class="split-row-actions link-plain flex flex-wrap gap-2">
+                    {tool.links.map((link) => <a href={link.href} class="sea-btn">{link.label}</a>)}
+                </p>
+                <Diagram slot="figure" image={tool.image} label={tool.alt} compact>
+                    {tool.caption}
+                </Diagram>
+            </SplitRow>
+        )}
+    </div>
+</section>
+

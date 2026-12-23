@@ -1,0 +1,126 @@
+---
+/*
+**  Software Engineering Academy (SEA) Website
+**  Copyright (c) 2025-2026 Dr. Ralf S. Engelschall <rse@engelschall.com>
+**  Licensed under Apache 2.0 <https://spdx.org/licenses/Apache-2.0>
+*/
+
+/*  the "Datenschutz" page: describes the actual technical behavior of this
+    static website, i.e., it has to be adjusted once this behavior changes
+    (e.g. once a third-party resource is embedded).  */
+
+import BaseLayout   from "../layouts/BaseLayout.astro"
+import Banner       from "../components/Section-Banner.astro"
+import SectionLegal from "../components/Section-Legal.astro"
+import T            from "../components/Widget-Lang.astro"
+import { navItem }  from "../data/nav.ts"
+import { site }     from "../data/site.ts"
+import { useLang }  from "../data/i18n.ts"
+
+const { lang, t } = useLang(Astro)
+const page        = navItem(lang, "/datenschutz/")
+const { company } = site
+---
+<BaseLayout title={page.title} description={page.description}>
+    <Banner eyebrow={t("Rechtliches", "Legal")} title={page.title}>
+        {t("Diese Website kommt ohne Cookies, ohne Tracking und ohne Inhalte von fremden Servern aus.",
+            "This website gets by without cookies, without tracking, and without content from third-party servers.")}
+    </Banner>
+    <SectionLegal id="privacy">
+        <h2>{t("Verantwortlicher", "Controller")}</h2>
+        <p>
+            {company.name}, {company.street}, {company.city}, {company.country[lang]},{" "}
+            <a href={`mailto:${company.email}`}>{company.email}</a>
+        </p>
+
+        <h2>{t("Aufruf der Website", "Visiting the Website")}</h2>
+        <T lang="de">
+            <p>
+                Beim Aufruf dieser Website verarbeitet der Webserver technisch notwendige Verbindungsdaten:
+                IP-Adresse, Zeitpunkt, abgerufene Adresse und Angaben zum Browser. Dies ist erforderlich, um die
+                Website auszuliefern und sicher zu betreiben. Rechtsgrundlage ist Art.&nbsp;6 Abs.&nbsp;1
+                lit.&nbsp;f DSGVO.
+            </p>
+        </T>
+        <T lang="en">
+            <p>
+                When this website is visited, the web server processes technically necessary connection data:
+                IP address, time, requested address, and information about the browser. This is required to
+                deliver the website and to operate it securely. The legal basis is Art.&nbsp;6(1)(f) GDPR.
+            </p>
+        </T>
+
+        <h2>{t("Keine Cookies, kein Tracking", "No Cookies, No Tracking")}</h2>
+        <T lang="de">
+            <p>
+                Diese Website setzt keine Cookies, verwendet keine Analysewerkzeuge und lädt keine Inhalte von
+                fremden Servern. Auch die Schriften, Bilder und Skripte werden von unserem eigenen Webserver
+                geladen.
+            </p>
+            <p>
+                Wenn Sie über den Sprachumschalter eine Sprache wählen, speichert Ihr Browser diese Wahl unter
+                dem Namen „sea-lang“ in seinem lokalen Speicher („Local Storage“), damit spätere Besuche in
+                dieser Sprache beginnen. Die Angabe wird nicht an uns übertragen und bleibt gespeichert, bis
+                Sie sie in Ihrem Browser löschen.
+            </p>
+        </T>
+        <T lang="en">
+            <p>
+                This website sets no cookies, uses no analytics tools, and loads no content from
+                third-party servers. The fonts, images, and scripts are loaded from our own web server,
+                too.
+            </p>
+            <p>
+                When you choose a language via the language switch, your browser stores this choice under
+                the name “sea-lang” in its local storage, so that later visits start in this language.
+                The information is not transmitted to us and stays stored until you delete it in your
+                browser.
+            </p>
+        </T>
+
+        <h2>{t("Kontakt per E-Mail oder Telefon", "Contact by Email or Phone")}</h2>
+        <T lang="de">
+            <p>
+                Wenn Sie uns schreiben oder anrufen, verarbeiten wir Ihre Angaben, um Ihre Anfrage zu
+                beantworten. Rechtsgrundlage ist Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;b oder&nbsp;f DSGVO.
+            </p>
+        </T>
+        <T lang="en">
+            <p>
+                When you write to us or call us, we process your details in order to answer your
+                request. The legal basis is Art.&nbsp;6(1)(b) or&nbsp;(f) GDPR.
+            </p>
+        </T>
+
+        <h2>{t("Links zu anderen Websites", "Links to Other Websites")}</h2>
+        <T lang="de">
+            <p>
+                Unsere Seiten verlinken auf andere Angebote, zum Beispiel YouTube, GitHub und LinkedIn. Daten
+                werden dorthin erst übertragen, wenn Sie einen solchen Link anklicken.
+            </p>
+        </T>
+        <T lang="en">
+            <p>
+                Our pages link to other services, for example YouTube, GitHub, and LinkedIn. Data
+                is transferred there only once you click on such a link.
+            </p>
+        </T>
+
+        <h2>{t("Ihre Rechte", "Your Rights")}</h2>
+        <T lang="de">
+            <p>
+                Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung,
+                Datenübertragbarkeit und Widerspruch sowie das Recht auf Beschwerde bei einer
+                Datenschutz-Aufsichtsbehörde.
+            </p>
+        </T>
+        <T lang="en">
+            <p>
+                You have the right of access, rectification, erasure, restriction of processing,
+                data portability, and objection as well as the right to lodge a complaint with a
+                data protection supervisory authority.
+            </p>
+        </T>
+    </SectionLegal>
+</BaseLayout>
+

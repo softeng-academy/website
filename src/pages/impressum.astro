@@ -1,0 +1,52 @@
+---
+/*
+**  Software Engineering Academy (SEA) Website
+**  Copyright (c) 2025-2026 Dr. Ralf S. Engelschall <rse@engelschall.com>
+**  Licensed under Apache 2.0 <https://spdx.org/licenses/Apache-2.0>
+*/
+
+/*  the "Impressum" page: the legal provider identification.  */
+
+import BaseLayout   from "../layouts/BaseLayout.astro"
+import Banner       from "../components/Section-Banner.astro"
+import SectionLegal from "../components/Section-Legal.astro"
+import T            from "../components/Widget-Lang.astro"
+import { navItem }  from "../data/nav.ts"
+import { site }     from "../data/site.ts"
+import { useLang }  from "../data/i18n.ts"
+
+const { lang, t } = useLang(Astro)
+const page        = navItem(lang, "/impressum/")
+const { company } = site
+
+/*  the company facts listed as the provider identification  */
+const facts = [
+    [ t("Gesellschaft",    "Company"),           company.name ],
+    [ t("Anschrift",       "Address"),           `${company.street}, ${company.city}, ${company.country[lang]}` ],
+    [ t("Geschäftsführer", "Managing Director"), company.director ],
+    [ t("Gesellschafter",  "Shareholders"),      company.shareholders ],
+    [ t("Registereintrag", "Register Entry"),    company.register[lang] ],
+    [ t("USt-IdNr.",       "VAT ID"),            company.vatId ],
+    [ t("E-Mail",          "Email"),             company.email ],
+    [ t("Telefon",         "Phone"),             company.phone ]
+]
+---
+<BaseLayout title={page.title} description={page.description}>
+    <Banner eyebrow={t("Rechtliches", "Legal")} title={page.title}>
+        {t("Die Anbieterkennzeichnung der SEA Software Engineering Academy gGmbH.",
+            "The provider identification of the SEA Software Engineering Academy gGmbH.")}
+    </Banner>
+    <SectionLegal id="imprint">
+        <T lang="de"><h2>Angaben gemäß §&nbsp;5 DDG</h2></T>
+        <T lang="en"><h2>Information pursuant to §&nbsp;5 DDG</h2></T>
+        <dl>
+            {facts.map(([ term, value ]) => (
+                <>
+                    <dt>{term}</dt>
+                    <dd>{value}</dd>
+                </>
+            ))}
+        </dl>
+    </SectionLegal>
+</BaseLayout>
+

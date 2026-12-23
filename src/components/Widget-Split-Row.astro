@@ -1,0 +1,82 @@
+---
+/*
+**  Software Engineering Academy (SEA) Website
+**  Copyright (c) 2025-2026 Dr. Ralf S. Engelschall <rse@engelschall.com>
+**  Licensed under Apache 2.0 <https://spdx.org/licenses/Apache-2.0>
+*/
+
+/*  "Split Row" widget: one sub-section as a two-column row of its text (the
+    default slot, below an eyebrow and an icon-led headline) and its figure
+    (the "figure" slot), whose columns swap on the odd rows (zig-zag). On
+    narrow screens the columns stack and the text always leads.  */
+
+import type { AstroComponent } from "@lucide/astro"
+
+interface Props {
+    id?:      string
+    index?:   number          /*  position in the zig-zag sequence  */
+    eyebrow?: string
+    title:    string
+    icon?:    AstroComponent  /*  Lucide icon leading the headline  */
+}
+
+const { id, index = 0, eyebrow, title, icon: Icon } = Astro.props
+
+/*  reveal each column from its own outer screen edge, with the
+    inverted `data-reveal` naming of Scroll-Reveal ("left" starts
+    off-screen to the right), swapped on the reversed rows  */
+const reversed = index % 2 === 1
+---
+<div id={id} class="sea-grid-split">
+    <div class:list={[ "relative isolate", reversed ? "lg:order-2" : "lg:order-1" ]} data-reveal={reversed ? "left" : "right"}>
+        {eyebrow !== undefined && <p class="sea-eyebrow">{eyebrow}</p>}
+        {/*  "mt-1" centers the icon on the first line box of the headline,
+             so a headline wrapping to several lines keeps it on top  */}
+        <h3 class="sea-h3 flex items-start gap-2">
+            {Icon && <Icon class="mt-1 h-6 w-6 shrink-0 sm:h-7 sm:w-7" stroke-width={1}/>}
+            <span>{title}</span>
+        </h3>
+        <div class="split-row-body mt-4 text-foreground-secondary">
+            <slot/>
+        </div>
+    </div>
+    <div class={reversed ? "lg:order-1" : "lg:order-2"} data-reveal={reversed ? "right" : "left"}>
+        <slot name="figure"/>
+    </div>
+</div>
+
+<style is:global>
+    /*  the first paragraph keeps its distance to the headline, all further
+        ones follow first-line-indented, justified like the section leads  */
+    .split-row-body > p {
+        text-align: justify;
+        overflow-wrap: break-word;
+        hyphens: auto;
+    }
+    .split-row-body > p + p {
+        margin-top: 0.25rem;
+        text-indent: 2em;
+    }
+    .split-row-body > ul {
+        margin-top: 0.75rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+    }
+    .split-row-body > ul > li {
+        position: relative;
+        padding-left: 1.1em;
+    }
+    .split-row-body > ul > li::before {
+        content: "\2022";
+        position: absolute;
+        left: 0;
+        color: var(--brown-3xl);
+        font-weight: 700;
+    }
+    .split-row-body > p.split-row-actions {
+        margin-top: 1.25rem;
+        text-indent: 0;
+    }
+</style>
+

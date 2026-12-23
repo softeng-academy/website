@@ -1,0 +1,30 @@
+---
+/*
+**  Software Engineering Academy (SEA) Website
+**  Copyright (c) 2025-2026 Dr. Ralf S. Engelschall <rse@engelschall.com>
+**  Licensed under Apache 2.0 <https://spdx.org/licenses/Apache-2.0>
+*/
+
+/*  "Banner" section: the compact cover opening every content page, with the
+    page headline and its lead (the default slot) and an optional picture
+    (the "aside" slot) on the brown panel.  */
+
+import Cover from "./Widget-Cover.astro"
+
+interface Props {
+    eyebrow?:   string  /*  discreet label above the headline              */
+    title:      string  /*  the page headline                              */
+    titleLang?: string  /*  language of the headline, if not the page one  */
+}
+
+const { eyebrow, title, titleLang } = Astro.props
+---
+<Cover>
+    {eyebrow !== undefined && <p class="cover-eyebrow">{eyebrow}</p>}
+    <h1 class="cover-title mt-1 text-4xl font-bold lg:text-5xl" lang={titleLang}>{title}</h1>
+    <p class="mt-4 max-w-xl text-lg leading-snug">
+        <slot/>
+    </p>
+    <slot name="aside" slot="aside"/>
+</Cover>
+

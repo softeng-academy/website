@@ -1,0 +1,198 @@
+---
+/*
+**  Software Engineering Academy (SEA) Website
+**  Copyright (c) 2025-2026 Dr. Ralf S. Engelschall <rse@engelschall.com>
+**  Licensed under Apache 2.0 <https://spdx.org/licenses/Apache-2.0>
+*/
+
+/*  "Vitruv" sections: the book project Vitruv as a text/figure row, followed
+    by the six Vitruv Architecture Tenets, one framed card per tenet, in the
+    two groups of the approach and of the realization.  */
+
+import { Image }                             from "astro:assets"
+import Landmark                              from "@lucide/astro/icons/landmark"
+import SectionHead                           from "./Widget-Section-Head.astro"
+import SplitRow                              from "./Widget-Split-Row.astro"
+import Diagram                               from "./Widget-Diagram.astro"
+import T                                     from "./Widget-Lang.astro"
+import { useLang }                           from "../data/i18n.ts"
+import { vitruvApproach, vitruvRealization } from "../data/vitruv.ts"
+import imgVitruvian                          from "../assets/vitruvian.jpg"
+import imgVitruvTenets                       from "../assets/vitruv-tenets.png"
+
+const { lang, t } = useLang(Astro)
+
+/*  the two groups of the tenets, each with the tile of its card heads  */
+const groups = [
+    { title: t("Der Ansatz",       "The Approach"),    tenets: vitruvApproach[lang],    tile: "sea-tile-dark" },
+    { title: t("Die Realisierung", "The Realization"), tenets: vitruvRealization[lang], tile: "sea-tile-base" }
+]
+
+/*  the language of the glossed names, which is the other one  */
+const foreignLang = t("en", "de")
+
+/*  the quotation marks of the language  */
+const quoteOpen  = t("„", "“")
+const quoteClose = t("“", "”")
+---
+<section id="vitruv" class="sea-section">
+    <SectionHead>
+        <T lang="de">Das Buchprojekt <span class="text-accent">Vitruv</span></T>
+        <T lang="en">The Book Project <span class="text-accent">Vitruv</span></T>
+        <Fragment slot="note">
+            <T lang="de">
+                Zwei Jahrtausende<br/>
+                alt und immer<br/>
+                noch aktuell!
+            </T>
+            <T lang="en">
+                Two millennia<br/>
+                old and still<br/>
+                relevant!
+            </T>
+        </Fragment>
+        <Fragment slot="lead">
+            <T lang="de">
+                <b>Vitruv</b> ist das laufende Buchprojekt von <b>Dr. Ernst Denert</b> zum Thema
+                Software-Architektur, unterstützt von <b>Dr. Ralf S. Engelschall</b> und weiteren Kolleginnen
+                und Kollegen.
+            </T>
+            <T lang="en">
+                <b>Vitruv</b> is the ongoing book project of <b>Dr. Ernst Denert</b> on the topic of
+                software architecture, supported by <b>Dr. Ralf S. Engelschall</b> and further colleagues.
+            </T>
+        </Fragment>
+    </SectionHead>
+
+    <div class="mt-12">
+        <SplitRow eyebrow={t("Architekturlehre", "Architecture Teaching")} title={t("Benannt nach einem römischen Architekten", "Named After a Roman Architect")} icon={Landmark}>
+            <T lang="de">
+                <p>
+                    In der Vitruv-Architekturlehre geht es um zahlreiche Details von Software-Architektur und
+                    implizit auch von Software Engineering.
+                </p>
+                <p>
+                    Der Namensgeber ist der römische Architekt Marcus Vitruvius Pollio, der auch schon
+                    namensgebend für die berühmte Zeichnung „Vitruvian Man“ von Leonardo da Vinci aus dem
+                    Jahr 1490 war. Von ihm stammt der Dreiklang jeder Architektur: „firmitas, utilitas et
+                    venustas“, also Stabilität, Nützlichkeit und Erscheinungsbild.
+                </p>
+            </T>
+            <T lang="en">
+                <p>
+                    The Vitruv architecture teaching is about numerous details of software architecture and
+                    implicitly also of Software Engineering.
+                </p>
+                <p>
+                    It is named after the Roman architect Marcus Vitruvius Pollio, who also already gave
+                    his name to the famous drawing “Vitruvian Man” by Leonardo da Vinci from the
+                    year 1490. From him stems the triad of every architecture: “firmitas, utilitas et
+                    venustas”, that is, stability, utility, and appearance.
+                </p>
+            </T>
+            <figure class="mt-6 border-l-8 border-brown-3xl pl-4">
+                <blockquote class="sea-quote text-2xl text-brown-3xd" lang="en">{quoteOpen}Fundamental ideas never get out of date.{quoteClose}</blockquote>
+                <figcaption class="mt-1 font-edge text-sm text-foreground-muted">&ndash; Dr. David L. Parnas</figcaption>
+            </figure>
+            <Image slot="figure" src={imgVitruvian} alt={t("Der vitruvianische Mensch als bronzene Figur in Kreis und Quadrat", "The Vitruvian Man as a bronze figure in circle and square")} widths={[ 400, 697 ]} sizes="(min-width: 64rem) 22rem, 70vw" class="mx-auto h-auto w-2/3 max-w-sm"/>
+        </SplitRow>
+    </div>
+</section>
+
+<section id="vitruv-tenets" class="sea-section">
+    <SectionHead>
+        <T lang="de">Die Vitruv <span class="text-accent">Architecture Tenets</span></T>
+        <T lang="en">The Vitruv <span class="text-accent">Architecture Tenets</span></T>
+        <Fragment slot="lead">
+            <T lang="de">
+                Auf der obersten Abstraktionsebene lassen sich die Details der Vitruv-Architekturlehre auf sechs
+                Grundsätze verdichten: drei zum Ansatz und drei zur Realisierung einer Lösung. Gemeinsam stellen
+                sie eine Art „Architektur-Doktrin“ dar und sorgen dafür, daß ein Software-Architekt den Anspruch
+                an seine Disziplin kennt und weiß, wie er agieren soll.
+            </T>
+            <T lang="en">
+                On the topmost level of abstraction, the details of the Vitruv architecture teaching can be
+                condensed into six tenets: three on the approach and three on the realization of a solution.
+                Together they constitute a kind of “architecture doctrine” and ensure that a software architect
+                knows the standards of his discipline and knows how he should act.
+            </T>
+        </Fragment>
+    </SectionHead>
+
+    <div class="mx-auto mt-10 max-w-3xl" data-reveal>
+        <Diagram image={imgVitruvTenets} label={t("Diagramm Vitruv Architecture Tenets mit den drei Grundsätzen zum Ansatz und den drei Grundsätzen zur Realisierung", "Diagram Vitruv Architecture Tenets with the three tenets on the approach and the three tenets on the realization")} compact>
+            {t("Diagramm „Vitruv Architecture Tenets“ von Dr. Ralf S. Engelschall, auch auf", "Diagram “Vitruv Architecture Tenets” by Dr. Ralf S. Engelschall, also on")}{" "}
+            <a href="https://diagram.direct/UISG-PLNT/#/rse">diagram.direct</a>
+        </Diagram>
+    </div>
+
+    {groups.map((group) =>
+        <>
+            <h3 class="sea-h3 mt-12 text-center" data-reveal>{group.title}</h3>
+            <div class="mt-6 grid gap-3 lg:grid-cols-3">
+                {group.tenets.map((tenet) =>
+                    <article id={tenet.id} class="flex flex-col sea-card" data-reveal>
+                        <h4 class:list={[ "rounded-b-none px-4 py-3 text-xl", group.tile ]}>
+                            {tenet.name}
+                            <span class="block font-edge text-sm font-normal uppercase tracking-wider opacity-80" lang={foreignLang}>{tenet.foreign}</span>
+                        </h4>
+                        <div class="flex flex-1 flex-col p-4 text-sm">
+                            <figure>
+                                <blockquote class="sea-quote text-base text-accent" lang={tenet.lang}>{quoteOpen}{tenet.quote}{quoteClose}</blockquote>
+                                <figcaption class="font-edge text-xs text-foreground-muted">&ndash; {tenet.author}</figcaption>
+                            </figure>
+                            <p class="mt-3 sea-justify"><b>{tenet.statement}</b></p>
+                            <p class="mt-2 sea-justify">{tenet.rationale}</p>
+                            <details class="mt-auto pt-3">
+                                <summary>{t("Die drei Aspekte", "The Three Aspects")}</summary>
+                                <dl class="mt-2 flex flex-col gap-2 rounded-lg bg-brown-10xl p-3 sea-justify">
+                                    {tenet.aspects.map((aspect) =>
+                                        <div>
+                                            <dt><b class="text-brown-3xd">{aspect.name}</b> <span lang={foreignLang}>({aspect.foreign})</span></dt>
+                                            <dd>{aspect.text}</dd>
+                                        </div>
+                                    )}
+                                </dl>
+                            </details>
+                        </div>
+                    </article>
+                )}
+            </div>
+        </>
+    )}
+
+    <figure class="mx-auto mt-12 max-w-2xl" data-reveal>
+        <blockquote class="sea-quote text-center text-xl text-brown-3xd" lang="en">
+            {quoteOpen}The important thing in science is not so much to obtain new facts as to discover new ways of
+            thinking about them.{quoteClose}
+        </blockquote>
+        <figcaption class="mt-1 text-center font-edge text-sm text-foreground-muted">&ndash; Sir William H. Bragg</figcaption>
+    </figure>
+    <p class="mx-auto mt-6 max-w-2xl sea-justify text-foreground-secondary" data-reveal>
+        <T lang="de">
+            Die Vitruv-Architekturlehre besitzt keine überraschenden Aspekte und ist keine „Rocket Science“. Ganz
+            im Gegenteil: Vitruv greift bewußt bekannte, aber fundamentale Erkenntnisse der Software-Architektur
+            auf, um sie noch einmal explizit zu machen und wieder ins Bewußtsein heutiger Software-Architekten zu
+            bringen.
+        </T>
+        <T lang="en">
+            The Vitruv architecture teaching has no surprising aspects and is no “Rocket Science”. Quite
+            the contrary: Vitruv deliberately picks up well-known, but fundamental insights of software
+            architecture, in order to make them explicit once more and to bring them back into the awareness of
+            today’s software architects.
+        </T>
+    </p>
+    <p class="mx-auto mt-4 max-w-2xl text-center font-edge text-sm text-foreground-muted" data-reveal>
+        <T lang="de">
+            Die Darstellung folgt dem Fachartikel „Vitruv Architecture Tenets“ von Dr. Ralf S. Engelschall
+            vom 18. Januar 2025. Der Artikel ist kein Auszug aus dem Buchprojekt, sondern seine persönliche
+            Zusammenfassung des Projektstands.
+        </T>
+        <T lang="en">
+            The presentation follows the article “Vitruv Architecture Tenets” by Dr. Ralf S. Engelschall
+            of January 18, 2025. The article is not an excerpt from the book project, but his personal
+            summary of the state of the project.
+        </T>
+    </p>
+</section>
+

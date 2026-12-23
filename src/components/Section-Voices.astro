@@ -1,0 +1,149 @@
+---
+/*
+**  Software Engineering Academy (SEA) Website
+**  Copyright (c) 2025-2026 Dr. Ralf S. Engelschall <rse@engelschall.com>
+**  Licensed under Apache 2.0 <https://spdx.org/licenses/Apache-2.0>
+*/
+
+/*  "Voices" section: excerpts from the official lecture evaluations and from
+    the training feedback, rotated one at a time as a large pull quote by the
+    <Swiper> carousel below, on a full-bleed light brown band. The headline is
+    the default slot, the lead paragraph the "lead" slot. The section renders
+    nothing at all while no voice is given, so an empty list never surfaces as
+    an empty carousel.  */
+
+import SwingBand      from "./Widget-Swing-Band.astro"
+import SectionHead    from "./Widget-Section-Head.astro"
+import T              from "./Widget-Lang.astro"
+import type { Voice } from "../data/voices.ts"
+import { useLang }    from "../data/i18n.ts"
+import {
+    Swiper,
+    SwiperWrapper,
+    SwiperSlide,
+    SwiperButtonPrev,
+    SwiperButtonNext,
+    SwiperPagination
+}                     from "astro-swiper"
+
+interface Props {
+    voices: Voice[]
+    flip?:  boolean  /*  mirror the swings of the band  */
+}
+
+const { voices, flip = false } = Astro.props
+const { t, href }              = useLang(Astro)
+
+/*  whether voices on trainings are among the given ones  */
+const hasTrainings = voices.some((voice) => voice.training !== undefined)
+---
+{voices.length > 0 && (
+<section id="voices" class="sea-section sea-band">
+    <SwingBand flip={flip}/>
+
+    <SectionHead>
+        <slot/>
+        <Fragment slot="lead">
+            <slot name="lead"/>
+        </Fragment>
+    </SectionHead>
+
+    {/*  the pull-quote carousel: one voice at a time, auto-rotating while on
+         screen, and kept narrow so the quotes wrap into several short lines  */}
+    <div class="mx-auto mt-10 max-w-2xl sea-tile-dark p-3 shadow-xl sm:p-5" data-reveal>
+        <Swiper
+            class="voices"
+            options={{
+                slidesPerView: 1,
+                loop:          true,
+                autoplay:      { delay: 8000, disableOnInteraction: false, pauseOnMouseEnter: true },
+                navigation:    { prevEl: ".voices-prev", nextEl: ".voices-next" },
+                pagination:    { el: ".voices-pagination", clickable: true },
+                a11y:          {
+                    enabled:                 true,
+                    prevSlideMessage:        t("Vorherige Stimme", "Previous voice"),
+                    nextSlideMessage:        t("Nächste Stimme", "Next voice"),
+                    paginationBulletMessage: t("Zur Stimme {{index}}", "Go to voice {{index}}")
+                },
+                keyboard:      { enabled: true },
+                astro:         { intersectionObserver: { controlAutoplay: true } }
+            }}
+        >
+            <SwiperWrapper>
+                {/*  each slide carries the quote font metrics, so its minimum
+                    height of 5.5 line-heights reserves ample room for four lines of
+                    quote text plus the source line, while the slide's flex
+                    centering keeps shorter quotes vertically centered.  */}
+                {voices.map((voice) => (
+                    <SwiperSlide class="min-h-[5.5lh] px-10 py-2 text-xl leading-snug sm:px-12 sm:text-2xl">
+                        {/*  a classic pull quote: an oversized opening quotation mark
+                            beside the text, deliberately without a closing one  */}
+                        <blockquote class="flex w-full items-start gap-2 sm:gap-3">
+                            <span aria-hidden="true" class="-mt-[0.6em] shrink-0 select-none font-deco text-[5rem] leading-[0.6] text-brown-3xl sm:text-[6rem]">&bdquo;</span>
+                            <div class="min-w-0 flex-1 text-left">
+                                <p class="sea-quote text-white" lang={voice.lang ?? "de"}>
+                                    {voice.quote}
+                                </p>
+                                <footer class="mt-2 text-right font-edge text-sm text-brown-6xl">
+                                    &ndash; {voice.training !== undefined ? `msg, ${voice.training}` : "TUM, SEIP"}, {voice.term}
+                                </footer>
+                            </div>
+                        </blockquote>
+                    </SwiperSlide>
+                ))}
+            </SwiperWrapper>
+            <SwiperButtonPrev class="voices-prev"/>
+            <SwiperButtonNext class="voices-next"/>
+        </Swiper>
+
+        {/*  the pagination lives *outside* the carousel: Swiper resolves a
+            string selector document-wide, so it must not carry the default
+            ".swiper-pagination" class (which any other carousel would also
+            look for), and outside the container it is not clipped by its
+            "overflow: hidden" either.  */}
+        <SwiperPagination class="voices-pagination mt-4 flex items-center justify-center" addDefaultClass={false}/>
+    </div>
+
+    <p class="mx-auto mt-4 max-w-xl text-balance text-center font-edge text-sm text-foreground" data-reveal>
+        <T lang="de">
+            Auszüge aus den offiziellen Lehr-Evaluationen der Technischen Universität München (TUM)
+            zur Vorlesung <a href={href("/vorlesung/")}>SEIP</a>{hasTrainings && " und aus Rückmeldungen zu Schulungen bei msg"}, in der Schreibweise des Originals.
+        </T>
+        <T lang="en">
+            Excerpts from the official course evaluations of the Technical University of Munich (TUM)
+            for the lecture <a href={href("/vorlesung/")}>SEIP</a>{hasTrainings && " and from feedback on trainings at msg"}, in the spelling of the original.
+        </T>
+    </p>
+</section>
+)}
+
+<style is:global>
+    /*  theme the navigation of the voices carousel to the SEA palette  */
+    .voices {
+        --swiper-navigation-color:        var(--brown-6xl);
+        --swiper-navigation-size:         28px;
+        --swiper-navigation-sides-offset: 0px;
+    }
+
+    /*  every slide spans the full height of the carousel (which is dictated by
+        the longest quote) and centers its own quote within it, both
+        horizontally and vertically. The flex properties are declared here
+        rather than as utility classes on the slide, so they reliably beat
+        Swiper's own ".swiper-slide { display: block; height: 100% }" rule
+        independent of the stylesheet order.  */
+    .voices .swiper-slide {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: auto;
+    }
+
+    /*  the detached bullet row: themed to the SEA palette, while Swiper's
+        own horizontal bullet margins still apply.  */
+    .voices-pagination {
+        --swiper-pagination-color:                    var(--brown-3xl);
+        --swiper-pagination-bullet-inactive-color:    var(--brown-9xl);
+        --swiper-pagination-bullet-inactive-opacity:  0.45;
+    }
+</style>
+

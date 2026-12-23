@@ -1,0 +1,42 @@
+---
+/*
+**  Software Engineering Academy (SEA) Website
+**  Copyright (c) 2025-2026 Dr. Ralf S. Engelschall <rse@engelschall.com>
+**  Licensed under Apache 2.0 <https://spdx.org/licenses/Apache-2.0>
+*/
+
+/*  the "Didaktik" page: the Multimedia Didactics, i.e. the challenges, the
+    central thesis, and the 12 building blocks, followed by the studio, the
+    prize, and the material.  */
+
+import { Image }        from "astro:assets"
+import BaseLayout       from "../layouts/BaseLayout.astro"
+import Banner           from "../components/Section-Banner.astro"
+import SectionDidactics from "../components/Section-Didactics.astro"
+import SectionStudio    from "../components/Section-Studio.astro"
+import T                from "../components/Widget-Lang.astro"
+import { navItem }      from "../data/nav.ts"
+import { useLang }      from "../data/i18n.ts"
+import imgThinking      from "../assets/thinking.jpg"
+
+const { lang, t } = useLang(Astro)
+const page        = navItem(lang, "/didaktik/")
+---
+<BaseLayout title={page.title} description={page.description}>
+    <Banner eyebrow={page.label} title={t("Multimediale Didaktik für Software Engineering", "Multimedia Didactics for Software Engineering")}>
+        <T lang="de">
+            Graphische Lehrinhalte, multimediale Darstellungen und Interaktionen für die Rückkopplung mit den
+            Studierenden: seit 2019 entwickelt für die Vorlesung SEIP an der Technischen Universität München und
+            für Schulungen in der Industrie.
+        </T>
+        <T lang="en">
+            Graphical teaching content, multimedia presentations, and interactions for the feedback loop with the
+            students: developed since 2019 for the lecture SEIP at the Technical University of Munich (TUM) and
+            for trainings in industry.
+        </T>
+        <Image slot="aside" src={imgThinking} alt={t("Eine nachdenkliche Frau", "A thoughtful woman")} loading="eager" widths={[ 300, 600 ]} sizes="(min-width: 64rem) 14rem, 40vw" class="cover-card h-auto w-2/5 max-w-[13rem] lg:w-1/2"/>
+    </Banner>
+    <SectionDidactics/>
+    <SectionStudio/>
+</BaseLayout>
+

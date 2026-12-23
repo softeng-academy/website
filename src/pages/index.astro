@@ -1,0 +1,41 @@
+---
+/*
+**  Software Engineering Academy (SEA) Website
+**  Copyright (c) 2025-2026 Dr. Ralf S. Engelschall <rse@engelschall.com>
+**  Licensed under Apache 2.0 <https://spdx.org/licenses/Apache-2.0>
+*/
+
+/*  the landing page: the hero, the fields of activity, and the
+    voices of the participants, from which the site header leads on
+    into the individual content pages.  */
+
+import BaseLayout     from "../layouts/BaseLayout.astro"
+import Hero           from "../components/Section-Title.astro"
+import SectionMission from "../components/Section-Mission.astro"
+import SectionVoices  from "../components/Section-Voices.astro"
+import T              from "../components/Widget-Lang.astro"
+import { voicesHome } from "../data/voices.ts"
+---
+<BaseLayout>
+    <Hero/>
+    <SectionMission/>
+    <SectionVoices voices={voicesHome}>
+        <T lang="de">Stimmen der <span class="text-accent">Teilnehmer</span></T>
+        <T lang="en">Voices of the <span class="text-accent">Participants</span></T>
+        <Fragment slot="lead">
+            <T lang="de">
+                Wie unsere Lehre ankommt, sagen am besten diejenigen, für die sie gemacht ist: die Studierenden
+                der Vorlesung <b>Software Engineering in Industrial Practice (SEIP)</b> an der Technischen
+                Universität München und die Teilnehmer unserer <b>Schulungen</b> in der Industrie &mdash; in ihren
+                eigenen Worten.
+            </T>
+            <T lang="en">
+                How our teaching is received is best told by those for whom it is made: the students
+                of the lecture <b>Software Engineering in Industrial Practice (SEIP)</b> at the Technical
+                University of Munich (TUM) and the participants of our <b>trainings</b> in industry &mdash; in
+                their own words.
+            </T>
+        </Fragment>
+    </SectionVoices>
+</BaseLayout>
+

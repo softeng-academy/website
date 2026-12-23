@@ -1,0 +1,95 @@
+---
+/*
+**  Software Engineering Academy (SEA) Website
+**  Copyright (c) 2025-2026 Dr. Ralf S. Engelschall <rse@engelschall.com>
+**  Licensed under Apache 2.0 <https://spdx.org/licenses/Apache-2.0>
+*/
+
+/*  the "Lehre" page: the teaching tenets on Software Engineering and on
+    Software Architecture, followed by the book project Vitruv and its
+    Vitruv Architecture Tenets.  */
+
+import BaseLayout                                from "../layouts/BaseLayout.astro"
+import Banner                                    from "../components/Section-Banner.astro"
+import SectionTenets                             from "../components/Section-Tenets.astro"
+import SectionVitruv                             from "../components/Section-Vitruv.astro"
+import Diagram                                   from "../components/Widget-Diagram.astro"
+import T                                         from "../components/Widget-Lang.astro"
+import { useLang }                               from "../data/i18n.ts"
+import { navItem }                               from "../data/nav.ts"
+import { tenetsEngineering, tenetsArchitecture } from "../data/tenets.ts"
+import imgWorkflow                               from "../assets/workflow.jpg"
+
+const { lang, t } = useLang(Astro)
+const page        = navItem(lang, "/lehre/")
+---
+<BaseLayout title={page.title} description={page.description}>
+    <Banner eyebrow={page.label} title={page.title}>
+        <T lang="de">
+            Technologien und Methoden kommen und gehen. Wir lehren, was bleibt: {tenetsEngineering[lang].length} Grundsätze
+            zum Software Engineering und {tenetsArchitecture[lang].length} zur Software Architecture, mit Begründungen
+            und Beispielen, sowie die sechs Grundsätze der Vitruv-Architekturlehre.
+        </T>
+        <T lang="en">
+            Technologies and methods come and go. We teach what remains: {tenetsEngineering[lang].length} tenets
+            on Software Engineering and {tenetsArchitecture[lang].length} on Software Architecture, with rationales
+            and examples, as well as the six tenets of the Vitruv architecture teaching.
+        </T>
+        <p slot="aside" class="sea-note -rotate-3 text-center text-3xl sm:text-4xl" lang="en">
+            You cannot invent<br/>the future, if you don't<br/>know the past!
+        </p>
+    </Banner>
+
+    <SectionTenets id="software-engineering" tenets={tenetsEngineering[lang]}>
+        <T lang="de">Grundsätze zum <span class="text-accent">Software Engineering</span></T>
+        <T lang="en">Tenets on <span class="text-accent">Software Engineering</span></T>
+        <Fragment slot="note">
+            <T lang="de">
+                Disziplinen<br/>
+                vor Prozeß<br/>
+                und Handwerk!
+            </T>
+            <T lang="en">
+                Disciplines<br/>
+                before process<br/>
+                and craftsmanship!
+            </T>
+        </Fragment>
+        <Fragment slot="lead">
+            <T lang="de">
+                <b>Software Engineering</b> verstehen wir über Disziplinen und einen logischen Ablauf
+                von Arbeitsschritten &mdash; und erst nachrangig über den konkreten Prozeß und das Handwerk,
+                die beide starken Moden unterworfen sind.
+            </T>
+            <T lang="en">
+                We understand <b>Software Engineering</b> through disciplines and a logical workflow
+                of work steps &mdash; and only with lower priority through the concrete process and the
+                craftsmanship, which are both subject to strong fashions.
+            </T>
+        </Fragment>
+        <Diagram slot="figure" image={imgWorkflow} label={t("Schaubild Software Engineering Workflow mit den Zyklen Business, Development und Operations", "Diagram Software Engineering Workflow with the cycles Business, Development, and Operations")} compact>
+            {t("Der Software Engineering Workflow: Business, Development und Operations als verbundene Zyklen",
+                "The Software Engineering Workflow: Business, Development, and Operations as connected cycles")}
+        </Diagram>
+    </SectionTenets>
+
+    <SectionTenets id="software-architecture" tenets={tenetsArchitecture[lang]} band>
+        <T lang="de">Grundsätze zur <span class="text-accent">Software Architecture</span></T>
+        <T lang="en">Tenets on <span class="text-accent">Software Architecture</span></T>
+        <Fragment slot="lead">
+            <T lang="de">
+                <b>Software Architecture</b> ist eine Architektur-Disziplin mit langer Tradition. Unsere Grundsätze
+                reichen von der Haltung des Architekten &mdash; Vernunft, Beharrlichkeit, Angemessenheit &mdash; bis
+                zur konkreten Konstruktion über Dialoge, Daten, Module und Operationen.
+            </T>
+            <T lang="en">
+                <b>Software Architecture</b> is an architecture discipline with a long tradition. Our tenets
+                range from the attitude of the architect &mdash; reason, persistence, adequacy &mdash; to
+                the concrete construction through dialogs, data, modules, and operations.
+            </T>
+        </Fragment>
+    </SectionTenets>
+
+    <SectionVitruv/>
+</BaseLayout>
+

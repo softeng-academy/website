@@ -1,0 +1,52 @@
+---
+/*
+**  Software Engineering Academy (SEA) Website
+**  Copyright (c) 2025-2026 Dr. Ralf S. Engelschall <rse@engelschall.com>
+**  Licensed under Apache 2.0 <https://spdx.org/licenses/Apache-2.0>
+*/
+
+/*  the actual, scannable QR code for `site.url`, generated at build time and
+    surrounded by the standard 4-module quiet zone. No background is drawn, so
+    the code sits transparent on its surroundings, and the modules are stroked
+    in `currentColor`, so they inherit the wrapper's text color. `class` is
+    forwarded to the <svg> for sizing (e.g. "h-16 w-16").  */
+
+import QRCode      from "qrcode"
+import { site }    from "../data/site.ts"
+import { useLang } from "../data/i18n.ts"
+
+interface Props {
+    class?: string
+}
+
+const { class: className = "h-16 w-16" } = Astro.props
+const { t }                              = useLang(Astro)
+
+/*  one horizontal stroke per run of dark modules in a row  */
+const quiet   = 4
+const modules = QRCode.create(site.url, { errorCorrectionLevel: "M" }).modules
+const size    = modules.size
+const runs: string[] = []
+for (let y = 0; y < size; y++) {
+    let start = -1
+    for (let x = 0; x <= size; x++) {
+        const dark = x < size && modules.get(y, x) === 1
+        if (dark && start < 0)
+            start = x
+        else if (!dark && start >= 0) {
+            runs.push(`M${start + quiet} ${y + quiet + 0.5}h${x - start}`)
+            start = -1
+        }
+    }
+}
+---
+<svg
+    viewBox={`0 0 ${size + 2 * quiet} ${size + 2 * quiet}`}
+    shape-rendering="crispEdges"
+    class={className}
+    role="img"
+    aria-label={t(`QR-Code mit dem Link auf ${site.url}`, `QR code with the link to ${site.url}`)}
+>
+    <path stroke="currentColor" d={runs.join("")}/>
+</svg>
+

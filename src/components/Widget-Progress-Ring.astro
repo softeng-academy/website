@@ -1,0 +1,36 @@
+---
+/*
+**  Software Engineering Academy (SEA) Website
+**  Copyright (c) 2025-2026 Dr. Ralf S. Engelschall <rse@engelschall.com>
+**  Licensed under Apache 2.0 <https://spdx.org/licenses/Apache-2.0>
+*/
+
+/*  back-to-top button with a circular scroll-progress ring. The ring's fill and
+    the button's visibility/click are driven by the shared scroll logic in
+    Feature-Progress.astro, which must also be on the page.  */
+
+import { useLang } from "../data/i18n.ts"
+
+const { t } = useLang(Astro)
+---
+<button
+    id="back-to-top"
+    type="button"
+    aria-label={t("Zurück zum Seitenanfang", "Back to the top of the page")}
+    class="pointer-events-none fixed bottom-6 right-6 z-50 grid h-12 w-12 cursor-pointer place-items-center rounded-full bg-background opacity-0 shadow-lg transition-opacity duration-300 focus-visible:opacity-100!"
+>
+    <svg class="absolute inset-0 h-12 w-12 -rotate-90" viewBox="0 0 44 44" fill="none">
+        <circle cx="22" cy="22" r="20" stroke="var(--brown-9xl)" stroke-width="2" />
+        <circle
+            id="back-to-top-ring"
+            cx="22" cy="22" r="20"
+            stroke="var(--brown-3xl)" stroke-width="2"
+            stroke-linecap="round"
+            pathLength="1"
+            stroke-dasharray="1"
+            stroke-dashoffset="1"
+        />
+    </svg>
+    <span class="relative font-bold text-brown-3xd">↑</span>
+</button>
+

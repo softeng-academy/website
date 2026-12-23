@@ -1,0 +1,56 @@
+---
+/*
+**  Software Engineering Academy (SEA) Website
+**  Copyright (c) 2025-2026 Dr. Ralf S. Engelschall <rse@engelschall.com>
+**  Licensed under Apache 2.0 <https://spdx.org/licenses/Apache-2.0>
+*/
+
+/*  the "Vorlesung" page: the TUM course SEIP at a glance, the ways of
+    participating, the voices of the students, and their overall ratings.  */
+
+import BaseLayout        from "../layouts/BaseLayout.astro"
+import Banner            from "../components/Section-Banner.astro"
+import SectionLecture    from "../components/Section-Lecture.astro"
+import SectionVoices     from "../components/Section-Voices.astro"
+import SectionRatings    from "../components/Section-Ratings.astro"
+import Diagram           from "../components/Widget-Diagram.astro"
+import T                 from "../components/Widget-Lang.astro"
+import { navItem }       from "../data/nav.ts"
+import { voicesLecture } from "../data/voices.ts"
+import { useLang }       from "../data/i18n.ts"
+import imgLecture        from "../assets/lecture.png"
+
+const { lang, t } = useLang(Astro)
+const page        = navItem(lang, "/vorlesung/")
+---
+<BaseLayout title={page.title} description={page.description}>
+    <Banner eyebrow={t("Vorlesung SEIP", "Lecture SEIP")} title="Software Engineering in der industriellen Praxis" titleLang="de">
+        <T lang="de">
+            Die Vorlesung SEIP (IN2235) an der Technischen Universität München vermittelt die wesentlichen Konzepte
+            des Software Engineering und seiner „Königsdisziplin“ Software Architecture aus Sicht der Industrie.
+        </T>
+        <T lang="en">
+            The lecture SEIP (IN2235, Software Engineering in Industrial Practice) at the Technical University of
+            Munich (TUM) conveys the essential concepts of Software Engineering and its “supreme discipline”
+            Software Architecture from the perspective of the industry.
+        </T>
+        <Diagram slot="aside" image={imgLecture} label={t("Vorlesung SEIP im Studio mit eingeblendetem Quiz", "Lecture SEIP in the studio with an overlaid quiz")} compact class="w-full"/>
+    </Banner>
+    <SectionLecture/>
+    <SectionVoices voices={voicesLecture} flip>
+        <T lang="de">Weitere Stimmen der <span class="text-accent">Studierenden</span></T>
+        <T lang="en">More Voices of the <span class="text-accent">Students</span></T>
+        <Fragment slot="lead">
+            <T lang="de">
+                Die Freitext-Kommentare der Evaluationen zeigen, was die Studierenden an der Vorlesung
+                schätzen: das Format, die Medien und die Art des Vortrags.
+            </T>
+            <T lang="en">
+                The free-text comments of the evaluations show what the students appreciate about the
+                lecture: the format, the media, and the style of the presentation.
+            </T>
+        </Fragment>
+    </SectionVoices>
+    <SectionRatings/>
+</BaseLayout>
+

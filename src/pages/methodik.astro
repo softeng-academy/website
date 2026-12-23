@@ -1,0 +1,28 @@
+---
+/*
+**  Software Engineering Academy (SEA) Website
+**  Copyright (c) 2025-2026 Dr. Ralf S. Engelschall <rse@engelschall.com>
+**  Licensed under Apache 2.0 <https://spdx.org/licenses/Apache-2.0>
+*/
+
+/*  the "Methodik" page: the methodical foundations of the SEA.  */
+
+import BaseLayout         from "../layouts/BaseLayout.astro"
+import Banner             from "../components/Section-Banner.astro"
+import SectionMethodology from "../components/Section-Methodology.astro"
+import { navItem }        from "../data/nav.ts"
+import { useLang }        from "../data/i18n.ts"
+
+const { lang, t } = useLang(Astro)
+const page        = navItem(lang, "/methodik/")
+---
+<BaseLayout title={page.title} description={page.description}>
+    <Banner eyebrow={page.label} title={page.title}>
+        {t("Architecture Fundamentals, Engineering Fundamentals, TRUE Manifesto und Standard Versioning: " +
+            "das Wissen, die Haltung und die Konventionen, auf denen gutes Software Engineering aufbaut.",
+            "Architecture Fundamentals, Engineering Fundamentals, TRUE Manifesto, and Standard Versioning: " +
+            "the knowledge, the attitude, and the conventions on which good Software Engineering builds.")}
+    </Banner>
+    <SectionMethodology/>
+</BaseLayout>
+

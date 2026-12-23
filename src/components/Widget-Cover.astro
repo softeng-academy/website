@@ -1,0 +1,86 @@
+---
+/*
+**  Software Engineering Academy (SEA) Website
+**  Copyright (c) 2025-2026 Dr. Ralf S. Engelschall <rse@engelschall.com>
+**  Licensed under Apache 2.0 <https://spdx.org/licenses/Apache-2.0>
+*/
+
+/*  the cover of a page: a brown panel, laid across the whole viewport width
+    and bounded by the horizontal SEA swing along its bottom edge, like the
+    page footer is along its top edge. The headline block is the default slot,
+    the accompanying picture the "aside" slot; below the `lg` breakpoint the
+    two stack. The cover also clears the fixed site header.  */
+
+import Swing from "./Widget-Swing.astro"
+
+interface Props {
+    id?: string
+}
+
+const { id } = Astro.props
+---
+{/*  the bottom margin leaves the room the swing of the cover extends into, plus, from the
+    `sm` breakpoint upwards, the room for the annotation above the following headline  */}
+<section id={id} class="relative isolate mb-[clamp(3rem,7vw,6.5rem)] bg-brown-3xl text-brown-3xl sm:mb-[calc(clamp(3rem,7vw,6.5rem)+2.25rem)]">
+    <Swing edge="bottom" class="absolute inset-x-0 top-full -mt-px h-[clamp(1.5rem,5vw,4.5rem)] w-full"/>
+
+    {/*  the bottom padding has to exceed the 40px extent of the card shadow, as the swing covers the rest  */}
+    <div class="sea-container grid items-center gap-x-16 gap-y-10 pb-12 pt-28 lg:grid-cols-[1.2fr_1fr] lg:pt-32">
+        <div class="cover-stagger text-white">
+            <slot/>
+        </div>
+        <div class="cover-aside flex flex-col items-center justify-center">
+            <slot name="aside"/>
+        </div>
+    </div>
+</section>
+
+<style is:global>
+    /*  cover entrance animation: the cover children stagger in on load  */
+    @keyframes cover-slide-up {
+        from { opacity: 0; transform: translateY(60px); }
+        to   { opacity: 1; transform: translateY(0); }
+    }
+    .cover-stagger > * {
+        animation: cover-slide-up 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .cover-stagger > *:nth-child(1) { animation-delay: 0ms; }
+    .cover-stagger > *:nth-child(2) { animation-delay: 90ms; }
+    .cover-stagger > *:nth-child(3) { animation-delay: 180ms; }
+    .cover-stagger > *:nth-child(4) { animation-delay: 270ms; }
+
+    @media (prefers-reduced-motion: reduce) {
+        .cover-stagger > * { animation: none; }
+    }
+
+    /*  the cover headline, set in white on the brown panel  */
+    .cover-title {
+        color: #FFFFFF;
+        text-wrap: balance;
+    }
+
+    /*  the discreet label above the cover headline  */
+    .cover-eyebrow {
+        font-family: var(--font-edge);
+        font-size: 0.875rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: #FFFFFF;
+    }
+
+    /*  a picture on the cover sits on its own white canvas, and a hand-written
+        note is set in white, or in dark brown on such a canvas  */
+    .cover-card {
+        border-radius: 1rem;
+        background: #FFFFFF;
+        padding: 1rem;
+        box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.25);
+    }
+    .cover-aside .sea-note {
+        color: #FFFFFF;
+    }
+    .cover-card .sea-note {
+        color: var(--brown-3xd);
+    }
+</style>
+

@@ -1,0 +1,22 @@
+---
+/*
+**  Software Engineering Academy (SEA) Website
+**  Copyright (c) 2025-2026 Dr. Ralf S. Engelschall <rse@engelschall.com>
+**  Licensed under Apache 2.0 <https://spdx.org/licenses/Apache-2.0>
+*/
+
+/*  a piece of content in one language: like a <Fragment>, but rendered
+    only on the pages of that very language. A text is hence given once per
+    language, as sibling <T lang="de"> and <T lang="en"> elements: the
+    markup counterpart of the string picker t().  */
+
+import { useLang, type Lang } from "../data/i18n.ts"
+
+interface Props {
+    lang: Lang  /*  the language of the content  */
+}
+
+const show = Astro.props.lang === useLang(Astro).lang
+---
+{show && <slot/>}
+

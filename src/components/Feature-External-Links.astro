@@ -1,0 +1,29 @@
+---
+/*
+**  Software Engineering Academy (SEA) Website
+**  Copyright (c) 2025-2026 Dr. Ralf S. Engelschall <rse@engelschall.com>
+**  Licensed under Apache 2.0 <https://spdx.org/licenses/Apache-2.0>
+*/
+
+/*  external-link targeting: make every off-site link ("http"/"https" target)
+    open in a new browser tab, so following a reference never tears the visitor
+    out of the site.  */
+---
+<script is:inline>
+    (function () {
+        document.querySelectorAll("a[href^=\"http\"]").forEach(function (link) {
+            /*  respect an explicitly authored target (the opt-out).  */
+            if (link.hasAttribute("target"))
+                return
+
+            /*  skip absolute links into this very site  */
+            if (link.hostname === location.hostname)
+                return
+
+            /*  open in a new tab, without exposing the opener and the referrer  */
+            link.setAttribute("target", "_blank")
+            link.relList.add("noopener", "noreferrer")
+        })
+    })()
+</script>
+

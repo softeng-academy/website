@@ -1,0 +1,429 @@
+---
+/*
+**  Software Engineering Academy (SEA) Website
+**  Copyright (c) 2025-2026 Dr. Ralf S. Engelschall <rse@engelschall.com>
+**  Licensed under Apache 2.0 <https://spdx.org/licenses/Apache-2.0>
+*/
+
+/*  floating site header: the SEA logo, the site-wide page nav (highlighting
+    the current page via `nav-spy`/`is-active`), the separate academy entry,
+    the language switch, and the scroll-progress bar along its bottom edge.  */
+
+import { nav }                                   from "../data/nav.ts"
+import { langs, langNames, localPaths, useLang } from "../data/i18n.ts"
+import NavEntry                                  from "./Widget-Nav-Entry.astro"
+import ProgressBar                               from "./Widget-Progress-Bar.astro"
+
+const { lang, t, href }                                       = useLang(Astro)
+const { home: navHome, items: navItems, academy: navAcademy } = nav[lang]
+
+/*  the very same page in each language, for the language switch  */
+const paths = localPaths(Astro.url.pathname)
+
+/*  the route path of the currently rendered page, normalized to the trailing
+    slash the nav entries carry (the dev server serves them without one)  */
+const current = Astro.url.pathname.replace(/\/*$/, "/")
+---
+<header class="fixed inset-x-0 top-0 z-50 border-b border-border/60">
+    {/*  header background as a separate layer: a `backdrop-filter` on the
+         <header> itself would nullify the blur of the mobile nav panel.  */}
+    <div
+        class="nav-bar-bg pointer-events-none absolute inset-0 -z-10"
+        aria-hidden="true"
+    ></div>
+    {/*  the container carries the very width and padding of the page content,
+         so the leading home logo and the trailing language switch sit exactly on
+         the left and right border of the pages below.  */}
+    <div class="sea-container flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-3">
+        {/*  below the `lg` breakpoint the nav collapses into the `#nav-menu`
+             panel, which takes the home entry with it, so the logo is shown
+             here on its own instead.  */}
+        <a href={href("/")} aria-label={navHome.label} class="link-plain flex items-center lg:hidden">
+            <img src="/assets/sea-logo.svg" alt="Software Engineering Academy" class="h-10 w-auto"/>
+        </a>
+
+        {/*  hamburger toggle: visible only below the `lg` breakpoint, where the
+             nav collapses into the `#nav-menu` panel below.  */}
+        <button
+            id="nav-toggle"
+            type="button"
+            aria-label={t("Navigation ein- und ausblenden", "Show and hide the navigation")}
+            aria-controls="nav-menu"
+            aria-expanded="false"
+            class="flex cursor-pointer items-center rounded-md border border-border px-2 py-1 text-foreground-secondary transition-colors hover:border-border-strong hover:text-foreground lg:hidden"
+        >
+            <span class="nav-toggle-open w-5 justify-center text-xl leading-none text-accent not-[.hidden]:inline-flex">☰</span><span class="nav-toggle-close hidden w-5 justify-center text-xl leading-none text-accent not-[.hidden]:inline-flex">✕</span>
+        </button>
+
+        {/*  the collapsible navigation panel: a horizontal in-line nav from the
+             `lg` breakpoint upwards, and (below it) an auto-width drop-down panel
+             anchored to the top-right of the header, toggled by `#nav-toggle`
+             via the `data-open` attribute.  */}
+        <div
+            id="nav-menu"
+            class="link-plain nav-menu-panel absolute right-6 top-full hidden w-auto flex-col items-end gap-y-1.5 rounded-md rounded-t-none border border-border/60 p-4 shadow-lg data-[open]:flex lg:static lg:top-auto lg:flex lg:flex-1 lg:flex-row lg:items-center lg:justify-between lg:gap-x-5 lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none"
+        >
+            <nav aria-label={t("Hauptnavigation", "Main navigation")} class="flex min-w-0 flex-col flex-wrap items-end gap-x-4 gap-y-1 font-display text-base font-semibold lg:flex-row lg:items-center xl:gap-x-6">
+                {/*  the SEA logo is the label of the home entry  */}
+                <NavEntry entry={navHome} current={current} labelHidden>
+                    <img src="/assets/sea-logo.svg" alt="" class="hidden h-10 w-auto lg:block"/>
+                    <span class="lg:hidden">{navHome.label}</span>
+                </NavEntry>
+                {navItems.map((entry) =>
+                    <NavEntry entry={entry} current={current}/>
+                )}
+            </nav>
+            <nav aria-label={navAcademy.label} class="flex flex-col flex-wrap items-end gap-x-4 gap-y-1 font-display text-base font-semibold lg:flex-row lg:items-center xl:gap-x-6">
+                {/*  the SEA signet is part of the very entry it labels, so
+                     the box of the open pull-down surrounds both  */}
+                <NavEntry entry={navAcademy} current={current} align="right">
+                    <img src="/assets/sea-icon.svg" alt="" class="h-[1.2rem] w-auto"/>
+                </NavEntry>
+
+                {/*  the language switch: leads to the very same page in the
+                     other language and records the choice (see the script)  */}
+                <div class="flex items-center gap-x-1.5 font-edge text-sm" role="group" aria-label={t("Sprache", "Language")}>
+                    {langs.map((code, i) => (
+                        <>
+                            {i > 0 && <span class="text-border-strong" aria-hidden="true">|</span>}
+                            <a
+                                href={paths[code]}
+                                hreflang={code}
+                                lang={code}
+                                data-lang={code}
+                                title={langNames[code]}
+                                aria-label={langNames[code]}
+                                aria-current={code === lang ? "true" : undefined}
+                                class:list={[ "nav-spy uppercase transition-colors", { "is-active font-bold": code === lang } ]}
+                            >
+                                {code}
+                            </a>
+                        </>
+                    ))}
+                </div>
+            </nav>
+        </div>
+    </div>
+    <ProgressBar/>
+</header>
+
+{/*  header behavior: open/close the collapsed nav panel and the group
+     pull-downs, mark the nav entries selected by the current viewport, and
+     record the chosen language.  */}
+<script is:inline>
+    (function () {
+        const btn  = document.getElementById("nav-toggle")
+        const menu = document.getElementById("nav-menu")
+        if (!btn || !menu) return
+        const setOpen = function (open) {
+            menu.toggleAttribute("data-open", open)
+            btn.setAttribute("aria-expanded", open ? "true" : "false")
+            btn.querySelector(".nav-toggle-open").classList.toggle("hidden", open)
+            btn.querySelector(".nav-toggle-close").classList.toggle("hidden", !open)
+        }
+
+        /*  the navigation groups, each carrying a pull-down panel  */
+        const groups = Array.from(menu.querySelectorAll(".nav-group"))
+
+        /*  open/close the pull-down panel of a single navigation group (above
+            the `lg` breakpoint, hovering a group opens it via CSS as well).  */
+        const setGroupOpen = function (group, open) {
+            const toggle = group.querySelector(".nav-group-toggle")
+            const panel  = group.querySelector(".nav-group-menu")
+            panel.toggleAttribute("data-open", open)
+            if (toggle.tagName === "BUTTON")
+                toggle.setAttribute("aria-expanded", open ? "true" : "false")
+        }
+        const closeGroups = function (except) {
+            groups.forEach(function (group) {
+                if (group !== except)
+                    setGroupOpen(group, false)
+            })
+        }
+
+        /*  a group whose label is a page of its own carries a link instead of
+            a toggle button, so its panel is opened by hovering alone.  */
+        const hoverable = window.matchMedia("(width >= 64rem)")
+        groups.forEach(function (group) {
+            const toggle = group.querySelector(".nav-group-toggle")
+            if (toggle.tagName !== "BUTTON")
+                return
+            toggle.addEventListener("click", function (ev) {
+                /*  above the `lg` breakpoint hover or focus already opened the
+                    panel, so a pointer click (`detail` > 0) just drops its focus,
+                    which would hold the panel open via `:focus-within`  */
+                if (hoverable.matches) {
+                    if (ev.detail > 0)
+                        toggle.blur()
+                    return
+                }
+                const open = !group.querySelector(".nav-group-menu").hasAttribute("data-open")
+                closeGroups(group)
+                setGroupOpen(group, open)
+            })
+        })
+
+        btn.addEventListener("click", function () {
+            closeGroups()
+            setOpen(!menu.hasAttribute("data-open"))
+        })
+
+        /*  clicking an entry closes the navigation again. A click leaves the
+            pointer resting on the group, where the hover above the `lg`
+            breakpoint would immediately re-open the pull-down panel, so the
+            group is additionally held shut there until the pointer has left or
+            re-entered it or the focus has returned to it.  */
+        menu.querySelectorAll("a").forEach(function (link) {
+            link.addEventListener("click", function () {
+                const group = link.closest(".nav-group")
+                if (group !== null && hoverable.matches)
+                    group.setAttribute("data-closed", "")
+                closeGroups()
+                setOpen(false)
+            })
+        })
+        groups.forEach(function (group) {
+            group.addEventListener("pointerenter", function () {
+                group.removeAttribute("data-closed")
+            })
+            group.addEventListener("pointerleave", function () {
+                group.removeAttribute("data-closed")
+            })
+            group.addEventListener("focusin", function () {
+                group.removeAttribute("data-closed")
+            })
+        })
+
+        /*  close the open panels when clicking anywhere outside of them or the
+            toggle button (the toggles handle their own clicks above).  */
+        document.addEventListener("click", function (ev) {
+            groups.forEach(function (group) {
+                if (!group.contains(ev.target))
+                    setGroupOpen(group, false)
+            })
+            if (!menu.hasAttribute("data-open"))
+                return
+            if (menu.contains(ev.target) || btn.contains(ev.target))
+                return
+            setOpen(false)
+        })
+    })()
+
+    /*  selection of the navigation entries and recording of the language  */
+    ;(function () {
+        const menu = document.getElementById("nav-menu")
+        if (!menu) return
+        const groups = Array.from(menu.querySelectorAll(".nav-group"))
+
+        /*  the section entries ("/foo/bar/#quux") whose target section lives on
+            the very page shown, paired with that target element. The targets
+            are parsed after this header, so they are picked up once the whole
+            document stands.  */
+        const sections = []
+        const collectSections = function () {
+            const here = location.pathname.replace(/\/*$/, "/")
+            menu.querySelectorAll("[data-nav-path]").forEach(function (link) {
+                const path = link.getAttribute("data-nav-path")
+                const at   = path.indexOf("#")
+
+                /*  the page has to match as well: the same fragment name may
+                    well address a section on another page, too  */
+                if (at < 0 || path.slice(0, at) !== here)
+                    return
+                const el = document.getElementById(path.slice(at + 1))
+                if (el !== null)
+                    sections.push({ link, el })
+            })
+            syncActive()
+        }
+
+        /*  mark the navigation entries selected by the current viewport: an
+            entry addressing a page is selected while that page is shown, an
+            entry addressing a section while that section is the one scrolled
+            to, and a group label while it or any of its members is selected.
+            None of this is known at build-time, so the rendered state is
+            refined here and kept in sync while the page is scrolled.  */
+        const syncActive = function () {
+            const here = location.pathname.replace(/\/*$/, "/")
+
+            /*  the section scrolled to: the last one whose top edge has
+                passed the mark 200px below the viewport top. The mark sits well
+                below the fixed header, so a section jumped to by its fragment
+                -- which lands at the `scroll-padding-top` of 6rem -- counts
+                as entered right away.  */
+            let entered = sections.length > 0 ? sections[0].link : null
+            sections.forEach(function (section) {
+                if (section.el.getBoundingClientRect().top <= 200)
+                    entered = section.link
+            })
+
+            /*  at the page end the last section counts as entered, even if its
+                top edge cannot reach the mark anymore  */
+            const bottom = document.documentElement.scrollHeight - 1
+            if (sections.length > 0 && window.scrollY > 0 && window.scrollY + window.innerHeight >= bottom)
+                entered = sections[sections.length - 1].link
+
+            menu.querySelectorAll("[data-nav-path]").forEach(function (link) {
+                const path   = link.getAttribute("data-nav-path")
+                const at     = path.indexOf("#")
+                const active = at < 0 ? here === path : link === entered
+                link.classList.toggle("is-active", active)
+                if (active)
+                    link.setAttribute("aria-current", at < 0 ? "page" : "true")
+                else
+                    link.removeAttribute("aria-current")
+            })
+            groups.forEach(function (group) {
+                const toggle = group.querySelector(".nav-group-toggle")
+                const own    = toggle.hasAttribute("data-nav-path") && toggle.classList.contains("is-active")
+                toggle.classList.toggle("is-active",
+                    own || group.querySelector(".nav-group-menu .is-active") !== null)
+            })
+        }
+        syncActive()
+        if (document.readyState === "loading")
+            document.addEventListener("DOMContentLoaded", collectSections)
+        else
+            collectSections()
+        window.addEventListener("hashchange", syncActive)
+
+        /*  follow the scrolling, coalesced into one pass per rendered frame  */
+        let pending = false
+        window.addEventListener("scroll", function () {
+            if (pending)
+                return
+            pending = true
+            window.requestAnimationFrame(function () {
+                pending = false
+                syncActive()
+            })
+        }, { passive: true })
+
+        /*  the language switch records the chosen language, so every later
+            visit starts in it (see the language selection of the layout);
+            the fragment is carried along, as both languages share the ids  */
+        menu.querySelectorAll("a[data-lang]").forEach(function (link) {
+            link.addEventListener("click", function () {
+                try {
+                    localStorage.setItem("sea-lang", link.getAttribute("data-lang"))
+                }
+                catch (err) {
+                    /*  without storage the choice holds for this page only  */
+                }
+                link.hash = location.hash
+            })
+        })
+    })()
+</script>
+
+<style is:global>
+    /*  the nav links rest in the dark grey of the body text instead of the
+        link color of the prose, and the nav link of the currently rendered
+        page (and any hovered link) adopts the accent color (brown); weight
+        is left unchanged.  */
+    .nav-spy { color: var(--foreground-secondary); }
+    .nav-spy.is-active,
+    .nav-spy:hover { color: var(--accent); }
+
+    /*  the pull-down panel of a navigation group: opened by clicking its
+        label (which sets the `data-open` attribute) and, from the `lg`
+        breakpoint upwards, also by hovering or focusing the group itself.  */
+    .nav-group-menu[data-open] { display: flex; }
+
+    /*  a group whose label is a page of its own carries a link instead of a
+        toggle button, so below the `lg` breakpoint -- where hovering is no
+        option -- its members are listed permanently in the collapsed panel  */
+    @media (width < 64rem) {
+        .nav-group-menu.nav-group-static { display: flex; }
+    }
+
+    /*  a group label (even a bare <button>) adopts the color of the nav links,
+        and keeps the height of a text line (even with just an icon), so all
+        pull-down panels start at the same offset  */
+    .nav-group-toggle {
+        color:      var(--foreground-secondary);
+        min-height: 1.5em;
+    }
+
+    /*  a group label adopts the accent color (brown) exactly while it or
+        one of its pull-down members is selected. Hovering adds the color only
+        for a label which is a page of its own, through the .nav-spy rule
+        above; a bare label carries no .nav-spy class at all.  */
+    .nav-group-toggle.is-active { color: var(--accent); }
+
+    /*  translucent, blurred background shared by the header bar and the
+        collapsed nav panel, cleared for the latter from the `lg` breakpoint
+        upwards, where the nav is an inline part of the header  */
+    .nav-bar-bg,
+    .nav-menu-panel {
+        background: color-mix(in oklch, var(--background) 88%, transparent);
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+    }
+    @media (width >= 64rem) {
+        .nav-menu-panel {
+            background: transparent;
+            -webkit-backdrop-filter: none;
+            backdrop-filter: none;
+        }
+
+        /*  here a navigation group also opens on hovering or focusing it  */
+        .nav-group:hover        .nav-group-menu,
+        .nav-group:focus-within .nav-group-menu { display: flex; }
+
+        /*  the flat light brown shared by the box of an open group label and
+            the box of its pull-down panel, so the two read as one body.  */
+        .nav-group {
+            --nav-group-bg: var(--brown-9xl);
+        }
+
+        /*  an open group casts a single drop shadow around the joint outline
+            of its label box and its panel, so the shadow has no seam either  */
+        .nav-group:hover,
+        .nav-group:focus-within,
+        .nav-group:has(:where(.nav-group-toggle[aria-expanded="true"])) {
+            filter: drop-shadow(0 4px 10px rgb(68 40 12 / 0.30));
+        }
+
+        /*  the group pull-down panel joins the label box seamlessly  */
+        .nav-group-panel {
+            background: var(--nav-group-bg);
+        }
+
+        /*  while its panel is open, the group label wears the very box the
+            panel wears, joined to it without a seam. It is drawn as a
+            pseudo-element bled out of the label box, so the neighboring nav
+            entries keep their places.  */
+        .nav-group:hover        .nav-group-toggle::before,
+        .nav-group:focus-within .nav-group-toggle::before,
+        .nav-group-toggle[aria-expanded="true"]::before {
+            content: "";
+            position: absolute;
+            inset: -0.5rem -0.75rem 0;
+            z-index: -1;
+            border-radius: 0.375rem 0.375rem 0 0;
+            background: var(--nav-group-bg);
+        }
+    }
+
+    /*  below the `xl` breakpoint the nav entries sit just 0.5rem apart, so
+        the label box bleeds out by half of that gap only, never covering the
+        neighboring entries  */
+    @media (64rem <= width < 80rem) {
+        .nav-group:hover        .nav-group-toggle::before,
+        .nav-group:focus-within .nav-group-toggle::before,
+        .nav-group-toggle[aria-expanded="true"]::before {
+            inset: -0.375rem -0.25rem 0;
+        }
+    }
+
+    /*  a group held shut after a click on one of its entries, until the
+        pointer has left or re-entered it or the focus has returned to it. It
+        comes last on purpose: it has to beat the hover-driven opening above,
+        which carries the very same specificity, and hence wins by source
+        order alone.  */
+    .nav-group[data-closed]                           { filter: none; }
+    .nav-group[data-closed] .nav-group-menu           { display: none; }
+    .nav-group[data-closed] .nav-group-toggle::before { content: none; }
+</style>
+

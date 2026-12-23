@@ -1,0 +1,117 @@
+---
+/*
+**  Software Engineering Academy (SEA) Website
+**  Copyright (c) 2025-2026 Dr. Ralf S. Engelschall <rse@engelschall.com>
+**  Licensed under Apache 2.0 <https://spdx.org/licenses/Apache-2.0>
+*/
+
+/*  base layout for every page of the SEA site: SEO head, a floating header
+    with a scroll-progress bar, a footer, and a back-to-top button with a
+    scroll-progress ring. The scroll-reveal IntersectionObserver and the
+    scroll-progress logic are vendored and adapted from Astro Rocket (MIT).  */
+
+import                                     "../styles/theme.css"
+import { site }                       from "../data/site.ts"
+import { langs, localPaths, useLang } from "../data/i18n.ts"
+import PageHeader                     from "../components/Section-Header.astro"
+import PageFooter                     from "../components/Section-Footer.astro"
+import ModalImage                     from "../components/Modal-Image.astro"
+import ModalQR                        from "../components/Modal-QR.astro"
+import ProgressRing                   from "../components/Widget-Progress-Ring.astro"
+import Progress                       from "../components/Feature-Progress.astro"
+import ScrollReveal                   from "../components/Feature-Scroll-Reveal.astro"
+import ExternalLinks                  from "../components/Feature-External-Links.astro"
+
+interface Props {
+    title?:       string   /*  page title, prefixed onto the site title  */
+    description?: string   /*  page meta description                     */
+}
+
+const { title, description } = Astro.props
+const { lang }               = useLang(Astro)
+
+/*  the metadata of the page, falling back to the one of the site  */
+const pageTitle = title !== undefined ? `${title} — ${site.title}` : site.title
+const pageDesc  = description ?? site.description[lang]
+const canonical = new URL(Astro.url.pathname, Astro.site).href
+
+/*  the very same page in the other language  */
+const paths = localPaths(Astro.url.pathname)
+const other =lang === "de" ? "en" : "de"
+---
+<!DOCTYPE html>
+<html lang={lang}>
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+        {/*  language selection: the language once chosen by the visitor wins,
+             else the first German or English entry of the browser languages,
+             else English. A page in another language than that is replaced by
+             its counterpart, before anything is rendered. Crawlers are left
+             alone, so they index both languages.  */}
+        <script is:inline define:vars={{ lang, otherPath: paths[other] }}>
+            (function () {
+                let wanted
+                try {
+                    wanted = localStorage.getItem("sea-lang")
+                }
+                catch (err) {
+                    /*  without storage no choice can be recorded, so keep the page  */
+                    return
+                }
+                if (wanted !== "de" && wanted !== "en") {
+                    const list = navigator.languages?.length > 0 ?
+                        navigator.languages : [ navigator.language || "" ]
+                    wanted = list
+                        .map((entry) => entry.slice(0, 2).toLowerCase())
+                        .find((code) => code === "de" || code === "en") ?? "en"
+                }
+                if (wanted !== lang && !/bot|crawl|spider|slurp|preview/i.test(navigator.userAgent))
+                    location.replace(otherPath +location.search + location.hash)
+            })()
+        </script>
+
+        <link rel="icon" type="image/svg+xml" href="/assets/sea-icon.svg" />
+        <link rel="canonical" href={canonical} />
+        {langs.map((code) =>
+            <link rel="alternate" hreflang={code} href={new URL(paths[code], Astro.site).href} />
+        )}
+        <link rel="alternate" hreflang="x-default" href={new URL(paths.en, Astro.site).href} />
+        <meta name="theme-color" content={site.themeColor} />
+
+        <title>{pageTitle}</title>
+        <meta name="description" content={pageDesc} />
+        <meta name="author" content={site.author} />
+
+        <meta property="og:type" content="website" />
+        <meta property="og:locale" content={lang === "de" ? "de_DE" : "en_US"} />
+        <meta property="og:title" content={pageTitle} />
+        <meta property="og:description" content={pageDesc} />
+        <meta property="og:url" content={canonical} />
+        <meta name="twitter:card" content="summary" />
+    </head>
+    <body>
+        <PageHeader/>
+
+        {/*  "relative isolate" gives the full-bleed swing bands of the
+             sections their stacking context, so they stay below the page
+             content. Every page opens with its own cover (the hero or the
+             page banner), which also clears the fixed header.  */}
+        <main class="relative isolate">
+            <slot/>
+        </main>
+
+        <PageFooter/>
+
+        <ModalImage/>
+        <ModalQR/>
+
+        <ProgressRing/>
+        <Progress/>
+
+        <ScrollReveal/>
+        <ExternalLinks/>
+    </body>
+</html>
+

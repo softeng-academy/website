@@ -1,0 +1,207 @@
+---
+/*
+**  Software Engineering Academy (SEA) Website
+**  Copyright (c) 2025-2026 Dr. Ralf S. Engelschall <rse@engelschall.com>
+**  Licensed under Apache 2.0 <https://spdx.org/licenses/Apache-2.0>
+*/
+
+/*  "Studio" sections: how a lecture of the Multimedia Didactics looks, the
+    honest evaluation of the approach, the Balzert Prize it was awarded,
+    and the material for digging deeper.  */
+
+import Check          from "@lucide/astro/icons/check"
+import TriangleAlert  from "@lucide/astro/icons/triangle-exclamation-point"
+import FileText       from "@lucide/astro/icons/file-text"
+import Presentation   from "@lucide/astro/icons/presentation"
+import Video          from "@lucide/astro/icons/video"
+import MonitorPlay    from "@lucide/astro/icons/monitor-play"
+import SwingBand      from "./Widget-Swing-Band.astro"
+import SectionHead    from "./Widget-Section-Head.astro"
+import T              from "./Widget-Lang.astro"
+import Diagram        from "./Widget-Diagram.astro"
+import { pros, cons } from "../data/didactics.ts"
+import imgLecture     from "../assets/lecture.png"
+import { useLang }    from "../data/i18n.ts"
+
+const { lang, t } = useLang(Astro)
+
+/*  the material for digging deeper, all of it on foreign sites  */
+const base     = "https://multimediale-didaktik.de"
+const read     = t("Online lesen", "Read online")
+const load     = t("PDF laden", "Download PDF")
+const watch    = t("Auf YouTube ansehen", "Watch on YouTube")
+const material = [
+    { icon:  FileText,
+      title: "Whitepaper",
+      body:  t("Die primäre Quelle mit allen Details, auf Deutsch.",
+          "The primary source with all details, in German."),
+      links: [ { label: read, href: `${base}/whitepaper/` }, { label: load, href: `${base}/whitepaper.pdf` } ] },
+    { icon:  Presentation,
+      title: t("Präsentation", "Presentation"),
+      body:  t("Die Zusammenfassung mit zahlreichen Bildern, auf Englisch.",
+          "The summary with numerous pictures, in English."),
+      links: [ { label: read, href: `${base}/presentation/` }, { label: load, href: `${base}/presentation.pdf` } ] },
+    { icon:  Video,
+      title: t("Vortrag von der SE 2023", "Talk at the SE 2023"),
+      body:  t("Studio-Aufzeichnung mit Inhalten auf Englisch und Vortrag auf Deutsch.",
+          "Studio recording with content in English and talk in German."),
+      links: [ { label: watch, href: "https://www.youtube.com/watch?v=L3FINQT82gQ" } ] },
+    { icon:  MonitorPlay,
+      title: t("Head-Up-Display im Einsatz", "Head-Up Display in Action"),
+      body:  t("Ein Zusammenschnitt der verschiedenen Funktionen des Head-Up-Displays.",
+          "A compilation of the various functions of the Head-Up Display."),
+      links: [ { label: watch, href: "https://www.youtube.com/watch?v=TkQko_XB4Eg" } ] }
+]
+
+/*  the caption of the studio figure  */
+const caption = t(
+    "Vorlesung SEIP im Studio mit eingeblendetem Quiz, rechts daneben die Anwendung HUDS Pad",
+    "Lecture SEIP in the studio with an overlaid quiz, to the right of it the application HUDS Pad")
+---
+<section id="studio" class="sea-section sea-band">
+    <SwingBand flip/>
+
+    <SectionHead>
+        <T lang="de">So sieht das im <span class="text-accent">Studio</span> aus</T>
+        <T lang="en">How This Looks in the <span class="text-accent">Studio</span></T>
+        <Fragment slot="lead">
+            <T lang="de">
+                Dozent, Inhalt und <b>Head-Up-Display (HUD)</b> verschmelzen zu einem einzigen Videobild. Über die
+                Anwendung <b>HUDS Pad</b> stellen die Studierenden Fragen, beantworten Quizze und geben Feedback
+                &mdash; und all das erscheint in Echtzeit wieder im Bild.
+            </T>
+            <T lang="en">
+                Lecturer, content, and <b>Head-Up Display (HUD)</b> merge into a single video image. Through the
+                application <b>HUDS Pad</b> the students ask questions, answer quizzes, and give feedback
+                &mdash; and all of this shows up again in the image in real time.
+            </T>
+        </Fragment>
+    </SectionHead>
+
+    <div class="mt-10" data-reveal>
+        <Diagram image={imgLecture} label={caption} compact>
+            {caption}
+        </Diagram>
+    </div>
+
+    {/*  the evaluation of the approach: both columns, bluntly  */}
+    <div class="mt-10 grid gap-3 lg:grid-cols-2">
+        <div class="sea-card" data-reveal="right">
+            <h3 class="sea-card-head">{t("Was dafür spricht", "What Speaks for It")}</h3>
+            <ul class="flex flex-col gap-3 p-4 sm:p-5">
+                {pros[lang].map((pro) =>
+                    <li class="flex items-start gap-2">
+                        <Check class="mt-0.5 h-5 w-5 shrink-0 text-brown-3xl" stroke-width={2}/>
+                        <span>{pro}</span>
+                    </li>
+                )}
+            </ul>
+        </div>
+        <div class="sea-card" data-reveal="left">
+            <h3 class="sea-card-head">{t("Was es verlangt", "What It Demands")}</h3>
+            <ul class="flex flex-col gap-3 p-4 sm:p-5">
+                {cons[lang].map((con) =>
+                    <li class="flex items-start gap-2">
+                        <TriangleAlert class="mt-0.5 h-5 w-5 shrink-0 text-foreground-muted" stroke-width={1.5}/>
+                        <span>{con.demand} <i class="text-foreground-muted">{t("Aber", "But")}: {con.but}</i></span>
+                    </li>
+                )}
+            </ul>
+        </div>
+    </div>
+
+    <p class="sea-note mx-auto mt-10 max-w-2xl -rotate-1 text-center text-2xl sm:text-3xl" lang="en" data-reveal>
+        Yes, indeed, if today's lectures are not to be boring and are to really reach students
+        of Generation Y, they had better be produced like a TV show&hellip;
+    </p>
+</section>
+
+<section id="award" class="sea-section">
+    <SectionHead>
+        <T lang="de">Ausgezeichnet mit dem <span class="text-accent">Balzert-Preis</span></T>
+        <T lang="en">Awarded the <span class="text-accent">Balzert Prize</span></T>
+        <Fragment slot="note">
+            <T lang="de">
+                Ein Preis für<br/>
+                digitale<br/>
+                Didaktik!
+            </T>
+            <T lang="en">
+                A prize for<br/>
+                digital<br/>
+                didactics!
+            </T>
+        </Fragment>
+        <Fragment slot="lead">
+            <T lang="de">
+                Am 28. September 2023 zeichnete die <a href="https://gi.de/">Gesellschaft für Informatik (GI)</a>{" "}
+                auf ihrer Jahrestagung in Berlin <b>Dr. Ralf S. Engelschall</b> mit dem{" "}
+                <a href="https://gi.de/balzert-preis/">Helmut-und-Heide-Balzert-Preis für Digitale Didaktik 2023</a>{" "}
+                aus. Die Jury wählte die Multimediale Didaktik als „herausragenden Beitrag zur Vermittlung von
+                Inhalten der Informatik“. Das Preisgeld erhielt die gemeinnützige Software Engineering Academy.
+            </T>
+            <T lang="en">
+                On September 28, 2023, the <a href="https://gi.de/">Gesellschaft für Informatik (GI)</a>,
+                at its annual conference in Berlin, awarded <b>Dr. Ralf S. Engelschall</b> the{" "}
+                <a href="https://gi.de/balzert-preis/"><span lang="de">Helmut-und-Heide-Balzert-Preis für Digitale Didaktik 2023</span></a>{" "}
+                (Balzert Prize for Digital Didactics). The jury selected the Multimedia Didactics as an{" "}
+                <span lang="de">„herausragenden Beitrag zur Vermittlung von Inhalten der Informatik“</span>{" "}
+                (outstanding contribution to the teaching of computer science content). The prize money went
+                to the non-profit Software Engineering Academy.
+            </T>
+        </Fragment>
+    </SectionHead>
+
+    {/*  the quote of the laudation stays in its original German  */}
+    <figure class="mx-auto mt-10 max-w-2xl sea-tile-base p-6 shadow-xl sm:p-8" data-reveal="scale">
+        <blockquote class="sea-quote text-2xl sm:text-3xl" lang="de">
+            „Damit setzen Sie, Herr Engelschall, ein nachahmenswertes Beispiel für moderne
+            Online-Live-Vorlesungen!“
+        </blockquote>
+        <figcaption class="mt-3 font-edge text-sm text-brown-9xl">
+            &ndash; Prof. Dr. Helmut Balzert, {t("Laudatio vom 28. September 2023", "laudation of September 28, 2023")}
+        </figcaption>
+    </figure>
+</section>
+
+<section id="material" class="sea-section">
+    <SectionHead>
+        <T lang="de">Material zum <span class="text-accent">Vertiefen</span></T>
+        <T lang="en">Material for <span class="text-accent">Digging Deeper</span></T>
+        <Fragment slot="lead">
+            <T lang="de">
+                Alle Informationen zur Multimedialen Didaktik sind auf{" "}
+                <a href={base}>multimediale-didaktik.de</a> gesammelt: das Whitepaper, die Präsentation,
+                die eingesetzten Werkzeuge und die Aufzeichnungen.
+            </T>
+            <T lang="en">
+                All information on the Multimedia Didactics is collected on{" "}
+                <a href={base}>multimediale-didaktik.de</a>: the whitepaper, the presentation,
+                the tools used, and the recordings.
+            </T>
+        </Fragment>
+    </SectionHead>
+
+    <div class="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4" data-reveal-children>
+        {material.map((entry) => {
+            /*  bind to a capitalized name so the expression below is
+                recognized as a component and not as an HTML element  */
+            const Icon = entry.icon
+            return (
+                <div class="flex flex-col sea-card">
+                    <h3 class="sea-card-head flex items-center gap-2">
+                        <Icon class="h-5 w-5 shrink-0" stroke-width={1}/>
+                        {entry.title}
+                    </h3>
+                    <div class="flex flex-1 flex-col gap-3 p-4 text-sm">
+                        <p>{entry.body}</p>
+                        <p class="mt-auto flex flex-col gap-1 font-display font-semibold">
+                            {entry.links.map((link) => <a href={link.href}>{link.label}</a>)}
+                        </p>
+                    </div>
+                </div>
+            )
+        })}
+    </div>
+</section>
+

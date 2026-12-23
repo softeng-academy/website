@@ -1,0 +1,252 @@
+---
+/*
+**  Software Engineering Academy (SEA) Website
+**  Copyright (c) 2025-2026 Dr. Ralf S. Engelschall <rse@engelschall.com>
+**  Licensed under Apache 2.0 <https://spdx.org/licenses/Apache-2.0>
+*/
+
+/*  "Topics" section: the seven current focus topics of the SEA, as zig-zag
+    rows of a teaser text and a figure, each leading on into its page.  */
+
+import { Image }     from "astro:assets"
+import Landmark      from "@lucide/astro/icons/landmark"
+import ScrollText    from "@lucide/astro/icons/scroll-text"
+import Tag           from "@lucide/astro/icons/tag"
+import Clapperboard  from "@lucide/astro/icons/clapperboard"
+import Bot           from "@lucide/astro/icons/bot"
+import BookOpen      from "@lucide/astro/icons/book-open"
+import PencilRuler   from "@lucide/astro/icons/pencil-ruler"
+import SectionHead   from "./Widget-Section-Head.astro"
+import SplitRow      from "./Widget-Split-Row.astro"
+import Diagram       from "./Widget-Diagram.astro"
+import True          from "./Widget-True.astro"
+import Stdver        from "./Widget-Stdver.astro"
+import T            from "./Widget-Lang.astro"
+import { useLang }   from "../data/i18n.ts"
+import imgVitruvian  from "../assets/vitruvian.jpg"
+import imgLecture    from "../assets/lecture.png"
+import imgASE        from "../assets/ase.png"
+import imgSpecBook   from "../assets/specbook.png"
+import imgSketchBook from "../assets/sketchbook.png"
+
+const { t, href } = useLang(Astro)
+---
+<section id="topics" class="sea-section">
+    <SectionHead>
+        <T lang="de">Unsere aktuellen <span class="text-accent">Themen</span></T>
+        <T lang="en">Our current <span class="text-accent">topics</span></T>
+        <Fragment slot="lead">
+            <T lang="de">
+                Fundamentale Ideen veralten nicht, die Art ihrer Vermittlung und die Technologie ihrer Anwendung
+                dagegen sehr wohl. Deshalb arbeiten wir an allen drei Stellen: an <b>Architekturlehre</b>,
+                <b>Grundhaltung</b> und <b>Methodik</b>, an der <b>Didaktik</b> und an der <b>Technologie</b>.
+            </T>
+            <T lang="en">
+                Fundamental ideas do not become outdated, but the way they are conveyed and the technology for applying
+                them very much do. Therefore we work on all three: on the <b>teaching of architecture</b>,
+                the <b>attitude</b>, and the <b>methodology</b>, on the <b>didactics</b>, and on the <b>technology</b>.
+            </T>
+        </Fragment>
+    </SectionHead>
+
+    <div class="mt-12 flex flex-col gap-16 lg:mt-8 lg:gap-8">
+        <SplitRow index={0} eyebrow={t("Architekturlehre", "Teaching of Architecture")} title={t("Vitruv: Grundsätze der Software-Architektur", "Vitruv: Tenets of Software Architecture")} icon={Landmark}>
+            <T lang="de">
+                <p>
+                    „Firmitas, utilitas et venustas“: Stabilität, Nützlichkeit und Erscheinungsbild. Was der römische
+                    Architekt Marcus Vitruvius Pollio vor zwei Jahrtausenden über Bauwerke sagte, gilt auch für Software.
+                </p>
+                <p>
+                    Nach ihm ist das laufende Buchprojekt <b>Vitruv</b> von Dr. Ernst Denert zum Thema
+                    Software-Architektur benannt. Seine Lehre läßt sich auf sechs Grundsätze verdichten:
+                    Wohlüberlegtheit, Angemessenheit und Ganzheitlichkeit im Ansatz, Abstraktion, Modularität und
+                    Einheitlichkeit in der Realisierung.
+                </p>
+            </T>
+            <T lang="en">
+                <p>
+                    “Firmitas, utilitas et venustas”: stability, utility, and appearance. What the Roman
+                    architect Marcus Vitruvius Pollio said about buildings two millennia ago also holds for software.
+                </p>
+                <p>
+                    The ongoing book project <b>Vitruv</b> of Dr. Ernst Denert on the topic of Software
+                    Architecture is named after him. Its teaching can be condensed into six tenets:
+                    thoughtfulness, adequacy, and holisticity in the approach, abstraction, modularity, and
+                    uniformity in the realization.
+                </p>
+            </T>
+            <p class="split-row-actions link-plain"><a href={href("/lehre/#vitruv")} class="sea-btn">{t("Mehr zu Vitruv", "More on Vitruv")}</a></p>
+            <Image slot="figure" src={imgVitruvian} alt={t("Der vitruvianische Mensch als bronzene Figur in Kreis und Quadrat", "The Vitruvian Man as a bronze figure in circle and square")} widths={[ 400, 697 ]} sizes="(min-width: 64rem) 22rem, 70vw" class="mx-auto h-auto w-2/3 max-w-sm"/>
+        </SplitRow>
+
+        <SplitRow index={1} eyebrow={t("Grundhaltung", "Attitude")} title={t("TRUE: Manifest für Software Engineering", "TRUE: Manifesto for Software Engineering")} icon={ScrollText}>
+            <T lang="de">
+                <p>
+                    Gutes Software Engineering beginnt mit der persönlichen Haltung. Das <b>TRUE Manifesto</b> bringt
+                    sie auf vier Eigenschaften: zielgerichtet, durchdacht, zeitgemäß und evolutionär.
+                </p>
+                <p>
+                    Es entstand im Umfeld des Projekts Vitruv und wurde von Dr. Ralf S. Engelschall ausgearbeitet:
+                    ähnlich im Ansatz wie das populäre Agile Manifesto, im Inhalt aber bewußt teilweise im Gegensatz
+                    dazu.
+                </p>
+            </T>
+            <T lang="en">
+                <p>
+                    Good Software Engineering starts with the personal attitude. The <b>TRUE Manifesto</b> condenses
+                    it into four properties: targeted, reasoned, up-to-date, and evolutionary.
+                </p>
+                <p>
+                    It arose in the context of the project Vitruv and was elaborated by Dr. Ralf S. Engelschall:
+                    similar in approach to the popular Agile Manifesto, but in content intentionally in partial
+                    contrast to it.
+                </p>
+            </T>
+            <p class="split-row-actions link-plain"><a href={href("/methodik/#true")} class="sea-btn">{t("Mehr zu TRUE", "More on TRUE")}</a></p>
+            <True slot="figure"/>
+        </SplitRow>
+
+        <SplitRow index={2} eyebrow={t("Methodik", "Methodology")} title={t("Standard Versioning: Versionen mit Aussagekraft", "Standard Versioning: expressive versions")} icon={Tag}>
+            <T lang="de">
+                <p>
+                    Eine Versionsnummer soll nicht nur eindeutig sein, sondern auch etwas über die Reife der Software
+                    aussagen. <b>Standard Versioning</b> (kurz: stdver) definiert dafür ein präzises Schema, das
+                    die Reifephase direkt in die Version integriert.
+                </p>
+                <p>
+                    Das Schema geht auf Definitionen von Dr. Ralf S. Engelschall aus dem Jahr 2008 zurück und reicht in
+                    drei Stufen vom einfachen <code>1.2.3</code> bis zur Angabe von Datum, Quellstand und
+                    Verfügbarkeit.
+                </p>
+            </T>
+            <T lang="en">
+                <p>
+                    A version number should not only be unique, but also tell something about the maturity of the
+                    software. <b>Standard Versioning</b> (in short: stdver) defines a precise scheme for this, which
+                    integrates the maturity phase directly into the version.
+                </p>
+                <p>
+                    The scheme dates back to definitions by Dr. Ralf S. Engelschall from the year 2008 and ranges in
+                    three levels from the simple <code>1.2.3</code> to the indication of date, source state, and
+                    availability.
+                </p>
+            </T>
+            <p class="split-row-actions link-plain"><a href={href("/methodik/#stdver")} class="sea-btn">{t("Mehr zu Standard Versioning", "More on Standard Versioning")}</a></p>
+            <Stdver slot="figure"/>
+        </SplitRow>
+
+        <SplitRow index={3} eyebrow={t("Didaktik", "Didactics")} title={t("Vorlesungen wie interaktive TV-Shows", "Lectures like interactive TV shows")} icon={Clapperboard}>
+            <T lang="de">
+                <p>
+                    Eine Vorlesung besteht nur zu 40&nbsp;% aus Wissen. Den Rest machen Eindruck und Einbindung aus.
+                    Unsere <b>Multimediale Didaktik</b> verschmilzt deshalb Dozent, Inhalt und Head-Up-Display zu
+                    einem Videobild.
+                </p>
+                <p>
+                    Über die Anwendung <b>HUDS Pad</b> stellen die Studierenden Fragen, beantworten Quizze und geben
+                    Feedback. Die Gesellschaft für Informatik zeichnete das Konzept 2023 mit dem Balzert-Preis aus.
+                </p>
+            </T>
+            <T lang="en">
+                <p>
+                    A lecture consists of only 40% knowledge. The rest is made up of impression and involvement.
+                    Our <b>Multimedia Didactics</b> therefore fuses lecturer, content, and head-up display into
+                    a single video image.
+                </p>
+                <p>
+                    Through the application <b>HUDS Pad</b>, the students ask questions, answer quizzes, and give
+                    feedback. The German Informatics Society awarded the concept the Balzert Prize in 2023.
+                </p>
+            </T>
+            <p class="split-row-actions link-plain"><a href={href("/didaktik/")} class="sea-btn">{t("Zur Multimedialen Didaktik", "To the Multimedia Didactics")}</a></p>
+            <Diagram slot="figure" image={imgLecture} label={t("Vorlesung SEIP im Studio mit eingeblendetem Quiz, rechts daneben die Anwendung HUDS Pad", "Lecture SEIP in the studio with an overlaid quiz, to the right of it the application HUDS Pad")} compact>
+                {t("Vorlesung SEIP mit eingeblendetem Quiz und der Anwendung HUDS Pad",
+                    "Lecture SEIP with an overlaid quiz and the application HUDS Pad")}
+            </Diagram>
+        </SplitRow>
+
+        <SplitRow index={4} eyebrow={t("Technologie", "Technology")} title={t("ASE: der Agent erledigt die Routine", "ASE: the agent handles the routine")} icon={Bot}>
+            <T lang="de">
+                <p>
+                    <b>Agentic Software Engineering (ASE)</b> verbindet Agentic AI Coding mit klassischem Software
+                    Engineering: der KI-Agent übernimmt die wiederkehrenden Arbeitsschritte, der Mensch behält das
+                    Steuer.
+                </p>
+                <p>
+                    Die Skills des Open-Source-Werkzeugs reichen vom Brainstorming über Spezifikation und
+                    Architektur bis zu Code und Review.
+                </p>
+            </T>
+            <T lang="en">
+                <p>
+                    <b>Agentic Software Engineering (ASE)</b> combines Agentic AI Coding with classical Software
+                    Engineering: the AI agent takes over the recurring work steps, the human stays at the
+                    helm.
+                </p>
+                <p>
+                    The skills of the Open Source tool range from brainstorming through specification and
+                    architecture to code and review.
+                </p>
+            </T>
+            <p class="split-row-actions link-plain"><a href={href("/technologie/#ase")} class="sea-btn">{t("Mehr zu ASE", "More on ASE")}</a></p>
+            <Diagram slot="figure" image={imgASE} label={t("Das browserbasierte Task Board von ASE", "The browser-based Task Board of ASE")} compact>
+                {t("Das browserbasierte Task Board von ASE", "The browser-based Task Board of ASE")}
+            </Diagram>
+        </SplitRow>
+
+        <SplitRow index={5} eyebrow={t("Technologie", "Technology")} title={t("SpecBook: Spezifikationen in Markdown", "SpecBook: specifications in Markdown")} icon={BookOpen}>
+            <T lang="de">
+                <p>
+                    <b>SpecBook</b> hält Spezifikationen in Markdown: vollständig typisiert, gegen ein YAML-Schema
+                    geprüft, lesbar für Entwickler und auswertbar für KI-Agenten.
+                </p>
+                <p>
+                    Aus einem einzigen Bestand erzeugt das Open-Source-Werkzeug HTML, PDF und maschinenlesbare
+                    Formate. Die Diagramme entstehen aus den Objekten und bleiben so zum Text konsistent.
+                </p>
+            </T>
+            <T lang="en">
+                <p>
+                    <b>SpecBook</b> keeps specifications in Markdown: fully typed, checked against a YAML schema,
+                    readable for developers and processable for AI agents.
+                </p>
+                <p>
+                    From a single source, the Open Source tool generates HTML, PDF, and machine-readable
+                    formats. The diagrams arise from the objects and thus stay consistent with the text.
+                </p>
+            </T>
+            <p class="split-row-actions link-plain"><a href={href("/technologie/#specbook")} class="sea-btn">{t("Mehr zu SpecBook", "More on SpecBook")}</a></p>
+            <Diagram slot="figure" image={imgSpecBook} label={t("Eine mit SpecBook gerenderte Spezifikation mit Diagramm und Tabellen", "A specification rendered with SpecBook, with diagram and tables")} compact>
+                {t("Eine mit SpecBook gerenderte Spezifikation", "A specification rendered with SpecBook")}
+            </Diagram>
+        </SplitRow>
+
+        <SplitRow index={6} eyebrow={t("Technologie", "Technology")} title={t("SketchBook: Konzepte skizzieren", "SketchBook: sketching concepts")} icon={PencilRuler}>
+            <T lang="de">
+                <p>
+                    Mit <b>SketchBook</b> skizziert man Konzepte gemeinsam mit dem KI-Agenten. Gezeichnet wird im
+                    Browser, und der Agent sieht jede Seite des Skizzenbuchs als aktuelles Bild.
+                </p>
+                <p>
+                    Die Zeichenfläche des Open-Source-Werkzeugs basiert auf Excalidraw. Ein QR-Code bringt das
+                    Skizzenbuch auf Tablet oder Smartphone.
+                </p>
+            </T>
+            <T lang="en">
+                <p>
+                    With <b>SketchBook</b> one sketches concepts together with the AI agent. The drawing happens in
+                    the browser, and the agent sees every page of the sketchbook as a current image.
+                </p>
+                <p>
+                    The drawing canvas of the Open Source tool is based on Excalidraw. A QR code brings the
+                    sketchbook onto a tablet or smartphone.
+                </p>
+            </T>
+            <p class="split-row-actions link-plain"><a href={href("/technologie/#sketchbook")} class="sea-btn">{t("Mehr zu SketchBook", "More on SketchBook")}</a></p>
+            <Diagram slot="figure" image={imgSketchBook} label={t("Eine handgezeichnete Skizze zweier Klassen in SketchBook", "A hand-drawn sketch of two classes in SketchBook")} compact>
+                {t("Eine handgezeichnete Skizze in SketchBook", "A hand-drawn sketch in SketchBook")}
+            </Diagram>
+        </SplitRow>
+    </div>
+</section>
+

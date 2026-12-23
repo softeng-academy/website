@@ -1,0 +1,34 @@
+---
+/*
+**  Software Engineering Academy (SEA) Website
+**  Copyright (c) 2025-2026 Dr. Ralf S. Engelschall <rse@engelschall.com>
+**  Licensed under Apache 2.0 <https://spdx.org/licenses/Apache-2.0>
+*/
+
+/*  "StdVer" widget: an example version of Standard Versioning as a brown
+    figure panel, decoded into its parts.  */
+
+import { useLang } from "../data/i18n.ts"
+
+const { t } = useLang(Astro)
+
+const parts = [
+    { code: "1",  name: t("Hauptversion",                        "Major Version")                      },
+    { code: "2",  name: t("Nebenversion",                        "Minor Version")                      },
+    { code: "b",  name: t("Reifephase: Beta",                    "Maturity Phase: Beta")               },
+    { code: "1",  name: t("Revision innerhalb der Phase",        "Revision Within the Phase")          },
+    { code: "LA", name: t("Verfügbarkeit: Limited Availability", "Availability: Limited Availability") }
+]
+---
+<div class="mx-auto w-full max-w-sm rounded-lg bg-brown-3xd px-6 py-5 text-white">
+    <p class="text-center font-mono text-4xl font-bold">1.2b1-LA</p>
+    <dl class="mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
+        {parts.map((part) =>
+            <Fragment>
+                <dt class="font-mono font-bold">{part.code}</dt>
+                <dd>{part.name}</dd>
+            </Fragment>
+        )}
+    </dl>
+</div>
+

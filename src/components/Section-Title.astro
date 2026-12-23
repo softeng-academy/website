@@ -1,0 +1,58 @@
+---
+/*
+**  Software Engineering Academy (SEA) Website
+**  Copyright (c) 2025-2026 Dr. Ralf S. Engelschall <rse@engelschall.com>
+**  Licensed under Apache 2.0 <https://spdx.org/licenses/Apache-2.0>
+*/
+
+/*  "Title" section: the page hero, with the headline, the lead, and the
+    calls-to-action on the brown cover panel, accompanied by the
+    cheering crowd on its own white canvas.  */
+
+import { Image }   from "astro:assets"
+import Cover       from "./Widget-Cover.astro"
+import T           from "./Widget-Lang.astro"
+import { useLang } from "../data/i18n.ts"
+import imgCrowd    from "../assets/crowd.jpg"
+
+const { t, href } = useLang(Astro)
+---
+<Cover id="overview">
+    <p class="cover-eyebrow">Software Engineering Academy (SEA)</p>
+    <h1 class="cover-title mt-2 text-4xl font-bold lg:text-5xl">
+        {t("Wir lehren und unterstützen Software Engineering und Software Architecture.",
+            "We teach and support Software Engineering and Software Architecture.")}
+    </h1>
+    <p class="mt-6 max-w-xl text-lg leading-snug sm:text-xl">
+        <T lang="de">
+            Die <b>Software Engineering Academy</b> ist eine gemeinnützige Gesellschaft aus Dachau
+            bei München. Wir bringen die Erfahrung der industriellen Software-Engineering-Praxis in
+            Hörsäle, Schulungen und Technologie.
+        </T>
+        <T lang="en">
+            The <b>Software Engineering Academy</b> is a non-profit company from Dachau near Munich.
+            We bring the experience of industrial Software Engineering practice into lecture halls,
+            trainings, and technology.
+        </T>
+    </p>
+    <p class="link-plain mt-8 grid w-fit gap-3 min-[28rem]:grid-cols-2">
+        <a href={href("/lehre/")} class="sea-btn sea-btn-light justify-center">{t("Unsere Lehre", "Our Teaching")}</a>
+        <a href={href("/didaktik/")} class="sea-btn sea-btn-light justify-center">{t("Unsere Didaktik", "Our Didactics")}</a>
+        <a href={href("/vorlesung/")} class="sea-btn justify-center">{t("Unsere Vorlesung", "Our Lecture")}</a>
+        <a href={href("/methodik/")} class="sea-btn justify-center">{t("Unsere Methodik", "Our Methodology")}</a>
+        <a href={href("/technologie/")} class="sea-btn justify-center min-[28rem]:col-span-2">{t("Unsere Technologie", "Our Technology")}</a>
+    </p>
+
+    <Fragment slot="aside">
+        <div class="cover-card w-full max-w-sm">
+            <Image src={imgCrowd} alt={t("Eine jubelnde Gruppe von Menschen", "A cheering group of people")} loading="eager" widths={[ 400, 685 ]} sizes="(min-width: 64rem) 22rem, 80vw" class="mx-auto h-auto w-full"/>
+            <p class="sea-note -mt-2 -rotate-2 pb-2 text-center text-xl sm:text-2xl" lang="en">
+                Tell me and I forget.<br/>
+                Teach me and I remember.<br/>
+                Involve me and I learn.
+                <span class="mt-1 block font-edge text-sm text-foreground-muted">&ndash; Benjamin Franklin</span>
+            </p>
+        </div>
+    </Fragment>
+</Cover>
+

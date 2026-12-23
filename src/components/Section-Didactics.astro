@@ -1,0 +1,210 @@
+---
+/*
+**  Software Engineering Academy (SEA) Website
+**  Copyright (c) 2025-2026 Dr. Ralf S. Engelschall <rse@engelschall.com>
+**  Licensed under Apache 2.0 <https://spdx.org/licenses/Apache-2.0>
+*/
+
+/*  "Didactics" sections: the storyline of the Multimedia Didactics, i.e. the
+    major education challenges as framed cards, the central education thesis
+    as a proportional bar on a light brown band, and the 12 building blocks
+    as a three-colored tile grid.  */
+
+import { Image }                                        from "astro:assets"
+import SwingBand                                        from "./Widget-Swing-Band.astro"
+import SectionHead                                      from "./Widget-Section-Head.astro"
+import T                                                from "./Widget-Lang.astro"
+import { challenges, thesisParts, thesisSteps, blocks } from "../data/didactics.ts"
+import imgAudience                                      from "../assets/audience.png"
+import { useLang }                                      from "../data/i18n.ts"
+
+const { lang, t } = useLang(Astro)
+
+/*  the quotation marks of the page language  */
+const quoteOpen  = t("„", "“")
+const quoteClose = t("“", "”")
+---
+<section id="challenges" class="sea-section">
+    <SectionHead>
+        <T lang="de">Die <span class="text-accent">Herausforderungen</span></T>
+        <T lang="en">The <span class="text-accent">Challenges</span></T>
+        <Fragment slot="note">
+            <T lang="de">
+                Warum nicht<br/>
+                einfach wie<br/>
+                immer lehren?
+            </T>
+            <T lang="en">
+                Why not<br/>
+                simply teach<br/>
+                as always?
+            </T>
+        </Fragment>
+        <Fragment slot="lead">
+            <T lang="de">
+                Wer heute <b>Software Engineering</b> lehrt, steht vor vier großen Herausforderungen:
+                das Thema ist sperrig, die Aufmerksamkeit knapp, die Arbeitswelt eine andere
+                und der Rahmen jedesmal ein anderer.
+            </T>
+            <T lang="en">
+                Whoever teaches <b>Software Engineering</b> today faces four major challenges:
+                the topic is unwieldy, the attention scarce, the working world a different one,
+                and the setting a different one every time.
+            </T>
+        </Fragment>
+    </SectionHead>
+
+    <div class="mt-12 grid gap-3 sm:grid-cols-2">
+        {challenges[lang].map((challenge, i) => {
+            /*  bind to a capitalized name so the expression below is
+                recognized as a component and not as an HTML element  */
+            const Icon = challenge.icon
+            return (
+                <div class="sea-card" data-reveal={i % 2 === 0 ? "right" : "left"}>
+                    <h3 class="sea-card-head flex items-center gap-2">
+                        <Icon class="h-5 w-5 shrink-0" stroke-width={1}/>
+                        {challenge.title}
+                    </h3>
+                    <p class="p-4 sm:p-5">{challenge.body}</p>
+                </div>
+            )
+        })}
+    </div>
+</section>
+
+<section id="thesis" class="sea-section sea-band">
+    <SwingBand/>
+
+    <SectionHead>
+        <T lang="de">Die zentrale <span class="text-accent">These</span></T>
+        <T lang="en">The Central <span class="text-accent">Thesis</span></T>
+        <Fragment slot="note">
+            <T lang="de">
+                Der Knackpunkt:<br/>
+                60&nbsp;% sind<br/>
+                Emotionen!
+            </T>
+            <T lang="en">
+                The crux:<br/>
+                60% are<br/>
+                emotions!
+            </T>
+        </Fragment>
+        <Fragment slot="lead">
+            <T lang="de">
+                Eine gute Vorlesung besteht nur zu 40&nbsp;% aus <b>Wissen</b>. Den Rest machen <b>Eindruck</b>
+                und <b>Einbindung</b> aus &mdash; denn Menschen vergessen, was man gesagt hat, aber nie, wie
+                sie sich dabei gefühlt haben.
+            </T>
+            <T lang="en">
+                A good lecture consists of only 40% <b>knowledge</b>. The rest is made up of <b>impression</b>
+                and <b>involvement</b> &mdash; because people forget what was said, but never how
+                they felt about it.
+            </T>
+        </Fragment>
+    </SectionHead>
+
+    {/*  the derivation of the thesis  */}
+    <dl class="mx-auto mt-10 grid max-w-xl grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-lg" data-reveal>
+        {thesisSteps[lang].map((step) =>
+            <>
+                <dt class="font-display font-bold text-brown-3xd">{step.whole}</dt>
+                <dd class="flex gap-3"><span aria-hidden="true">=</span> {step.parts}</dd>
+            </>
+        )}
+    </dl>
+
+    {/*  the resulting composition of a lecture, with each part as wide as
+         its share (but never narrower than its label)  */}
+    <ul class="thesis mt-8 flex flex-col gap-1.5 lg:flex-row" data-reveal>
+        {thesisParts[lang].map((part) =>
+            <li style={`--share: ${part.share}`} class:list={[ "px-4 py-3", part.tile ]}>
+                <span class="block font-display text-3xl font-bold tracking-tight">{part.share}{t("\u00A0%", "%")}</span>
+                <span class="leading-tight">{part.label}</span>
+            </li>
+        )}
+    </ul>
+
+    <div class="mt-10 grid gap-6 sm:grid-cols-2" data-reveal>
+        <figure>
+            <blockquote class="sea-quote text-xl text-brown-3xd" lang="en">
+                {quoteOpen}I learned that people will forget what you said, people will forget what you did, but
+                people will never forget how you made them feel.{quoteClose}
+            </blockquote>
+            <figcaption class="mt-1 font-edge text-sm text-foreground-muted">&ndash; Maya Angelou</figcaption>
+        </figure>
+        <figure>
+            <blockquote class="sea-quote text-xl text-brown-3xd" lang="en">
+                {quoteOpen}Tell me and I forget. Teach me and I remember. Involve me and I learn.{quoteClose}
+            </blockquote>
+            <figcaption class="mt-1 font-edge text-sm text-foreground-muted">&ndash; Benjamin Franklin</figcaption>
+        </figure>
+    </div>
+</section>
+
+<section id="blocks" class="sea-section">
+    <SectionHead>
+        <T lang="de">Die 12 <span class="text-accent">Bausteine</span></T>
+        <T lang="en">The 12 <span class="text-accent">Building Blocks</span></T>
+        <Fragment slot="note">
+            <T lang="de">
+                Vorlesungen<br/>
+                wie interaktive<br/>
+                TV-Shows!
+            </T>
+            <T lang="en">
+                Lectures<br/>
+                like interactive<br/>
+                TV shows!
+            </T>
+        </Fragment>
+        <Fragment slot="lead">
+            <T lang="de">
+                Zwölf wesentliche Bausteine ergeben zusammen ein starkes Gesamterlebnis einer Vorlesung. Das
+                Whitepaper zur <a href="https://multimediale-didaktik.de">Multimedialen Didaktik</a> beschreibt
+                jeden einzelnen davon im Detail.
+            </T>
+            <T lang="en">
+                Twelve essential building blocks together yield a strong overall lecture experience. The
+                whitepaper on the <a href="https://multimediale-didaktik.de">Multimedia Didactics</a> describes
+                every single one of them in detail.
+            </T>
+        </Fragment>
+    </SectionHead>
+
+    <div class="relative mt-12">
+        <div class="grid gap-2 sm:grid-cols-3 lg:w-[76%]" data-reveal-children>
+            {blocks.map((column) =>
+                <ul class="grid gap-2" lang="en">
+                    {column.items.map((item) =>
+                        <li class:list={[ "flex min-h-20 items-center justify-between gap-3 px-4 py-3", column.tile ]}>
+                            <span class="font-display text-lg font-semibold leading-tight">{item.label}</span>
+                            <span class="block-icon" aria-hidden="true" style={`--icon: url("/assets/icons/${item.icon}.svg")`}></span>
+                        </li>
+                    )}
+                </ul>
+            )}
+        </div>
+        <Image src={imgAudience} alt={t("Ein Mann in Rückenansicht mit weit ausgebreiteten Armen", "A man seen from behind with his arms spread wide")} widths={[ 400, 782 ]} sizes="(min-width: 64rem) 22rem, 80vw" class="pointer-events-none mx-auto mt-8 h-auto w-4/5 lg:absolute lg:-right-10 lg:bottom-0 lg:mt-0 lg:w-[34%]"/>
+    </div>
+</section>
+
+<style>
+    @media (width >= 64rem) {
+        /*  proportional shares, but never narrower than their labels  */
+        .thesis li {
+            flex: var(--share) 1 0;
+            min-width: 9rem;
+        }
+    }
+
+    /*  the icon of a building block, tinted in the text color of its tile  */
+    .block-icon {
+        flex: none;
+        width:  2.6rem;
+        height: 2.6rem;
+        background: currentColor;
+        mask: var(--icon) center / contain no-repeat;
+    }
+</style>
+

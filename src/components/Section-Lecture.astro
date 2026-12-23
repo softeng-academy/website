@@ -1,0 +1,156 @@
+---
+/*
+**  Software Engineering Academy (SEA) Website
+**  Copyright (c) 2025-2026 Dr. Ralf S. Engelschall <rse@engelschall.com>
+**  Licensed under Apache 2.0 <https://spdx.org/licenses/Apache-2.0>
+*/
+
+/*  "Lecture" sections: the TUM course SEIP at a glance as framed cards, and
+    the ways of participating as a text/figure row. The individual dates and
+    materials deliberately stay on https://seip.direct only.  */
+
+import { Image }      from "astro:assets"
+import CalendarDays   from "@lucide/astro/icons/calendar-days"
+import MonitorPlay    from "@lucide/astro/icons/monitor-play"
+import FileText       from "@lucide/astro/icons/file-text"
+import Users          from "@lucide/astro/icons/users"
+import Radio          from "@lucide/astro/icons/radio"
+import SectionHead    from "./Widget-Section-Head.astro"
+import SplitRow       from "./Widget-Split-Row.astro"
+import T              from "./Widget-Lang.astro"
+import imgPad         from "../assets/huds-pad.png"
+import { useLang }    from "../data/i18n.ts"
+
+const { t, href } = useLang(Astro)
+
+/*  the key facts of the lecture, in display order  */
+const facts = [
+    { icon:  CalendarDays,
+      title: t("12 Module in 6 Wochen", "12 Modules in 6 Weeks"),
+      body:  t("Jedes Modul dauert drei Stunden. Dazu kommt einmal pro Woche eine Sprechstunde.",
+          "Each module takes three hours. On top of that, there is an office hour once a week.") },
+    { icon:  MonitorPlay,
+      title: t("Online, Prüfung in Präsenz", "Online, Exam on Site"),
+      body:  t("Bis auf die Abschlußprüfung findet die gesamte Lehrveranstaltung online statt.",
+          "Except for the final exam, the entire course takes place online.") },
+    { icon:  FileText,
+      title: t("Unterlagen in zwei Sprachen", "Materials in Two Languages"),
+      body:  t("Zu jedem Modul gibt es Agenda, Inhalte, Fragen und ein Skript auf Deutsch und Englisch.",
+          "For each module there are an agenda, contents, questions, and a script in German and English.") },
+    { icon:  Users,
+      title: t("Zwei Partner", "Two Partners"),
+      body:  t("Prof. Dr. Florian Matthes (Lehrstuhl sebis, TUM) verantwortet Organisation und Prüfung, " +
+          "Dr. Ralf S. Engelschall (SEA und msg) Lehre, Materialien und Infrastruktur.",
+          "Prof. Dr. Florian Matthes (sebis chair, TUM) is responsible for organization and exam, " +
+          "Dr. Ralf S. Engelschall (SEA and msg) for teaching, materials, and infrastructure.") }
+]
+---
+<section id="lecture" class="sea-section">
+    <SectionHead>
+        <T lang="de">Die Vorlesung im <span class="text-accent">Überblick</span></T>
+        <T lang="en">The Lecture at a <span class="text-accent">Glance</span></T>
+        <Fragment slot="note">
+            <T lang="de">
+                Software Engineering<br/>
+                aus Sicht<br/>
+                der Industrie!
+            </T>
+            <T lang="en">
+                Software Engineering<br/>
+                from the perspective<br/>
+                of the industry!
+            </T>
+        </Fragment>
+        <Fragment slot="lead">
+            <T lang="de">
+                Die Vorlesung <b>Software Engineering in der industriellen Praxis (SEIP, IN2235)</b> an der{" "}
+                <a href="https://www.tum.de/">Technischen Universität München (TUM)</a> vermittelt die wesentlichen
+                Konzepte des Software Engineering aus Sicht der Industrie, mit <b>Software Architecture</b> im
+                Mittelpunkt. Termine, Unterlagen und Zugang stehen auf <a href="https://seip.direct">seip.direct</a>.
+            </T>
+            <T lang="en">
+                The lecture <b><span lang="de">Software Engineering in der industriellen Praxis</span> (SEIP, IN2235)</b>{" "}
+                (Software Engineering in Industrial Practice) at the{" "}
+                <a href="https://www.tum.de/">Technical University of Munich (TUM)</a> conveys the essential
+                concepts of Software Engineering from the perspective of the industry, with <b>Software Architecture</b> at
+                its center. Dates, materials, and access are available on <a href="https://seip.direct">seip.direct</a>.
+            </T>
+        </Fragment>
+    </SectionHead>
+
+    <div class="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4" data-reveal-children>
+        {facts.map((fact) => {
+            /*  bind to a capitalized name so the expression below is
+                recognized as a component and not as an HTML element  */
+            const Icon = fact.icon
+            return (
+                <div class="sea-card">
+                    <h3 class="sea-card-head flex items-center gap-2">
+                        <Icon class="h-5 w-5 shrink-0" stroke-width={1}/>
+                        {fact.title}
+                    </h3>
+                    <p class="p-4 text-sm">{fact.body}</p>
+                </div>
+            )
+        })}
+    </div>
+</section>
+
+<section id="participation" class="sea-section">
+    <SectionHead>
+        <T lang="de">So nehmen Studierende <span class="text-accent">teil</span></T>
+        <T lang="en">How Students <span class="text-accent">Participate</span></T>
+        <Fragment slot="lead">
+            <T lang="de">
+                Hinter der Vorlesung steht unsere <a href={href("/didaktik/")}>Multimediale Didaktik</a>: die Vorlesung
+                selbst ist eine Live-Sendung aus dem Studio, und die Studierenden sind über ihr eigenes Gerät
+                durchgängig eingebunden.
+            </T>
+            <T lang="en">
+                Behind the lecture stands our <a href={href("/didaktik/")}>Multimedia Didactics</a>: the lecture
+                itself is a live broadcast from the studio, and the students are continuously involved through
+                their own device.
+            </T>
+        </Fragment>
+    </SectionHead>
+
+    <div class="mt-12">
+        <SplitRow eyebrow={t("Teilnahme", "Participation")} title={t("Live-Sendung, HUDS Pad und Sprechstunde", "Live Broadcast, HUDS Pad, and Office Hour")} icon={Radio}>
+            <T lang="de">
+                <ul>
+                    <li>
+                        <b>Vorlesung als Live-Sendung:</b> die Module laufen überwiegend als YouTube Live Events,
+                        bei denen Dozent, Inhalt und Head-Up-Display zu einem Videobild verschmelzen.
+                    </li>
+                    <li>
+                        <b>Mitmachen über HUDS Pad:</b> über die begleitende Anwendung stellen die Studierenden
+                        Fragen, nehmen an Abstimmungen und Quizzen teil, geben Feedback und teilen ihre Stimmung mit.
+                    </li>
+                    <li>
+                        <b>Sprechstunde als direktes Gespräch:</b> Einführung, Hinweise zur Prüfung und die
+                        wöchentliche Sprechstunde finden als Microsoft Teams Meetings statt.
+                    </li>
+                </ul>
+            </T>
+            <T lang="en">
+                <ul>
+                    <li>
+                        <b>Lecture as a live broadcast:</b> the modules predominantly run as YouTube Live Events,
+                        in which lecturer, content, and Head-Up Display merge into one video image.
+                    </li>
+                    <li>
+                        <b>Joining in through HUDS Pad:</b> through the accompanying application the students ask
+                        questions, take part in votes and quizzes, give feedback, and share their mood.
+                    </li>
+                    <li>
+                        <b>Office hour as a direct conversation:</b> introduction, hints on the exam, and the
+                        weekly office hour take place as Microsoft Teams Meetings.
+                    </li>
+                </ul>
+            </T>
+            <p class="split-row-actions link-plain"><a href="https://seip.direct" class="sea-btn">{t("Termine und Unterlagen auf seip.direct", "Dates and Materials on seip.direct")}</a></p>
+            <Image slot="figure" src={imgPad} alt={t("Die Anwendung HUDS Pad mit Nachrichtenfeld, Abstimmung und Feedback", "The application HUDS Pad with message field, vote, and feedback")} widths={[ 300, 600 ]} sizes="(min-width: 30rem) 18rem, 60vw" class="mx-auto h-auto w-3/5 max-w-[16rem] rounded-xl shadow-2xl"/>
+        </SplitRow>
+    </div>
+</section>
+

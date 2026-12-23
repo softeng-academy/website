@@ -1,0 +1,108 @@
+---
+/*
+**  Software Engineering Academy (SEA) Website
+**  Copyright (c) 2025-2026 Dr. Ralf S. Engelschall <rse@engelschall.com>
+**  Licensed under Apache 2.0 <https://spdx.org/licenses/Apache-2.0>
+*/
+
+/*  reusable full-viewport modal shell: a dimmed, blurred overlay plus a close
+    button. The actual content (video, image, …) is provided via the default
+    <slot> and managed by the caller. The overlay starts hidden; callers open
+    it by setting its display to "grid".
+
+    Close behavior (close button + Escape) is wired here: it hides the overlay
+    and dispatches a bubbling "modal:close" CustomEvent on the overlay, so the
+    caller can react (e.g. pause a player) without re-implementing the chrome.  */
+
+import { useLang } from "../data/i18n.ts"
+
+interface Props {
+    id:     string
+    label?: string
+}
+
+const { id, label = "Dialog" } = Astro.props
+const { t }                    = useLang(Astro)
+---
+<div
+    id={id}
+    class="fixed inset-0 z-[100] hidden place-items-center bg-brown-5xd/80 p-4 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-label={label}
+>
+    <button
+        type="button"
+        data-modal-close
+        aria-label={t("Schließen", "Close")}
+        class="fixed right-5 top-5 z-[101] grid h-12 w-12 cursor-pointer place-items-center rounded-full bg-brown-3xd text-2xl font-bold leading-none text-white shadow-lg transition-colors hover:bg-brown"
+    >
+        ✕
+    </button>
+    <slot />
+</div>
+
+{/*  close behavior plus a page scroll-lock while the overlay is visible. Callers
+     open the overlay by setting its display directly, so a MutationObserver
+     watches that change.  */}
+<script is:inline define:vars={{ id }}>
+    (function () {
+        const modal = document.getElementById(id)
+        if (!modal) return
+
+        /*  check whether the overlay is currently visible  */
+        const isOpen = function () {
+            return getComputedStyle(modal).display !== "none"
+        }
+
+        /*  lock or release the scrolling of the page behind the overlay  */
+        const lockScroll = function (lock) {
+            /*  the viewport takes its overflow from <html> (and not from
+                <body>, as <html> carries an `overflow-x: clip`), so the lock
+                must target the document element, not just <body>.  */
+            document.documentElement.style.overflow = lock ? "hidden" : ""
+            document.body.style.overflow            = lock ? "hidden" : ""
+        }
+
+        /*  hide the visible overlay and notify the caller  */
+        const close = function () {
+            if (!isOpen())
+                return
+            modal.style.display = "none"
+            modal.dispatchEvent(new CustomEvent("modal:close", { bubbles: true }))
+        }
+
+        /*  close via the close button and the Escape key  */
+        modal.querySelectorAll("[data-modal-close]").forEach(function (btn) {
+            btn.addEventListener("click", close)
+        })
+        document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape") close()
+        })
+
+        /*  keep the keyboard focus inside the visible overlay  */
+        document.addEventListener("focusin", function (e) {
+            if (isOpen() && !modal.contains(e.target))
+                modal.querySelector("[data-modal-close]").focus()
+        })
+
+        /*  mirror the body scroll-lock to the overlay's visibility, regardless
+            of whether it was opened/closed via the shell or directly by a caller.  */
+        let opener = null
+        new MutationObserver(function () {
+            const open = isOpen()
+            lockScroll(open)
+
+            /*  move the focus into the opened modal and back to its opener  */
+            if (open && opener === null) {
+                opener = document.activeElement
+                modal.querySelector("[data-modal-close]").focus()
+            }
+            else if (!open && opener !== null) {
+                opener.focus({ preventScroll: true })
+                opener = null
+            }
+        }).observe(modal, { attributes: true, attributeFilter: [ "style" ] })
+    })()
+</script>
+

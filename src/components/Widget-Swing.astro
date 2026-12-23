@@ -1,0 +1,34 @@
+---
+/*
+**  Software Engineering Academy (SEA) Website
+**  Copyright (c) 2025-2026 Dr. Ralf S. Engelschall <rse@engelschall.com>
+**  Licensed under Apache 2.0 <https://spdx.org/licenses/Apache-2.0>
+*/
+
+/*  the SEA "swing": the S-shaped curve which separates the colored panel from
+    the white canvas. It is rendered as a stretchable strip, which is solid on
+    one side and ends in the curve on the other one, so it extends an adjacent,
+    plainly colored box by the swing. Its `edge` names the side of that box the
+    strip is attached to. The strip is filled with the current text color and
+    is sized and positioned through `class`.  */
+
+interface Props {
+    edge:   "top" | "bottom"
+    class?: string
+}
+
+const { edge, class: className = "" } = Astro.props
+
+/*  the strip as drawn is solid at its bottom (hence extends a box at its top
+    edge) and is rotated for the opposite edge  */
+const path ="M841.2,233.8C737.3,261,664.1,262,629.8,262c-206.6,0.5-210.2-56.6-403.8-57.2c-27.2-0.1-119,0.3-226.4,28.9V263.5H841.2z"
+---
+<svg
+    class:list={[ "pointer-events-none block", { "rotate-180": edge === "bottom" }, className ]}
+    viewBox="0 204.6 841 58.9"
+    preserveAspectRatio="none"
+    aria-hidden="true"
+>
+    <path fill="currentColor" d={path}/>
+</svg>
+

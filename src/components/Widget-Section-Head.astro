@@ -1,0 +1,29 @@
+---
+/*
+**  Software Engineering Academy (SEA) Website
+**  Copyright (c) 2025-2026 Dr. Ralf S. Engelschall <rse@engelschall.com>
+**  Licensed under Apache 2.0 <https://spdx.org/licenses/Apache-2.0>
+*/
+
+/*  the centered head of a section: the headline (the default slot), an
+    optional hand-written annotation pointing at it (the "note" slot), and an
+    optional lead paragraph (the "lead" slot).  */
+
+import Annotation from "./Widget-Annotation.astro"
+---
+<header class="sea-section-head" data-reveal>
+    <div class="relative inline-block">
+        {Astro.slots.has("note") && (
+            <Annotation class="right-0 translate-x-1/2">
+                <slot name="note"/>
+            </Annotation>
+        )}
+        <h2 class="sea-h2"><slot/></h2>
+    </div>
+    {Astro.slots.has("lead") && (
+        <p class="sea-lead sea-justify">
+            <slot name="lead"/>
+        </p>
+    )}
+</header>
+

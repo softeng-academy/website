@@ -1,0 +1,155 @@
+---
+/*
+**  Software Engineering Academy (SEA) Website
+**  Copyright (c) 2025-2026 Dr. Ralf S. Engelschall <rse@engelschall.com>
+**  Licensed under Apache 2.0 <https://spdx.org/licenses/Apache-2.0>
+*/
+
+/*  "Methodology" section: the methodical foundations of the SEA, as zig-zag
+    rows of the text and a figure of each one.  */
+
+import Landmark    from "@lucide/astro/icons/landmark"
+import Workflow    from "@lucide/astro/icons/workflow"
+import ScrollText  from "@lucide/astro/icons/scroll-text"
+import Tag         from "@lucide/astro/icons/tag"
+import SectionHead from "./Widget-Section-Head.astro"
+import SplitRow    from "./Widget-Split-Row.astro"
+import Diagram     from "./Widget-Diagram.astro"
+import True        from "./Widget-True.astro"
+import Stdver      from "./Widget-Stdver.astro"
+import T           from "./Widget-Lang.astro"
+import { useLang } from "../data/i18n.ts"
+import imgAF       from "../assets/af.png"
+import imgEF       from "../assets/ef.png"
+
+const { t, href } = useLang(Astro)
+---
+<section id="methodology" class="sea-section">
+    <SectionHead>
+        <T lang="de">Fundamente der <span class="text-accent">Methodik</span></T>
+        <T lang="en">Foundations of the <span class="text-accent">Methodology</span></T>
+        <Fragment slot="lead">
+            <T lang="de">
+                Methodik beginnt vor dem Werkzeug: mit dem Wissen über <b>Architektur</b> und <b>Engineering</b>,
+                mit der richtigen <b>Haltung</b> und mit klaren <b>Konventionen</b>.
+            </T>
+            <T lang="en">
+                Methodology starts before the tool: with the knowledge about <b>architecture</b> and{" "}
+                <b>engineering</b>, with the right <b>attitude</b>, and with clear <b>conventions</b>.
+            </T>
+        </Fragment>
+    </SectionHead>
+
+    <div class="mt-12 flex flex-col gap-16">
+        <SplitRow id="af" index={0} eyebrow="Architecture Fundamentals" title={t("AF: die Essenz der Software-Architektur", "AF: the essence of Software Architecture")} icon={Landmark}>
+            <T lang="de">
+                <p>
+                    Konzepte leben länger als Technologien und Produkte. Die <b>Architecture Fundamentals (AF)</b>{" "}
+                    von Dr. Ralf S. Engelschall bringen die wichtigsten davon in über 60 Schaubildern auf den Punkt.
+                </p>
+                <p>
+                    Sie reichen von Prinzipien und Mustern über Referenzarchitekturen und Technologie-Stacks bis zu
+                    Betrieb und Sicherheit. Das Ziel: denken wie ein Architekt.
+                </p>
+            </T>
+            <T lang="en">
+                <p>
+                    Concepts live longer than technologies and products. The <b>Architecture Fundamentals (AF)</b>{" "}
+                    by Dr. Ralf S. Engelschall bring the most important ones to the point in over 60 diagrams.
+                </p>
+                <p>
+                    They range from principles and patterns through reference architectures and technology stacks to
+                    operations and security. The goal: thinking like an architect.
+                </p>
+            </T>
+            <p class="split-row-actions link-plain"><a href="https://architecturefundamentals.com/" class="sea-btn">{t("Architecture Fundamentals besuchen", "Visit Architecture Fundamentals")}</a></p>
+            <Diagram slot="figure" image={imgAF} label={t("Collage aus sechs Schaubildern der Architecture Fundamentals, darunter Architecture Stargate, Architecture Principles und Technology Stack", "Collage of six diagrams of the Architecture Fundamentals, including Architecture Stargate, Architecture Principles, and Technology Stack")} compact>
+                {t("Eine Auswahl der Schaubilder der Architecture Fundamentals", "A selection of the diagrams of the Architecture Fundamentals")}
+            </Diagram>
+        </SplitRow>
+
+        <SplitRow id="ef" index={1} eyebrow="Engineering Fundamentals" title={t("EF: Software Engineering im Zusammenhang", "EF: Software Engineering in context")} icon={Workflow}>
+            <T lang="de">
+                <p>
+                    Disziplinen und Workflow leben länger als konkrete Prozeßmodelle. Die <b>Engineering
+                    Fundamentals (EF)</b> von Dr. Ralf S. Engelschall machen sie in über 25 Schaubildern verständlich.
+                </p>
+                <p>
+                    Sie reichen von Berufsbild und Haltung über Disziplinen, Workflow und Artefakte bis zu
+                    Projektmanagement und Agentic Software Engineering.
+                </p>
+            </T>
+            <T lang="en">
+                <p>
+                    Disciplines and workflow live longer than specific process models. The <b>Engineering
+                    Fundamentals (EF)</b> by Dr. Ralf S. Engelschall make them comprehensible in over 25 diagrams.
+                </p>
+                <p>
+                    They range from profession and attitude through disciplines, workflow, and artifacts to
+                    project management and Agentic Software Engineering.
+                </p>
+            </T>
+            <p class="split-row-actions link-plain"><a href={href("/lehre/#software-engineering")} class="sea-btn">{t("Zu den Grundsätzen", "To the tenets")}</a></p>
+            <Diagram slot="figure" image={imgEF} label={t("Collage aus sechs Schaubildern der Engineering Fundamentals, darunter Software Engineering Metamodel, Disciplines und Workflow", "Collage of six diagrams of the Engineering Fundamentals, including Software Engineering Metamodel, Disciplines, and Workflow")} compact>
+                {t("Eine Auswahl der Schaubilder der Engineering Fundamentals", "A selection of the diagrams of the Engineering Fundamentals")}
+            </Diagram>
+        </SplitRow>
+
+        <SplitRow id="true" index={2} eyebrow="TRUE Manifesto" title={t("TRUE: Manifest für Software Engineering", "TRUE: Manifesto for Software Engineering")} icon={ScrollText}>
+            <T lang="de">
+                <p>
+                    Das <b>TRUE Manifesto</b> beschreibt die persönliche Haltung, die gutes Software Engineering
+                    aus Sicht der Industrie erfordert.
+                </p>
+                <ul>
+                    <li><b>Zielgerichtet</b>: angemessene und passende Lösungen und Vorgehen</li>
+                    <li><b>Durchdacht</b>: sorgfältig und ganzheitlich im voraus überlegt</li>
+                    <li><b>Zeitgemäß</b>: hohe Qualität auf Basis aktueller Methoden und Technologien</li>
+                    <li><b>Evolutionär</b>: nachhaltig und optimal in den Kontext eingefügt</li>
+                </ul>
+            </T>
+            <T lang="en">
+                <p>
+                    The <b>TRUE Manifesto</b> states the personal attitude which good Software Engineering
+                    requires from the perspective of the industry.
+                </p>
+                <ul>
+                    <li><b>Targeted</b>: adequate and suitable solutions and approaches</li>
+                    <li><b>Reasoned</b>: carefully and holistically considered in advance</li>
+                    <li><b>Up-to-date</b>: high quality on the basis of current methods and technologies</li>
+                    <li><b>Evolutionary</b>: sustainable and optimally fitting into the context</li>
+                </ul>
+            </T>
+            <p class="split-row-actions link-plain"><a href="https://true-manifesto.org/" class="sea-btn">{t("true-manifesto.org besuchen", "Visit true-manifesto.org")}</a></p>
+            <True slot="figure"/>
+        </SplitRow>
+
+        <SplitRow id="stdver" index={3} eyebrow="Standard Versioning" title={t("StdVer: Versionen mit Aussagekraft", "StdVer: expressive versions")} icon={Tag}>
+            <T lang="de">
+                <p>
+                    <b>Standard Versioning</b> ist ein präzises Schema für Versionsnummern, das die Reife einer
+                    Software in den Mittelpunkt stellt.
+                </p>
+                <ul>
+                    <li>Reifephasen Alpha, Beta, Release Candidate und Release direkt in der Version</li>
+                    <li>Drei Stufen, vom einfachen <code>1.2.3</code> bis zum vollständigen Schema</li>
+                    <li>Optional mit Datum, Quellstand und Verfügbarkeit</li>
+                </ul>
+            </T>
+            <T lang="en">
+                <p>
+                    <b>Standard Versioning</b> is a precise scheme for version numbers, which puts the maturity
+                    of software at the center.
+                </p>
+                <ul>
+                    <li>Maturity phases Alpha, Beta, Release Candidate, and Release directly in the version</li>
+                    <li>Three levels, from the simple <code>1.2.3</code> to the full scheme</li>
+                    <li>Optionally with date, source state, and availability</li>
+                </ul>
+            </T>
+            <p class="split-row-actions link-plain"><a href="https://stdver.org/" class="sea-btn">{t("stdver.org besuchen", "Visit stdver.org")}</a></p>
+            <Stdver slot="figure"/>
+        </SplitRow>
+    </div>
+</section>
+

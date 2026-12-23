@@ -1,0 +1,70 @@
+---
+/*
+**  Software Engineering Academy (SEA) Website
+**  Copyright (c) 2025-2026 Dr. Ralf S. Engelschall <rse@engelschall.com>
+**  Licensed under Apache 2.0 <https://spdx.org/licenses/Apache-2.0>
+*/
+
+/*  "Tenets" section: one group of the teaching tenets of the SEA, one framed
+    card per tenet. The statement of a tenet is always readable, while its
+    rationale and example are unfolded on demand. The headline is the default
+    slot, the lead paragraph the "lead" slot, an optional annotation the
+    "note" slot, and an optional figure the "figure" slot.  */
+
+import SwingBand      from "./Widget-Swing-Band.astro"
+import SectionHead    from "./Widget-Section-Head.astro"
+import { useLang }    from "../data/i18n.ts"
+import type { Tenet } from "../data/tenets.ts"
+
+interface Props {
+    id:     string
+    tenets: Tenet[]
+    band?:  boolean  /*  lay the section onto a light brown band  */
+}
+
+const { id, tenets, band = false } = Astro.props
+const { t }                        = useLang(Astro)
+---
+<section id={id} class:list={[ "sea-section", { "sea-band": band } ]}>
+    {band && <SwingBand flip/>}
+
+    <SectionHead>
+        <slot/>
+        {Astro.slots.has("note") && <Fragment slot="note"><slot name="note"/></Fragment>}
+        <Fragment slot="lead">
+            <slot name="lead"/>
+        </Fragment>
+    </SectionHead>
+
+    {Astro.slots.has("figure") && (
+        <div class="mx-auto mt-10 max-w-2xl" data-reveal>
+            <slot name="figure"/>
+        </div>
+    )}
+
+    {/*  the cards flow through two columns, each card kept in one piece  */}
+    <div class="mt-12 gap-3 lg:columns-2">
+        {tenets.map((tenet) =>
+            <article id={tenet.id} class="mb-3 break-inside-avoid sea-card">
+                <h3 class="sea-card-head">
+                    {tenet.name}: <span class="font-normal text-brown-5xd">{tenet.claim}</span>
+                </h3>
+                <div class="p-4 sm:p-5">
+                    <p class="sea-quote text-lg text-accent">{tenet.motto}</p>
+                    <p class="mt-2 sea-justify">{tenet.statement}</p>
+                    {tenet.rationale !== undefined && (
+                        <details class="mt-3">
+                            <summary>{t("Begründung und Beispiel", "Rationale and Example")}</summary>
+                            <div class="mt-2 flex flex-col gap-2 rounded-lg bg-brown-10xl px-4 py-3 text-sm sea-justify">
+                                <p><b class="text-brown-3xd">{t("Begründung:", "Rationale:")}</b> {tenet.rationale}</p>
+                                {tenet.example !== undefined && <p><b class="text-brown-3xd">{t("Beispiel:", "Example:")}</b> {tenet.example}</p>}
+                                {tenet.see     !== undefined && <p><b class="text-brown-3xd">{t("Siehe:", "See:")}</b> {tenet.see}</p>}
+                            </div>
+                        </details>
+                    )}
+                </div>
+            </article>
+        )}
+    </div>
+</section>
+

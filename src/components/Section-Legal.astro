@@ -1,0 +1,61 @@
+---
+/*
+**  Software Engineering Academy (SEA) Website
+**  Copyright (c) 2025-2026 Dr. Ralf S. Engelschall <rse@engelschall.com>
+**  Licensed under Apache 2.0 <https://spdx.org/licenses/Apache-2.0>
+*/
+
+/*  "Legal" section: the plain, narrow text column of a legal page, with its
+    content (headlines, paragraphs, and definition lists) as the default slot.  */
+
+interface Props {
+    id: string
+}
+
+const { id } = Astro.props
+---
+<section id={id} class="sea-section">
+    <div class="legal mx-auto max-w-2xl" data-reveal>
+        <slot/>
+    </div>
+</section>
+
+<style is:global>
+    .legal h2 {
+        margin-top: 2rem;
+        font-size: 1.5rem;
+        color: var(--accent);
+    }
+    .legal h2:first-child {
+        margin-top: 0;
+    }
+    .legal p {
+        margin-top: 0.5rem;
+        color: var(--foreground-secondary);
+        text-align: justify;
+        overflow-wrap: break-word;
+        hyphens: auto;
+    }
+    .legal dl {
+        margin-top: 1rem;
+        display: grid;
+        gap: 0.25rem 1.5rem;
+    }
+    .legal dt {
+        font-family: var(--font-display);
+        font-weight: 600;
+        color: var(--brown-3xd);
+    }
+    .legal dd {
+        margin-bottom: 0.5rem;
+    }
+    @media (width >= 40rem) {
+        .legal dl {
+            grid-template-columns: 10rem 1fr;
+        }
+        .legal dd {
+            margin-bottom: 0;
+        }
+    }
+</style>
+

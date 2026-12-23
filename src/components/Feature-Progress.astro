@@ -1,0 +1,66 @@
+---
+/*
+**  Software Engineering Academy (SEA) Website
+**  Copyright (c) 2025-2026 Dr. Ralf S. Engelschall <rse@engelschall.com>
+**  Licensed under Apache 2.0 <https://spdx.org/licenses/Apache-2.0>
+*/
+
+/*  shared scroll-progress logic for the page, driving (when present) the
+    Progress-Bar (#scroll-progress), the Progress-Ring (#back-to-top-ring), and
+    the back-to-top button's visibility/click (#back-to-top). Each element is
+    optional — the logic no-ops for any it doesn't find — so this can sit
+    alongside either, both, or neither presentational component.
+    Throttled via requestAnimationFrame.  */
+---
+<script is:inline>
+    (function () {
+        const bar    = document.getElementById("scroll-progress")
+        const btt    = document.getElementById("back-to-top")
+        const ring   = document.getElementById("back-to-top-ring")
+        let ticking  = false
+
+        /*  apply the current scroll progress to all present elements  */
+        function update() {
+            ticking = false
+            const doc = document.documentElement
+            const max = doc.scrollHeight - doc.clientHeight
+            const p   = max > 0 ? Math.min(Math.max(doc.scrollTop / max, 0), 1) : 0
+            if (bar)  bar.style.transform = `scaleX(${p})`
+            if (ring) ring.setAttribute("stroke-dashoffset", String(1 - p))
+            if (btt) {
+                const show = doc.scrollTop > 400
+                btt.style.opacity       = show ? "0.5" : "0"
+                btt.style.pointerEvents = show ? "auto" : "none"
+                btt.inert               = !show
+            }
+        }
+
+        /*  throttle the updates to at most one per animation frame  */
+        function onScroll() {
+            if (!ticking) {
+                ticking = true
+                requestAnimationFrame(update)
+            }
+        }
+
+        /*  follow the scroll position, the viewport size, and the page height  */
+        window.addEventListener("scroll", onScroll, { passive: true })
+        window.addEventListener("resize", onScroll)
+        new ResizeObserver(onScroll).observe(document.body)
+
+        /*  scroll back to the top on a click  */
+        if (btt) btt.addEventListener("click", function () {
+            window.scrollTo({ top: 0 })
+
+            /*  strip any "#xxx" fragment from the URL (via replaceState, so it
+                neither adds a history entry nor re-jumps the page) to ensure we
+                really stay at the very top.  */
+            if (window.location.hash)
+                history.replaceState(null, "", window.location.pathname + window.location.search)
+        })
+
+        /*  apply the initial state  */
+        update()
+    })()
+</script>
+

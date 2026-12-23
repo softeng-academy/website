@@ -1,0 +1,42 @@
+---
+/*
+**  Software Engineering Academy (SEA) Website
+**  Copyright (c) 2025-2026 Dr. Ralf S. Engelschall <rse@engelschall.com>
+**  Licensed under Apache 2.0 <https://spdx.org/licenses/Apache-2.0>
+*/
+
+/*  decorative full-bleed band behind its (relative, isolate) parent section:
+    a plainly colored panel, laid across the whole viewport width and bounded
+    by the SEA swing along its top and bottom edge. The swings extend beyond
+    the section, so the section has to keep its distance to its neighbors
+    through the `sea-band` utility below.  */
+
+import Swing from "./Widget-Swing.astro"
+
+interface Props {
+    flip?: boolean  /*  mirror the swings  */
+}
+
+const { flip = false } = Astro.props
+
+/*  the height of the swings  */
+const height = "h-[clamp(1.5rem,5vw,4.5rem)]"
+---
+{/*  the band color doubles as the text color, which fills the swings  */}
+<div class="pointer-events-none absolute inset-y-0 left-1/2 -z-10 w-screen -translate-x-1/2 bg-brown-9xl text-brown-9xl" aria-hidden="true">
+    <div class:list={[ "absolute inset-x-0 bottom-full -mb-px", height, { "-scale-x-100": flip } ]}>
+        <Swing edge="top" class="h-full w-full"/>
+    </div>
+    <div class:list={[ "absolute inset-x-0 top-full -mt-px", height, { "-scale-x-100": flip } ]}>
+        <Swing edge="bottom" class="h-full w-full"/>
+    </div>
+</div>
+
+<style is:global>
+    /*  a section carrying a band keeps the swings of the band clear of its
+        neighbor sections  */
+    .sea-band {
+        margin-block: clamp(4rem, 9vw, 8rem);
+    }
+</style>
+

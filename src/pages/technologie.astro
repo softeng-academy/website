@@ -1,0 +1,42 @@
+---
+/*
+**  Software Engineering Academy (SEA) Website
+**  Copyright (c) 2025-2026 Dr. Ralf S. Engelschall <rse@engelschall.com>
+**  Licensed under Apache 2.0 <https://spdx.org/licenses/Apache-2.0>
+*/
+
+/*  the "Technologie" page: the Open Source tools supported by the SEA.  */
+
+import BaseLayout        from "../layouts/BaseLayout.astro"
+import Banner            from "../components/Section-Banner.astro"
+import SectionTechnology from "../components/Section-Technology.astro"
+import { navItem }       from "../data/nav.ts"
+import { useLang }       from "../data/i18n.ts"
+
+const { lang, t } = useLang(Astro)
+const page        = navItem(lang, "/technologie/")
+
+/*  the logos of the tools, leading on to their rows below  */
+const logos = [
+    { id: "ase",        name: "ASE",        src: "/assets/ase-logo.svg",        width: 604, height: 364 },
+    { id: "specbook",   name: "SpecBook",   src: "/assets/specbook-logo.svg",   width: 261, height: 111 },
+    { id: "sketchbook", name: "SketchBook", src: "/assets/sketchbook-logo.svg", width: 255, height: 65  }
+]
+---
+<BaseLayout title={page.title} description={page.description}>
+    <Banner eyebrow={page.label} title={t("Technologie für das Software Engineering", "Technology for Software Engineering")}>
+        {t("Open Source Software von Dr. Ralf S. Engelschall, unterstützt von der Software Engineering Academy: " +
+            "für das Entwickeln, Spezifizieren und Skizzieren gemeinsam mit KI-Agenten und für die Lehre aus " +
+            "dem Studio.",
+            "Open Source Software by Dr. Ralf S. Engelschall, supported by the Software Engineering Academy: " +
+            "for developing, specifying, and sketching together with AI agents and for teaching from " +
+            "the studio.")}
+        <ul slot="aside" class="cover-card link-plain flex flex-wrap items-center justify-center gap-6 p-6! lg:flex-col lg:p-8! lg:items-start">
+            {logos.map((logo) =>
+                <li><a href={`#${logo.id}`} class="block transition-opacity hover:opacity-70"><img src={logo.src} alt={logo.name} width={logo.width} height={logo.height} class="h-auto w-28 lg:w-40"/></a></li>
+            )}
+        </ul>
+    </Banner>
+    <SectionTechnology/>
+</BaseLayout>
+

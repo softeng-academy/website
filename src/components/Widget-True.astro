@@ -1,0 +1,30 @@
+---
+/*
+**  Software Engineering Academy (SEA) Website
+**  Copyright (c) 2025-2026 Dr. Ralf S. Engelschall <rse@engelschall.com>
+**  Licensed under Apache 2.0 <https://spdx.org/licenses/Apache-2.0>
+*/
+
+/*  "TRUE" widget: the four attitudes of the TRUE Manifesto as a figure of
+    four brown tiles, each carrying its letter and its adjective.  */
+
+import { useLang } from "../data/i18n.ts"
+
+const { t } = useLang(Astro)
+
+const attitudes = [
+    { letter: "T", name: t("zielgerichtet", "targeted")     },
+    { letter: "R", name: t("durchdacht",    "reasoned")     },
+    { letter: "U", name: t("zeitgemäß",     "up-to-date")   },
+    { letter: "E", name: t("evolutionär",   "evolutionary") }
+]
+---
+<dl class="mx-auto grid w-full max-w-sm grid-cols-2 gap-3">
+    {attitudes.map((attitude) =>
+        <div class="rounded-lg bg-brown-3xd px-3 py-5 text-center text-white">
+            <dt class="font-display text-5xl font-bold leading-none">{attitude.letter}</dt>
+            <dd class="mt-2">{attitude.name}</dd>
+        </div>
+    )}
+</dl>
+

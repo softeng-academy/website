@@ -1,0 +1,318 @@
+/*
+**  Software Engineering Academy (SEA) Website
+**  Copyright (c) 2025-2026 Dr. Ralf S. Engelschall <rse@engelschall.com>
+**  Licensed under Apache 2.0 <https://spdx.org/licenses/Apache-2.0>
+*/
+
+@import "tailwindcss";
+
+/*  SEA fonts (as WOFF2 subsets): "Text" for the regular body text, "Head" for
+    headers and call-outs, "Edge" for captions and discreet text, "Deco" for
+    stand-alone quotes, and "Note" for scripted annotations  */
+@font-face { font-family: "SEA Text"; font-weight: 400;     font-style: normal; font-display: swap; src: url("../fonts/sea-text-normalregular.woff2") format("woff2"); }
+@font-face { font-family: "SEA Text"; font-weight: 400;     font-style: italic; font-display: swap; src: url("../fonts/sea-text-normalitalic.woff2")  format("woff2"); }
+@font-face { font-family: "SEA Text"; font-weight: 700;     font-style: normal; font-display: swap; src: url("../fonts/sea-text-boldregular.woff2")   format("woff2"); }
+@font-face { font-family: "SEA Head"; font-weight: 400 600; font-style: normal; font-display: swap; src: url("../fonts/sea-head-normalregular.woff2") format("woff2"); }
+@font-face { font-family: "SEA Head"; font-weight: 700;     font-style: normal; font-display: swap; src: url("../fonts/sea-head-boldregular.woff2")   format("woff2"); }
+@font-face { font-family: "SEA Edge"; font-weight: 400;     font-style: normal; font-display: swap; src: url("../fonts/sea-edge-normalregular.woff2") format("woff2"); }
+@font-face { font-family: "SEA Deco"; font-weight: 400;     font-style: italic; font-display: swap; src: url("../fonts/sea-deco-normalitalic.woff2")  format("woff2"); }
+@font-face { font-family: "SEA Note"; font-weight: 400;     font-style: normal; font-display: swap; src: url("../fonts/sea-note-normalregular.woff2") format("woff2"); }
+
+/*  SEA color scales: brown is the base color and grey the neutral one  */
+:root {
+    --brown-10xl: #FFEBD2;
+    --brown-9xl:  #F4DBC2;
+    --brown-6xl:  #E8B481;
+    --brown-3xl:  #DC8E40;
+    --brown:      #B06820;
+    --brown-3xd:  #6F4214;
+    --brown-5xd:  #44280C;
+
+    --grey-10xl:  #F4F4F4;
+    --grey-9xl:   #E0E0E0;
+    --grey-6xl:   #BABABA;
+    --grey-3xl:   #949494;
+    --grey:       #6D6D6D;
+    --grey-3xd:   #474747;
+    --grey-5xd:   #2E2E2E;
+}
+
+/*  semantic tokens: white canvas, black text, and brown as the accent  */
+:root {
+    --background:           #FFFFFF;
+    --background-elevated:  #FFFFFF;
+
+    --foreground:           #000000;
+    --foreground-secondary: var(--grey-5xd);
+    --foreground-muted:     var(--grey);
+
+    --border:               var(--brown-6xl);
+    --border-strong:        var(--brown-3xl);
+
+    --accent:               var(--brown);
+
+    --link:                 var(--brown-3xd);
+    --ring:                 var(--brown-3xl);
+}
+
+/*  Tailwind theme bridge — expose tokens as utilities (bg-*, text-*, …)  */
+@theme inline {
+    --color-background:           var(--background);
+    --color-background-elevated:  var(--background-elevated);
+
+    --color-foreground:           var(--foreground);
+    --color-foreground-secondary: var(--foreground-secondary);
+    --color-foreground-muted:     var(--foreground-muted);
+
+    --color-border:               var(--border);
+    --color-border-strong:        var(--border-strong);
+
+    --color-brown-10xl: var(--brown-10xl);
+    --color-brown-9xl:  var(--brown-9xl);
+    --color-brown-6xl:  var(--brown-6xl);
+    --color-brown-3xl:  var(--brown-3xl);
+    --color-brown:      var(--brown);
+    --color-brown-3xd:  var(--brown-3xd);
+    --color-brown-5xd:  var(--brown-5xd);
+
+    --color-grey-10xl:  var(--grey-10xl);
+    --color-grey-9xl:   var(--grey-9xl);
+    --color-grey-6xl:   var(--grey-6xl);
+    --color-grey-3xl:   var(--grey-3xl);
+    --color-grey:       var(--grey);
+    --color-grey-3xd:   var(--grey-3xd);
+    --color-grey-5xd:   var(--grey-5xd);
+
+    --color-accent:     var(--accent);
+
+    --font-sans:    "SEA Text", ui-sans-serif, system-ui, sans-serif;
+    --font-display: "SEA Head", ui-sans-serif, system-ui, sans-serif;
+    --font-edge:    "SEA Edge", ui-sans-serif, system-ui, sans-serif;
+    --font-deco:    "SEA Deco", ui-serif, Georgia, serif;
+    --font-note:    "SEA Note", cursive;
+    --font-mono:    ui-monospace, monospace;
+}
+
+/*  width-constrained, centered page column shared by header, sections, and footer  */
+@utility sea-container {
+    @apply mx-auto max-w-5xl px-6;
+}
+
+/*  justified, first-line-indented section body copy  */
+@utility sea-indent-p {
+    @apply mt-1 text-justify;
+    text-indent: 2em;
+}
+
+/*  accent-colored, uppercase eyebrow label above section/subsection headings  */
+@utility sea-eyebrow {
+    @apply font-edge text-sm uppercase tracking-wider text-accent;
+}
+
+/*  primary section heading (h2): black, with its key term set in the accent
+    color by the caller, like the two-tone word mark of the SEA logo  */
+@utility sea-h2 {
+    @apply text-3xl font-bold text-foreground sm:text-4xl;
+}
+
+/*  regular content section: the page column with its vertical rhythm  */
+@utility sea-section {
+    @apply sea-container relative isolate mt-4 py-10 sm:mt-10;
+}
+
+/*  subsection heading (h3)  */
+@utility sea-h3 {
+    @apply mt-2 text-2xl font-bold text-accent sm:text-3xl;
+}
+
+/*  solid, tile-like call-to-action button  */
+@utility sea-btn {
+    @apply inline-flex items-center gap-2 rounded-lg bg-brown-3xd px-4 py-2 font-display font-semibold text-white no-underline transition-colors hover:bg-brown-5xd;
+}
+
+/*  centered, width-constrained section header wrapper  */
+@utility sea-section-head {
+    @apply mx-auto max-w-2xl text-center;
+}
+
+/*  vertically-centered two-column split layout (text/figure zig-zag rows)  */
+@utility sea-grid-split {
+    @apply grid items-center gap-10 lg:grid-cols-2 lg:gap-16;
+}
+
+/*  section lead/intro copy  */
+@utility sea-lead {
+    @apply mt-4 text-foreground-secondary;
+}
+
+/*  justified body copy — hyphenates long words so the justified line-fill
+    does not stretch inter-word spacing into ragged-looking gaps  */
+@utility sea-justify {
+    @apply text-justify;
+    overflow-wrap: break-word;
+    hyphens: auto;
+}
+
+/*  framed content card on the white canvas or on a light brown band  */
+@utility sea-card {
+    @apply overflow-hidden rounded-xl border border-border bg-background-elevated shadow-lg;
+}
+
+/*  header strip of a framed content card  */
+@utility sea-card-head {
+    @apply border-b border-border bg-brown-9xl px-4 py-2 font-display text-lg text-brown-3xd sm:px-5;
+}
+
+/*  the three solid tiles: dark, base, and light brown  */
+@utility sea-tile-dark {
+    @apply rounded-xl bg-brown-3xd text-white;
+}
+@utility sea-tile-base {
+    @apply rounded-xl bg-brown text-white;
+}
+@utility sea-tile-light {
+    @apply rounded-xl bg-brown-3xl text-brown-5xd;
+}
+
+/*  stand-alone, decorative quote  */
+@utility sea-quote {
+    @apply font-deco italic leading-snug;
+}
+
+/*  scripted, hand-written annotation  */
+@utility sea-note {
+    @apply font-note leading-[1.05] text-brown-3xd;
+}
+
+/*  ==== base element styling ====  */
+
+html {
+    /*  lift the root size from the 16px default, so every rem-based utility
+        scales up proportionally across the whole site  */
+    font-size: 18px;
+    scroll-behavior: smooth;
+
+    /*  offset in-page anchor jumps by the height of the fixed header plus a
+        little breathing room, so a section's headline lands below the header
+        instead of being hidden underneath it.  */
+    scroll-padding-top: 6rem;
+    color-scheme: light;
+    background: var(--background);
+
+    /*  clip decorative bleed (the full-bleed swing bands) so it never
+        produces a horizontal scrollbar. `clip` (rather than `hidden`) avoids
+        establishing a scroll container, so it does not interfere with the
+        `position: sticky`/`fixed` header or `scroll-padding-top`.  */
+    overflow-x: clip;
+    position: relative;
+}
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    line-height: 1.4;
+    -webkit-font-smoothing: antialiased;
+    position: relative;
+
+    /*  also clip on the body: `overflow-x: clip` on the root alone does not
+        reliably suppress horizontal touch panning on mobile when the body is
+        still `visible`, which let the full-bleed bands pan the page sideways.  */
+    overflow-x: clip;
+
+    /*  sticky footer: stack the page over at least one full viewport, so the
+        growing <main> below pushes the footer down onto the bottom edge; `vh`
+        is the fallback for engines lacking `dvh`  */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+/*  the content area absorbs all the leftover vertical space of the body (see
+    the sticky footer above), while never shrinking below its own content.  */
+main {
+    flex: 1 0 auto;
+}
+
+h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+}
+
+a {
+    color: var(--link);
+    text-decoration: underline;
+    text-decoration-color: var(--brown-3xl);
+    text-decoration-thickness: 0.08em;
+    text-underline-offset: 0.18em;
+}
+a:hover {
+    color: var(--foreground);
+}
+
+/*  flag external links (any "http"/"https" target) in prose text with a
+    trailing "↗" glyph, so off-site destinations are visually distinguishable
+    from in-page anchors. The U+FE0E variation selector forces the monochrome
+    text presentation instead of a colored emoji arrow. Uses :where() (zero
+    specificity) so the opt-out below always wins.  */
+:where(a[href^="http"])::after {
+    content: "\2197\fe0e";
+    color: var(--brown-3xl);
+    margin-left: 0.25em;
+    font-size: 0.75em;
+    font-weight: normal;
+    font-style: normal;
+}
+:where(.link-plain) a::after,
+a.link-plain::after {
+    content: none;
+}
+:where(.link-plain) a,
+a.link-plain {
+    text-decoration: none;
+}
+
+/*  the buttons keep their own colors against the unlayered link rules above,
+    which would otherwise beat the (layered) button utility  */
+a.sea-btn {
+    color: #FFFFFF;
+    text-decoration: none;
+}
+a.sea-btn-light {
+    background: #FFFFFF;
+    color: var(--brown-3xd);
+}
+a.sea-btn-light:hover {
+    background: var(--brown-10xl);
+}
+
+b, strong {
+    font-weight: 700;
+}
+
+/*  the keyboard focus is always visible, in the brand color  */
+:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+}
+
+/*  unfoldable details share one summary look: a brand-colored caret label  */
+details > summary {
+    cursor: pointer;
+    font-family: var(--font-display);
+    font-weight: 600;
+    color: var(--brown-3xd);
+}
+details > summary:hover {
+    color: var(--foreground);
+}
+
