@@ -31,7 +31,7 @@ const logos = [
             "Open Source Software by Dr. Ralf S. Engelschall, supported by the Software Engineering Academy: " +
             "for developing, specifying, and sketching together with AI agents and for teaching from " +
             "the studio.")}
-        <ul slot="aside" class="cover-card link-plain flex flex-wrap items-center justify-center gap-6 p-6! lg:flex-col lg:p-8! lg:items-start">
+        <ul slot="aside" class="cover-card bg-brown-10xl! link-plain flex flex-wrap items-center justify-center gap-6 px-10! py-6! lg:flex-col lg:px-14! lg:py-8! lg:items-start">
             {logos.map((logo) =>
                 <li><a href={`#${logo.id}`} class="block transition-opacity hover:opacity-70"><img src={logo.src} alt={logo.name} width={logo.width} height={logo.height} class="h-auto w-28 lg:w-40"/></a></li>
             )}

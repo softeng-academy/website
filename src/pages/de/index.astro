@@ -9,12 +9,17 @@
     voices of the participants, from which the site header leads on
     into the individual content pages.  */
 
+import { Image }        from "astro:assets"
 import BaseLayout       from "../../layouts/BaseLayout.astro"
 import Hero             from "../../components/Section-Title.astro"
 import SectionPortfolio from "../../components/Section-Portfolio.astro"
 import SectionVoices    from "../../components/Section-Voices.astro"
 import T                from "../../components/Widget-Lang.astro"
 import { voicesHome }   from "../../data/voices.ts"
+import { useLang }      from "../../data/i18n.ts"
+import imgThumbsUp      from "../../assets/thumbs-up.png"
+
+const { t } = useLang(Astro)
 ---
 <BaseLayout>
     <Hero/>
@@ -36,6 +41,7 @@ import { voicesHome }   from "../../data/voices.ts"
                 their own words.
             </T>
         </Fragment>
+        <Image slot="picture" src={imgThumbsUp} alt={t("Eine lachende Person mit zwei erhobenen Daumen", "A laughing person giving two thumbs up")} widths={[ 261, 522, 783 ]} sizes="(min-width: 48rem) 261px, 203px" class="block h-auto w-full"/>
     </SectionVoices>
 </BaseLayout>
 

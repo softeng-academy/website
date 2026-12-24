@@ -8,9 +8,10 @@
 /*  "Voices" section: excerpts from the official lecture evaluations and from
     the training feedback, rotated one at a time as a large pull quote by the
     <Swiper> carousel below, on a full-bleed light brown band. The headline is
-    the default slot, the lead paragraph the "lead" slot. The section renders
-    nothing at all while no voice is given, so an empty list never surfaces as
-    an empty carousel.  */
+    the default slot, the lead paragraph the "lead" slot. With the optional
+    "picture" slot, both move to the left and the picture stands to their right
+    on the carousel box. The section renders nothing at all while no voice is
+    given, so an empty list never surfaces as an empty carousel.  */
 
 import SwingBand      from "./Widget-Swing-Band.astro"
 import SectionHead    from "./Widget-Section-Head.astro"
@@ -36,21 +37,39 @@ const { t, href }              = useLang(Astro)
 
 /*  whether voices on trainings are among the given ones  */
 const hasTrainings = voices.some((voice) => voice.training !== undefined)
+
+/*  whether a picture stands on the carousel box  */
+const hasPicture = Astro.slots.has("picture")
 ---
 {voices.length > 0 && (
 <section id="voices" class="sea-section sea-band">
     <SwingBand flip={flip}/>
 
-    <SectionHead>
-        <slot/>
-        <Fragment slot="lead">
-            <slot name="lead"/>
-        </Fragment>
-    </SectionHead>
+    {/*  the head and the picture are revealed together with the carousel box,
+         so the picture never detaches from the box during the animation  */}
+    <div data-reveal={hasPicture ? "up" : undefined}>
+    {hasPicture ? (
+        <div class="mx-auto max-w-2xl md:flex md:items-end md:gap-6">
+            <header class="md:flex-1 md:self-center md:pb-6">
+                <h2 class="sea-h2"><slot/></h2>
+                <p class="sea-lead sea-justify"><slot name="lead"/></p>
+            </header>
+            <div class="mx-auto -mb-px mt-6 w-45 shrink-0 md:mt-0 md:w-58">
+                <slot name="picture"/>
+            </div>
+        </div>
+    ) : (
+        <SectionHead>
+            <slot/>
+            <Fragment slot="lead">
+                <slot name="lead"/>
+            </Fragment>
+        </SectionHead>
+    )}
 
     {/*  the pull-quote carousel: one voice at a time, auto-rotating while on
          screen, and kept narrow so the quotes wrap into several short lines  */}
-    <div class="mx-auto mt-10 max-w-2xl sea-tile-dark p-3 shadow-xl sm:p-5" data-reveal>
+    <div class:list={[ "relative mx-auto max-w-2xl sea-tile-dark p-3 shadow-xl sm:p-5", { "mt-10": !hasPicture } ]} data-reveal={hasPicture ? undefined : "up"}>
         <Swiper
             class="voices"
             options={{
@@ -78,7 +97,7 @@ const hasTrainings = voices.some((voice) => voice.training !== undefined)
                     <SwiperSlide class="min-h-[5.5lh] px-10 py-2 text-xl leading-snug sm:px-12 sm:text-2xl">
                         {/*  a classic pull quote: an oversized opening quotation mark
                             beside the text, deliberately without a closing one  */}
-                        <blockquote class="flex w-full items-start gap-2 sm:gap-3">
+                        <blockquote class="flex w-full sm:w-4/5 items-start gap-2 sm:gap-3">
                             <span aria-hidden="true" class="-mt-[0.6em] shrink-0 select-none font-deco text-[5rem] leading-[0.6] text-brown-3xl sm:text-[6rem]">&bdquo;</span>
                             <div class="min-w-0 flex-1 text-left">
                                 <p class="sea-quote text-white" lang={voice.lang ?? "de"}>
@@ -102,6 +121,7 @@ const hasTrainings = voices.some((voice) => voice.training !== undefined)
             look for), and outside the container it is not clipped by its
             "overflow: hidden" either.  */}
         <SwiperPagination class="voices-pagination mt-4 flex items-center justify-center" addDefaultClass={false}/>
+    </div>
     </div>
 
     <p class="mx-auto mt-4 max-w-xl text-balance text-center font-edge text-sm text-foreground" data-reveal>

@@ -39,7 +39,7 @@ const current = Astro.url.pathname.replace(/\/*$/, "/")
              panel, which takes the home entry with it, so the logo is shown
              here on its own instead.  */}
         <a href={href("/")} aria-label={navHome.label} class="link-plain flex items-center lg:hidden">
-            <img src="/assets/sea-logo.svg" alt="Software Engineering Academy" class="h-10 w-auto"/>
+            <img src="/assets/sea-logo.svg" alt="Software Engineering Academy" class="-my-1 h-12 w-auto"/>
         </a>
 
         {/*  hamburger toggle: visible only below the `lg` breakpoint, where the
@@ -68,7 +68,7 @@ const current = Astro.url.pathname.replace(/\/*$/, "/")
                      the textual entries by some extra room on its right  */}
                 <div class="lg:mr-2 xl:mr-4">
                     <NavEntry entry={navHome} current={current} labelHidden>
-                        <img src="/assets/sea-logo.svg" alt="" class="hidden h-10 w-auto lg:block"/>
+                        <img src="/assets/sea-logo.svg" alt="" class="-my-1 hidden h-12 w-auto lg:block"/>
                         <span class="lg:hidden">{navHome.label}</span>
                     </NavEntry>
                 </div>

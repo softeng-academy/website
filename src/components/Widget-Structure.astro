@@ -22,7 +22,8 @@ const areas = [
     { name: t("Manufaktur",    "Manufactory"), right: true,  x: 361.5, y: 275, w: 219,   h: 173.5 }
 ]
 
-/*  the fields of work: the left column is set flush left, the right one flush right  */
+/*  the fields of work: the left column is set flush left, the right one flush
+    right, and the two core fields are emphasized by a darker box  */
 const fields = [
     { x: 138, y: 191, right: false,
       title: t([ "Forschung", "Evaluierung" ], [ "Research", "Evaluation" ]),
@@ -30,10 +31,10 @@ const fields = [
     { x: 367.5, y: 191, right: true,
       title: t([ "Kuratierung", "Bewertung" ], [ "Curation", "Assessment" ]),
       items: t([ "Galerie, Blog,", "Kritik und Lob" ], [ "Gallery, Blog,", "Rant and Praise" ]) },
-    { x: 138, y: 300, right: false,
+    { x: 138, y: 300, right: false, dark: true,
       title: t([ "Lehre", "Publikation" ], [ "Education", "Publication" ]),
       items: t([ "Vorlesungen, Artikel,", "Bücher, Vorträge" ], [ "Lectures, Articles,", "Books, Presentations" ]) },
-    { x: 367.5, y: 300, right: true,
+    { x: 367.5, y: 300, right: true, dark: true,
       title: t([ "Entwicklung", "Handwerk" ], [ "Development", "Craftsmanship" ]),
       items: t([ "Bibliotheken, Frameworks,", "Werkzeuge, Hilfsprogramme" ], [ "Libraries, Frameworks,", "Tools, Utilities" ]) },
     { x: 138, y: 374.5, right: false,
@@ -110,7 +111,7 @@ const inner = [
             <rect x={box.x} y={box.y} width={box.w} height={box.h} fill="var(--brown-3xl)"/>
         )}
         {fields.map((box) =>
-            <rect x={box.x} y={box.y} width="207" height="68" fill="var(--brown)"/>
+            <rect x={box.x} y={box.y} width="207" height="68" fill={box.dark ? "var(--brown-3xd)" : "var(--brown)"}/>
         )}
 
         {/*  the arrows  */}

@@ -7,8 +7,9 @@
 
 /*  "Academy" sections: the motivation of the SEA, its mission on a light
     brown band, its history together with the two persons behind it in one
-    portrait/bio column each, and the contact panel with the company facts
-    on a light brown band.  */
+    portrait/bio column each, its supporters and partners in one framed box
+    each on a light brown band, and the contact panel with the company
+    facts.  */
 
 import { Image }      from "astro:assets"
 import Mail           from "@lucide/astro/icons/mail"
@@ -55,6 +56,26 @@ const motives = [
           "erschwert die Software-Entwicklung zusätzlich.",
           "The components become ever more fine-grained and the overall solutions thus ever more complex. " +
           "This makes software development even harder.") }
+]
+
+/*  the supporting organizations of the academy, one column per group, each
+    organization with its logo (and the height of it) and its name set in
+    two lines  */
+const groups = [
+    { title: t("Förderungen & Unterstützung:", "Grants & Support:"),
+      members: [
+          { name: "Gerlind & Ernst Denert", unit: t("Stiftung", "Foundation"),
+            logo: "/assets/stifterverband-logo.svg", logoAlt: "Stifterverband", logoSize: "h-16" },
+          { name: "msg systems ag", unit: "msg Research",
+            logo: "/assets/msg-logo.svg", logoAlt: "msg", logoSize: "h-13" }
+      ] },
+    { title: t("Partner & Ökosystem:", "Partners & Ecosystem:"),
+      members: [
+          { name: t("Technische Universität", "Technical University"), unit: t("München (TUM)", "of Munich (TUM)"),
+            logo: "/assets/tum-logo.svg", logoAlt: "TUM", logoSize: "h-16" },
+          { name: "Open Source", unit: "Community (OSS)",
+            logo: "/assets/oss-logo.svg", logoAlt: "Open Source Initiative", logoSize: "h-16" }
+      ] }
 ]
 ---
 <section id="motivation" class="sea-section">
@@ -286,9 +307,37 @@ const motives = [
     </div>
 </section>
 
-<section id="contact" class="sea-section sea-band">
+<section id="partners" class="sea-section sea-band">
     <SwingBand/>
 
+    <SectionHead>
+        <T lang="de">Unsere <span class="text-accent">Förderer</span> und Partner</T>
+        <T lang="en">Our <span class="text-accent">Supporters</span> and Partners</T>
+    </SectionHead>
+
+    <div class="mx-auto mt-10 grid gap-x-3 gap-y-10 sm:grid-cols-2 md:w-[77.2%]">
+        {groups.map((group) =>
+            <div>
+                <h3 class="text-center text-[1.2rem] font-bold text-foreground" data-reveal>{group.title}</h3>
+                <ul class="mt-4 grid gap-3">
+                    {group.members.map((member) =>
+                        <li class="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-brown bg-background p-2.5 text-center font-display text-base leading-[1.15]" data-reveal>
+                            <span class="flex h-16 items-center">
+                                <img src={member.logo} alt={member.logoAlt} class:list={[ member.logoSize, "w-auto max-w-full" ]}/>
+                            </span>
+                            <span>
+                                {member.name}<br/>
+                                <b>{member.unit}</b>
+                            </span>
+                        </li>
+                    )}
+                </ul>
+            </div>
+        )}
+    </div>
+</section>
+
+<section id="contact" class="sea-section">
     <SectionHead>
         <T lang="de">Nehmen Sie <span class="text-accent">Kontakt</span> auf</T>
         <T lang="en">Get in <span class="text-accent">Contact</span></T>

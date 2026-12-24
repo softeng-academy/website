@@ -6,16 +6,14 @@
 */
 
 /*  the "Akademie" page: the motivation and the mission of the SEA, its
-    history and the persons behind it, and the contact panel with the
-    company facts.  */
+    history and the persons behind it, its supporters and partners, and the
+    contact panel with the company facts.  */
 
-import { Image }      from "astro:assets"
 import BaseLayout     from "../../layouts/BaseLayout.astro"
 import Banner         from "../../components/Section-Banner.astro"
 import SectionAcademy from "../../components/Section-Academy.astro"
 import { navItem }    from "../../data/nav.ts"
 import { useLang }    from "../../data/i18n.ts"
-import imgCrowd       from "../../assets/crowd.jpg"
 
 const { lang, t } = useLang(Astro)
 const page        = navItem(lang, "/akademie/")
@@ -26,7 +24,7 @@ const page        = navItem(lang, "/akademie/")
             "Software Architecture: an der Universität, in der Industrie und mit Open Source Software.",
             "We are a non-profit company and support the teaching of Software Engineering and " +
             "Software Architecture: at the university, in industry, and with Open Source Software.")}
-        <Image slot="aside" src={imgCrowd} alt={t("Eine jubelnde Gruppe von Menschen", "A cheering group of people")} loading="eager" widths={[ 300, 685 ]} sizes="(min-width: 64rem) 16rem, 50vw" class="cover-card h-auto w-1/2 max-w-[16rem] lg:w-3/5"/>
+        <img slot="aside" src="/assets/sea-logo-white.svg" alt="Software Engineering Academy" width="462" height="170" class="h-auto w-full max-w-md"/>
     </Banner>
     <SectionAcademy/>
 </BaseLayout>
