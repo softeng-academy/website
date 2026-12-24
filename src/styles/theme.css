@@ -55,8 +55,19 @@
     --ring:                 var(--brown-3xl);
 }
 
-/*  Tailwind theme bridge — expose tokens as utilities (bg-*, text-*, …)  */
+/*  the SEA ribbon: its size and its distance to the right border of the page
+    column, which leaves the room for the language switch  */
+:root {
+    --ribbon-width:  11.5rem;
+    --ribbon-height: calc(var(--ribbon-width) * 192.3 / 141.5);
+    --ribbon-offset: 4.5rem;
+}
+
+/*  Tailwind theme bridge —expose tokens as utilities (bg-*, text-*, …)  */
 @theme inline {
+    /*  from here upwards the SEA ribbon hangs at the top right of every page  */
+    --breakpoint-ribbon:          72rem;
+
     --color-background:           var(--background);
     --color-background-elevated:  var(--background-elevated);
 

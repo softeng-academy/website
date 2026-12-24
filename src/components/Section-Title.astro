@@ -7,13 +7,13 @@
 
 /*  "Title" section: the page hero, with the headline, the lead, and the
     calls-to-action on the brown cover panel, accompanied by the
-    cheering people on their own light-brown canvas.  */
+    cheering people and a quote directly on the panel.  */
 
 import { Image }   from "astro:assets"
 import Cover       from "./Widget-Cover.astro"
 import T           from "./Widget-Lang.astro"
 import { useLang } from "../data/i18n.ts"
-import imgPeople   from "../assets/people2.png"
+import imgPeople   from "../assets/people4.png"
 
 const { t, href } = useLang(Astro)
 ---
@@ -45,13 +45,13 @@ const { t, href } = useLang(Astro)
     </p>
 
     <Fragment slot="aside">
-        <div class="cover-card w-full max-w-sm bg-brown-10xl!">
-            <Image src={imgPeople} alt={t("Eine jubelnde Gruppe von Menschen", "A cheering group of people")} loading="eager" widths={[ 400, 800, 1200 ]} sizes="(min-width: 64rem) 20rem, 64vw" class="mx-auto h-auto w-4/5"/>
+        <div class="w-full max-w-sm">
+            <Image src={imgPeople} alt={t("Eine jubelnde Gruppe von Menschen", "A cheering group of people")} loading="eager" widths={[ 400, 800, 1200 ]} sizes="(min-width: 64rem) 20rem, 64vw" class="mx-auto h-auto w-[85%]"/>
             <p class="sea-note mt-5 -rotate-2 pb-2 text-center text-xl sm:text-2xl" lang="en">
                 Tell me and I forget.<br/>
                 Teach me and I remember.<br/>
                 Involve me and I learn.
-                <span class="mt-1 block font-edge text-sm text-brown">&ndash; Benjamin Franklin</span>
+                <span class="mt-1 block font-edge text-sm text-brown-10xl">&mdash; Benjamin Franklin</span>
             </p>
         </div>
     </Fragment>

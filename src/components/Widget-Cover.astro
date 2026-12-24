@@ -9,7 +9,8 @@
     and bounded by the horizontal SEA swing along its bottom edge, like the
     page footer is along its top edge. The headline block is the default slot,
     the accompanying picture the "aside" slot; below the `lg` breakpoint the
-    two stack. The cover also clears the fixed site header.  */
+    two stack. The cover also clears the fixed site header and its ribbon,
+    below which the picture is centered.  */
 
 import Swing from "./Widget-Swing.astro"
 
@@ -25,11 +26,11 @@ const { id } = Astro.props
     <Swing edge="bottom" class="absolute inset-x-0 top-full -mt-px h-[clamp(1.5rem,5vw,4.5rem)] w-full"/>
 
     {/*  the bottom padding has to exceed the 40px extent of the card shadow, as the swing covers the rest  */}
-    <div class="sea-container grid items-center gap-x-16 gap-y-10 pb-12 pt-28 lg:grid-cols-[1.2fr_1fr] lg:pt-32">
+    <div class="sea-container grid items-center gap-x-16 gap-y-10 pb-12 pt-28 lg:grid-cols-[1.2fr_1fr] lg:pt-32 ribbon:min-h-[calc(var(--ribbon-height)+1.5rem)] ribbon:grid-cols-[1fr_calc(var(--ribbon-width)+2*var(--ribbon-offset))] ribbon:items-start ribbon:gap-x-10">
         <div class="cover-stagger text-white">
             <slot/>
         </div>
-        <div class="cover-aside flex flex-col items-center justify-center">
+        <div class="cover-aside flex flex-col items-center justify-center ribbon:has-[*]:pt-[calc(var(--ribbon-height)+1.5rem-8rem)]">
             <slot name="aside"/>
         </div>
     </div>

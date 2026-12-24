@@ -7,7 +7,9 @@
 
 /*  floating site header: the SEA logo, the site-wide page nav (highlighting
     the current page via `nav-spy`/`is-active`) with the academy entry last,
-    the language switch, and the scroll-progress bar along its bottom edge.  */
+    the language switch, and the scroll-progress bar along its bottom edge.
+    From the `ribbon` breakpoint upwards, the ribbon of the SEA letterhead
+    hangs down left of the language switch.  */
 
 import { nav }                                   from "../data/nav.ts"
 import { langs, langNames, localPaths, useLang } from "../data/i18n.ts"
@@ -76,11 +78,7 @@ const current = Astro.url.pathname.replace(/\/*$/, "/")
                     <NavEntry entry={entry} current={current}/>
                 )}
 
-                {/*  the SEA signet is part of the very entry it labels, so
-                     the box of the open pull-down surrounds both  */}
-                <NavEntry entry={navAcademy} current={current}>
-                    <img src="/assets/sea-icon.svg" alt="" class="h-[1.2rem] w-auto"/>
-                </NavEntry>
+                <NavEntry entry={navAcademy} current={current}/>
             </nav>
 
             {/*  the language switch: leads to the very same page in the
@@ -107,6 +105,13 @@ const current = Astro.url.pathname.replace(/\/*$/, "/")
         </div>
     </div>
     <ProgressBar/>
+
+    {/*  the ribbon, hanging between the nav and the language switch  */}
+    <div class="sea-container pointer-events-none absolute inset-x-0 top-0 hidden justify-end ribbon:flex">
+        <a href={href("/")} class="site-ribbon link-plain pointer-events-auto block shrink-0">
+            <img src="/assets/sea-ribbon.svg" alt="Software Engineering Academy" width="283" height="385" class="block h-auto w-full"/>
+        </a>
+    </div>
 </header>
 
 {/*  header behavior: open/close the collapsed nav panel and the group
@@ -211,15 +216,26 @@ const current = Astro.url.pathname.replace(/\/*$/, "/")
         })
     })()
 
-    /*  drop shadow of the header, cast only while the page is scrolled  */
+    /*  drop shadow of the header, cast only while the page is scrolled, and
+        the ribbon, losing one pixel of its height per pixel scrolled until
+        its smallest size is reached  */
     ;(function () {
         const header = document.getElementById("site-header")
         if (!header) return
+        const ribbon       = header.querySelector(".site-ribbon")
+        const ribbonMin    = 0.39
         const syncScrolled = function () {
             header.toggleAttribute("data-scrolled", window.scrollY > 0)
+
+            /*  the layout height is not affected by the scaling, and zero
+                while the ribbon is hidden on a narrow viewport  */
+            const height = ribbon.offsetHeight
+            if (height > 0)
+                ribbon.style.transform = `scale(${Math.min(1, Math.max(ribbonMin, 1 - window.scrollY / height))})`
         }
         syncScrolled()
         window.addEventListener("scroll", syncScrolled, { passive: true })
+        window.addEventListener("resize", syncScrolled)
     })()
 
     /*  selection of the navigation entries and recording of the language  */
@@ -330,6 +346,15 @@ const current = Astro.url.pathname.replace(/\/*$/, "/")
 </script>
 
 <style is:global>
+    /*  the ribbon hangs in full size at the page top only: the header script
+        scales it down towards its top right corner while scrolling  */
+    .site-ribbon {
+        width:            var(--ribbon-width);
+        margin-right:     var(--ribbon-offset);
+        filter:           drop-shadow(0 4px 8px rgb(68 40 12 / 0.30));
+        transform-origin: top right;
+    }
+
     /*  the nav links rest in the dark grey of the body text instead of the
         link color of the prose, and the nav link of the currently rendered
         page (and any hovered link) adopts the accent color (brown); weight
