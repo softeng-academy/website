@@ -83,7 +83,7 @@ const width = "lg:min-w-[calc(100%+1.25rem)] xl:min-w-[calc(100%+2.25rem)]"
                     href={item.path}
                     data-nav-path={item.path}
                     aria-current={isActive(item.path) ? "page" : undefined}
-                    class:list={[ "nav-spy whitespace-nowrap text-[0.9rem] transition-colors lg:text-base lg:leading-tight", { "is-active": isActive(item.path) } ]}
+                    class:list={[ "nav-spy whitespace-nowrap text-base transition-colors lg:leading-tight", { "is-active": isActive(item.path) } ]}
                 >
                     {item.label}
                 </a>

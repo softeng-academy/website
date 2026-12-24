@@ -19,11 +19,11 @@ const { t, href } = useLang(Astro)
 ---
 <Cover id="overview">
     <p class="cover-eyebrow">Software Engineering Academy (SEA)</p>
-    <h1 class="cover-title mt-2 text-4xl font-bold lg:text-5xl">
+    <h1 class="cover-title mt-2 text-[2.025rem] font-bold lg:text-[2.7rem]">
         {t("Wir lehren und unterstützen Software Engineering und Software Architecture.",
             "We teach and support Software Engineering and Software Architecture.")}
     </h1>
-    <p class="mt-6 max-w-xl text-lg leading-snug sm:text-xl">
+    <p class="mt-6 max-w-xl">
         <T lang="de">
             Die <b>Software Engineering Academy</b> ist eine gemeinnützige Gesellschaft aus Dachau
             bei München. Wir vereinen Ideenschmiede, Akademie und Manufaktur, um
@@ -36,7 +36,7 @@ const { t, href } = useLang(Astro)
             the practical experiences of industrial Software Engineering and Software Architecture.
         </T>
     </p>
-    <p class="link-plain mt-8 grid w-fit gap-3 min-[28rem]:grid-cols-2">
+    <p class="link-plain mt-8 grid w-fit gap-1.5 min-[28rem]:grid-cols-2">
         <a href={href("/lehre/")} class="sea-btn sea-btn-light justify-center">{t("Unsere Lehre", "Our Teaching")}</a>
         <a href={href("/didaktik/")} class="sea-btn sea-btn-light justify-center">{t("Unsere Didaktik", "Our Didactics")}</a>
         <a href={href("/vorlesung/")} class="sea-btn justify-center">{t("Unsere Vorlesung", "Our Lecture")}</a>

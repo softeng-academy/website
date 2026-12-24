@@ -18,10 +18,20 @@ const page        = navItem(lang, "/methodik/")
 ---
 <BaseLayout title={page.title} description={page.description}>
     <Banner eyebrow={page.label} title={page.title}>
-        {t("Architecture Fundamentals, Engineering Fundamentals, TRUE Manifesto und Standard Versioning: " +
+        {t("TRUE Manifesto, Engineering Fundamentals, Architecture Fundamentals, Standard Versioning, " +
+            "Multimediale Didaktik und HUICA: " +
             "das Wissen, die Haltung und die Konventionen, auf denen gutes Software Engineering aufbaut.",
-            "Architecture Fundamentals, Engineering Fundamentals, TRUE Manifesto, and Standard Versioning: " +
+            "TRUE Manifesto, Engineering Fundamentals, Architecture Fundamentals, Standard Versioning, " +
+            "Multimedia Didactics, and HUICA: " +
             "the knowledge, the attitude, and the conventions on which good Software Engineering builds.")}
+        <figure slot="aside" class="-rotate-3 pt-6 text-center" lang="en">
+            <blockquote class="sea-note text-2xl sm:text-[1.8rem] lg:text-2xl">
+                Models are not right<br/>or wrong; they are<br/>more or less useful.
+            </blockquote>
+            <figcaption class="mt-3 font-edge text-sm leading-snug text-white">
+                &mdash; Martin Fowler
+            </figcaption>
+        </figure>
     </Banner>
     <SectionMethodology/>
 </BaseLayout>

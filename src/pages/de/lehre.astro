@@ -6,8 +6,7 @@
 */
 
 /*  the "Lehre" page: the teaching tenets on Software Engineering and on
-    Software Architecture, followed by the book project Vitruv and its
-    Vitruv Architecture Tenets.  */
+    Software Architecture, followed by the Vitruv Architecture Tenets.  */
 
 import BaseLayout                                from "../../layouts/BaseLayout.astro"
 import Banner                                    from "../../components/Section-Banner.astro"
@@ -35,9 +34,14 @@ const page        = navItem(lang, "/lehre/")
             on Software Engineering and {tenetsArchitecture[lang].length} on Software Architecture, with rationales
             and examples, as well as the six tenets of the Vitruv architecture teaching.
         </T>
-        <p slot="aside" class="sea-note -rotate-3 text-center text-3xl sm:text-4xl ribbon:text-3xl" lang="en">
-            You cannot invent<br/>the future, if you don't<br/>know the past!
-        </p>
+        <figure slot="aside" class="-rotate-3 pt-6 text-center" lang="en">
+            <blockquote class="sea-note text-2xl sm:text-[1.8rem] lg:text-2xl">
+                Fundamental ideas<br/>never get out of date.
+            </blockquote>
+            <figcaption class="mt-3 font-edge text-sm leading-snug text-white">
+                &mdash; Dr. David L. Parnas
+            </figcaption>
+        </figure>
     </Banner>
 
     <SectionTenets id="software-engineering" tenets={tenetsEngineering[lang]}>

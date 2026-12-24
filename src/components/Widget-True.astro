@@ -6,24 +6,39 @@
 */
 
 /*  "TRUE" widget: the four attitudes of the TRUE Manifesto as a figure of
-    four brown tiles, each carrying its letter and its adjective.  */
+    four brown tiles, each carrying its letter and its adjective in front of
+    the icon it also has on true-manifesto.org.  */
 
 import { useLang } from "../data/i18n.ts"
 
 const { t } = useLang(Astro)
 
+/*  the attitudes, with their icons "bullseye", "brain", "graduation-cap",
+    and "leaf" of Font Awesome Free 5.15.4 as the view box and the path  */
 const attitudes = [
-    { letter: "T", name: t("zielgerichtet", "targeted")     },
-    { letter: "R", name: t("durchdacht",    "reasoned")     },
-    { letter: "U", name: t("zeitgemäß",     "up-to-date")   },
-    { letter: "E", name: t("evolutionär",   "evolutionary") }
+    { letter: "T", name: t("zielgerichtet", "targeted"),
+      viewBox: "0 0 496 512",
+      path:    "M248 8C111.03 8 0 119.03 0 256s111.03 248 248 248 248-111.03 248-248S384.97 8 248 8zm0 432c-101.69 0-184-82.29-184-184 0-101.69 82.29-184 184-184 101.69 0 184 82.29 184 184 0 101.69-82.29 184-184 184zm0-312c-70.69 0-128 57.31-128 128s57.31 128 128 128 128-57.31 128-128-57.31-128-128-128zm0 192c-35.29 0-64-28.71-64-64s28.71-64 64-64 64 28.71 64 64-28.71 64-64 64z" },
+    { letter: "R", name: t("durchdacht", "reasoned"),
+      viewBox: "0 0 576 512",
+      path:    "M208 0c-29.9 0-54.7 20.5-61.8 48.2-.8 0-1.4-.2-2.2-.2-35.3 0-64 28.7-64 64 0 4.8.6 9.5 1.7 14C52.5 138 32 166.6 32 200c0 12.6 3.2 24.3 8.3 34.9C16.3 248.7 0 274.3 0 304c0 33.3 20.4 61.9 49.4 73.9-.9 4.6-1.4 9.3-1.4 14.1 0 39.8 32.2 72 72 72 4.1 0 8.1-.5 12-1.2 9.6 28.5 36.2 49.2 68 49.2 39.8 0 72-32.2 72-72V64c0-35.3-28.7-64-64-64zm368 304c0-29.7-16.3-55.3-40.3-69.1 5.2-10.6 8.3-22.3 8.3-34.9 0-33.4-20.5-62-49.7-74 1-4.5 1.7-9.2 1.7-14 0-35.3-28.7-64-64-64-.8 0-1.5.2-2.2.2C422.7 20.5 397.9 0 368 0c-35.3 0-64 28.6-64 64v376c0 39.8 32.2 72 72 72 31.8 0 58.4-20.7 68-49.2 3.9.7 7.9 1.2 12 1.2 39.8 0 72-32.2 72-72 0-4.8-.5-9.5-1.4-14.1 29-12 49.4-40.6 49.4-73.9z" },
+    { letter: "U", name: t("zeitgemäß", "up-to-date"),
+      viewBox: "0 0 640 512",
+      path:    "M622.34 153.2L343.4 67.5c-15.2-4.67-31.6-4.67-46.79 0L17.66 153.2c-23.54 7.23-23.54 38.36 0 45.59l48.63 14.94c-10.67 13.19-17.23 29.28-17.88 46.9C38.78 266.15 32 276.11 32 288c0 10.78 5.68 19.85 13.86 25.65L20.33 428.53C18.11 438.52 25.71 448 35.94 448h56.11c10.24 0 17.84-9.48 15.62-19.47L82.14 313.65C90.32 307.85 96 298.78 96 288c0-11.57-6.47-21.25-15.66-26.87.76-15.02 8.44-28.3 20.69-36.72L296.6 284.5c9.06 2.78 26.44 6.25 46.79 0l278.95-85.7c23.55-7.24 23.55-38.36 0-45.6zM352.79 315.09c-28.53 8.76-52.84 3.92-65.59 0l-145.02-44.55L128 384c0 35.35 85.96 64 192 64s192-28.65 192-64l-14.18-113.47-145.03 44.56z" },
+    { letter: "E", name: t("evolutionär", "evolutionary"),
+      viewBox: "0 0 576 512",
+      path:    "M546.2 9.7c-5.6-12.5-21.6-13-28.3-1.2C486.9 62.4 431.4 96 368 96h-80C182 96 96 182 96 288c0 7 .8 13.7 1.5 20.5C161.3 262.8 253.4 224 384 224c8.8 0 16 7.2 16 16s-7.2 16-16 16C132.6 256 26 410.1 2.4 468c-6.6 16.3 1.2 34.9 17.5 41.6 16.4 6.8 35-1.1 41.8-17.3 1.5-3.6 20.9-47.9 71.9-90.6 32.4 43.9 94 85.8 174.9 77.2C465.5 467.5 576 326.7 576 154.3c0-50.2-10.8-102.2-29.8-144.6z" }
 ]
 ---
+<!--  Icons: Font Awesome Free 5.15.4, https://fontawesome.com, License: CC BY 4.0  -->
 <dl class="mx-auto grid w-full max-w-sm grid-cols-2 gap-3">
     {attitudes.map((attitude) =>
-        <div class="rounded-lg bg-brown-3xd px-3 py-5 text-center text-white">
-            <dt class="font-display text-5xl font-bold leading-none">{attitude.letter}</dt>
-            <dd class="mt-2">{attitude.name}</dd>
+        <div class="relative isolate overflow-hidden rounded-lg bg-brown-10xl px-3 py-5 text-center text-black">
+            <dt class="font-display text-7xl font-bold leading-none">
+                <svg viewBox={attitude.viewBox} fill="currentColor" aria-hidden="true" class="absolute inset-0 -z-10 m-auto h-4/5 w-4/5 text-brown opacity-25"><path d={attitude.path}/></svg>
+                {attitude.letter}
+            </dt>
+            <dd class="mt-2 font-bold">{attitude.name}</dd>
         </div>
     )}
 </dl>

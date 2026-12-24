@@ -24,7 +24,10 @@ const page        = navItem(lang, "/akademie/")
             "Software Architecture: an der Universität, in der Industrie und mit Open Source Software.",
             "We are a non-profit company and support the teaching of Software Engineering and " +
             "Software Architecture: at the university, in industry, and with Open Source Software.")}
-        <img slot="aside" src="/assets/sea-logo-white.svg" alt="Software Engineering Academy" width="462" height="170" class="h-auto w-full max-w-md"/>
+        <p slot="aside" class="sea-note -rotate-3 pt-6 text-center text-2xl sm:text-[1.8rem] lg:text-[1.4rem]">
+            {t("Stringente Lehre,", "Stringent teaching,")}<br/>
+            {t("praktische Bedeutsamkeit.", "practical significance.")}
+        </p>
     </Banner>
     <SectionAcademy/>
 </BaseLayout>

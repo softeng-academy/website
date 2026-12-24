@@ -8,19 +8,23 @@
 /*  "Methodology" section: the methodical foundations of the SEA, as zig-zag
     rows of the text and a figure of each one.  */
 
-import Landmark    from "@lucide/astro/icons/landmark"
-import Workflow    from "@lucide/astro/icons/workflow"
-import ScrollText  from "@lucide/astro/icons/scroll-text"
-import Tag         from "@lucide/astro/icons/tag"
-import SectionHead from "./Widget-Section-Head.astro"
-import SplitRow    from "./Widget-Split-Row.astro"
-import Diagram     from "./Widget-Diagram.astro"
-import True        from "./Widget-True.astro"
-import Stdver      from "./Widget-Stdver.astro"
-import T           from "./Widget-Lang.astro"
-import { useLang } from "../data/i18n.ts"
-import imgAF       from "../assets/af.png"
-import imgEF       from "../assets/ef.png"
+import Landmark      from "@lucide/astro/icons/landmark"
+import Workflow      from "@lucide/astro/icons/workflow"
+import ScrollText    from "@lucide/astro/icons/scroll-text"
+import Tag           from "@lucide/astro/icons/tag"
+import GraduationCap from "@lucide/astro/icons/graduation-cap"
+import Network       from "@lucide/astro/icons/network"
+import SectionHead   from "./Widget-Section-Head.astro"
+import SplitRow      from "./Widget-Split-Row.astro"
+import Diagram       from "./Widget-Diagram.astro"
+import True          from "./Widget-True.astro"
+import Stdver        from "./Widget-Stdver.astro"
+import T             from "./Widget-Lang.astro"
+import { useLang }   from "../data/i18n.ts"
+import imgAF         from "../assets/af.png"
+import imgEF         from "../assets/ef.png"
+import imgLecture    from "../assets/lecture.png"
+import imgHUICA      from "../assets/huica.png"
 
 const { t, href } = useLang(Astro)
 ---
@@ -41,61 +45,7 @@ const { t, href } = useLang(Astro)
     </SectionHead>
 
     <div class="mt-12 flex flex-col gap-16">
-        <SplitRow id="af" index={0} eyebrow="Architecture Fundamentals" title={t("AF: die Essenz der Software-Architektur", "AF: the essence of Software Architecture")} icon={Landmark}>
-            <T lang="de">
-                <p>
-                    Konzepte leben länger als Technologien und Produkte. Die <b>Architecture Fundamentals (AF)</b>{" "}
-                    von Dr. Ralf S. Engelschall bringen die wichtigsten davon in über 60 Schaubildern auf den Punkt.
-                </p>
-                <p>
-                    Sie reichen von Prinzipien und Mustern über Referenzarchitekturen und Technologie-Stacks bis zu
-                    Betrieb und Sicherheit. Das Ziel: denken wie ein Architekt.
-                </p>
-            </T>
-            <T lang="en">
-                <p>
-                    Concepts live longer than technologies and products. The <b>Architecture Fundamentals (AF)</b>{" "}
-                    by Dr. Ralf S. Engelschall bring the most important ones to the point in over 60 diagrams.
-                </p>
-                <p>
-                    They range from principles and patterns through reference architectures and technology stacks to
-                    operations and security. The goal: thinking like an architect.
-                </p>
-            </T>
-            <p class="split-row-actions link-plain"><a href="https://architecturefundamentals.com/" class="sea-btn">{t("Architecture Fundamentals besuchen", "Visit Architecture Fundamentals")}</a></p>
-            <Diagram slot="figure" image={imgAF} label={t("Collage aus sechs Schaubildern der Architecture Fundamentals, darunter Architecture Stargate, Architecture Principles und Technology Stack", "Collage of six diagrams of the Architecture Fundamentals, including Architecture Stargate, Architecture Principles, and Technology Stack")} compact>
-                {t("Eine Auswahl der Schaubilder der Architecture Fundamentals", "A selection of the diagrams of the Architecture Fundamentals")}
-            </Diagram>
-        </SplitRow>
-
-        <SplitRow id="ef" index={1} eyebrow="Engineering Fundamentals" title={t("EF: Software Engineering im Zusammenhang", "EF: Software Engineering in context")} icon={Workflow}>
-            <T lang="de">
-                <p>
-                    Disziplinen und Workflow leben länger als konkrete Prozeßmodelle. Die <b>Engineering
-                    Fundamentals (EF)</b> von Dr. Ralf S. Engelschall machen sie in über 25 Schaubildern verständlich.
-                </p>
-                <p>
-                    Sie reichen von Berufsbild und Haltung über Disziplinen, Workflow und Artefakte bis zu
-                    Projektmanagement und Agentic Software Engineering.
-                </p>
-            </T>
-            <T lang="en">
-                <p>
-                    Disciplines and workflow live longer than specific process models. The <b>Engineering
-                    Fundamentals (EF)</b> by Dr. Ralf S. Engelschall make them comprehensible in over 25 diagrams.
-                </p>
-                <p>
-                    They range from profession and attitude through disciplines, workflow, and artifacts to
-                    project management and Agentic Software Engineering.
-                </p>
-            </T>
-            <p class="split-row-actions link-plain"><a href={href("/lehre/#software-engineering")} class="sea-btn">{t("Zu den Grundsätzen", "To the tenets")}</a></p>
-            <Diagram slot="figure" image={imgEF} label={t("Collage aus sechs Schaubildern der Engineering Fundamentals, darunter Software Engineering Metamodel, Disciplines und Workflow", "Collage of six diagrams of the Engineering Fundamentals, including Software Engineering Metamodel, Disciplines, and Workflow")} compact>
-                {t("Eine Auswahl der Schaubilder der Engineering Fundamentals", "A selection of the diagrams of the Engineering Fundamentals")}
-            </Diagram>
-        </SplitRow>
-
-        <SplitRow id="true" index={2} eyebrow="TRUE Manifesto" title={t("TRUE: Manifest für Software Engineering", "TRUE: Manifesto for Software Engineering")} icon={ScrollText}>
+        <SplitRow id="true" index={0} eyebrow="TRUE Manifesto" title={t("TRUE: Manifest für Software Engineering", "TRUE: Manifesto for Software Engineering")} icon={ScrollText}>
             <T lang="de">
                 <p>
                     Das <b>TRUE Manifesto</b> beschreibt die persönliche Haltung, die gutes Software Engineering
@@ -124,6 +74,60 @@ const { t, href } = useLang(Astro)
             <True slot="figure"/>
         </SplitRow>
 
+        <SplitRow id="ef" index={1} eyebrow="Engineering Fundamentals" title={t("Die Essenz des Software Engineering", "The essence of Software Engineering")} icon={Workflow}>
+            <T lang="de">
+                <p>
+                    Disziplinen und Workflow leben länger als konkrete Prozeßmodelle. Die Diagramm-Serie <b>Engineering
+                    Fundamentals (EF)</b> von Dr. Ralf S. Engelschall machen sie in über 25 Schaubildern verständlich.
+                </p>
+                <p>
+                    Sie reichen von Berufsbild und Haltung über Disziplinen, Workflow und Artefakte bis zu
+                    Projektmanagement und Agentic Software Engineering.
+                </p>
+            </T>
+            <T lang="en">
+                <p>
+                    Disciplines and workflow live longer than specific process models. The diagram series <b>Engineering
+                    Fundamentals (EF)</b> by Dr. Ralf S. Engelschall make them comprehensible in over 25 diagrams.
+                </p>
+                <p>
+                    They range from profession and attitude through disciplines, workflow, and artifacts to
+                    project management and Agentic Software Engineering.
+                </p>
+            </T>
+            <p class="split-row-actions link-plain"><a href={href("/lehre/#software-engineering")} class="sea-btn">{t("Zu den Grundsätzen", "To the tenets")}</a></p>
+            <Diagram slot="figure" image={imgEF} label={t("Collage aus sechs Schaubildern der Engineering Fundamentals, darunter Software Engineering Metamodel, Disciplines und Workflow", "Collage of six diagrams of the Engineering Fundamentals, including Software Engineering Metamodel, Disciplines, and Workflow")} compact>
+                {t("Eine Auswahl der Schaubilder der Engineering Fundamentals", "A selection of the diagrams of the Engineering Fundamentals")}
+            </Diagram>
+        </SplitRow>
+
+        <SplitRow id="af" index={2} eyebrow="Architecture Fundamentals" title={t("Die Essenz der Software-Architektur", "The essence of Software Architecture")} icon={Landmark}>
+            <T lang="de">
+                <p>
+                    Konzepte leben länger als Technologien und Produkte. Die Diagramm-Serie <b>Architecture Fundamentals (AF)</b>{" "}
+                    von Dr. Ralf S. Engelschall bringen die wichtigsten davon in über 60 Schaubildern auf den Punkt.
+                </p>
+                <p>
+                    Sie reichen von Prinzipien und Mustern über Referenzarchitekturen und Technologie-Stacks bis zu
+                    Betrieb und Sicherheit. Das Ziel: denken wie ein Architekt.
+                </p>
+            </T>
+            <T lang="en">
+                <p>
+                    Concepts live longer than technologies and products. The diagram series <b>Architecture Fundamentals (AF)</b>{" "}
+                    by Dr. Ralf S. Engelschall bring the most important ones to the point in over 60 diagrams.
+                </p>
+                <p>
+                    They range from principles and patterns through reference architectures and technology stacks to
+                    operations and security. The goal: thinking like an architect.
+                </p>
+            </T>
+            <p class="split-row-actions link-plain"><a href={href("/lehre/#software-architecture")} class="sea-btn">{t("Zu den Grundsätzen", "To the tenets")}</a></p>
+            <Diagram slot="figure" image={imgAF} label={t("Collage aus sechs Schaubildern der Architecture Fundamentals, darunter Architecture Stargate, Architecture Principles und Technology Stack", "Collage of six diagrams of the Architecture Fundamentals, including Architecture Stargate, Architecture Principles, and Technology Stack")} compact>
+                {t("Eine Auswahl der Schaubilder der Architecture Fundamentals", "A selection of the diagrams of the Architecture Fundamentals")}
+            </Diagram>
+        </SplitRow>
+
         <SplitRow id="stdver" index={3} eyebrow="Standard Versioning" title={t("StdVer: Versionen mit Aussagekraft", "StdVer: expressive versions")} icon={Tag}>
             <T lang="de">
                 <p>
@@ -149,6 +153,73 @@ const { t, href } = useLang(Astro)
             </T>
             <p class="split-row-actions link-plain"><a href="https://stdver.org/" class="sea-btn">{t("stdver.org besuchen", "Visit stdver.org")}</a></p>
             <Stdver slot="figure"/>
+        </SplitRow>
+
+        <SplitRow id="didactics" index={4} eyebrow={t("Multimediale Didaktik", "Multimedia Didactics")} title={t("Multimediale Didaktik: Lehre, die ankommt", "Multimedia Didactics: teaching that gets across")} icon={GraduationCap}>
+            <T lang="de">
+                <p>
+                    Die <b>Multimediale Didaktik</b> von Dr. Ralf S. Engelschall ist eine Sammlung von
+                    Bausteinen für die Lehre von Software Engineering. Sie wird seit 2019 an der Technischen
+                    Universität München und in Schulungen bei msg eingesetzt.
+                </p>
+                <ul>
+                    <li>Graphische Lehrinhalte und multimediale Darstellungen</li>
+                    <li>Interaktionen für die Rückkopplung mit den Studierenden</li>
+                    <li>2023 ausgezeichnet mit dem Balzert-Preis der Gesellschaft für Informatik</li>
+                </ul>
+            </T>
+            <T lang="en">
+                <p>
+                    The <b>Multimedia Didactics</b> by Dr. Ralf S. Engelschall is a collection of building
+                    blocks for teaching Software Engineering. It has been in use since 2019 at the Technical
+                    University of Munich (TUM) and in trainings at msg.
+                </p>
+                <ul>
+                    <li>Graphical teaching content and multimedia presentations</li>
+                    <li>Interactions for the feedback loop with the students</li>
+                    <li>Awarded the Balzert Prize of the German Informatics Society in 2023</li>
+                </ul>
+            </T>
+            <p class="split-row-actions link-plain flex flex-wrap gap-2">
+                <a href="https://multimediale-didaktik.de" class="sea-btn">{t("multimediale-didaktik.de besuchen", "Visit multimediale-didaktik.de")}</a>
+                <a href={href("/didaktik/")} class="sea-btn">{t("Zu unserer Didaktik", "To our didactics")}</a>
+            </p>
+            <Diagram slot="figure" image={imgLecture} label={t("Vorlesung SEIP im Studio mit eingeblendetem Quiz", "Lecture SEIP in the studio with an overlaid quiz")} compact>
+                {t("Die Multimediale Didaktik im Einsatz: Vorlesung SEIP mit eingeblendetem Quiz", "The Multimedia Didactics in action: lecture SEIP with an overlaid quiz")}
+            </Diagram>
+        </SplitRow>
+
+        <SplitRow id="huica" index={5} eyebrow="Hierarchical User Interface Component Architecture" title={t("HUICA: Struktur für große Oberflächen", "HUICA: structure for large user interfaces")} icon={Network}>
+            <T lang="de">
+                <p>
+                    Die <b>Hierarchical User Interface Component Architecture (HUICA)</b> von Dr. Ralf S.
+                    Engelschall strukturiert die Oberflächen großer, langlebiger Web-Anwendungen mit
+                    Hunderten von Dialogen.
+                </p>
+                <ul>
+                    <li>Grundlagen: Separation of Concerns, Hierarchical Composition, Presentation Model und Data Binding</li>
+                    <li>Eigenes Muster: Model-View-Controller/Component-Tree (MVC/CT)</li>
+                    <li>Dissertation an der Universität Augsburg, 2018 als Buch erschienen</li>
+                    <li>Ausgezeichnet mit dem Ernst-Denert-Software-Engineering-Preis 2018</li>
+                </ul>
+            </T>
+            <T lang="en">
+                <p>
+                    The <b>Hierarchical User Interface Component Architecture (HUICA)</b> by Dr. Ralf S.
+                    Engelschall structures the user interfaces of large, long-lived web applications with
+                    hundreds of dialogs.
+                </p>
+                <ul>
+                    <li>Foundations: Separation of Concerns, Hierarchical Composition, Presentation Model, and Data Binding</li>
+                    <li>Pattern of its own: Model-View-Controller/Component-Tree (MVC/CT)</li>
+                    <li>Dissertation at the University of Augsburg, published as a book in 2018</li>
+                    <li>Awarded the Ernst Denert Software Engineering Prize 2018</li>
+                </ul>
+            </T>
+            <p class="split-row-actions link-plain"><a href="https://huica.org/" class="sea-btn">{t("huica.org besuchen", "Visit huica.org")}</a></p>
+            <Diagram slot="figure" image={imgHUICA} label={t("Schaubild der Bausteine der HUICA, gegliedert in die Klassen Core, Base und Plus", "Diagram of the building blocks of HUICA, structured into the classes Core, Base, and Plus")} compact>
+                {t("Die Bausteine der HUICA im Überblick", "The building blocks of HUICA at a glance")}
+            </Diagram>
         </SplitRow>
     </div>
 </section>

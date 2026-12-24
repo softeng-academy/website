@@ -5,45 +5,37 @@
 **  Licensed under Apache 2.0 <https://spdx.org/licenses/Apache-2.0>
 */
 
-/*  "Technology" section: the Open Source tools supported by the SEA, as zig-zag
-    rows of the text and a screenshot of each tool. The details of every tool
-    deliberately stay on its own website.  */
+/*  "Technology" sections: the Open Source tools and libraries supported by the
+    SEA, as zig-zag rows of the text and a screenshot of each one. The details
+    of every tool and library deliberately stay on its own website.  */
 
-import type { ImageMetadata }  from "astro"
-import type { AstroComponent } from "@lucide/astro"
 import Bot                     from "@lucide/astro/icons/bot"
 import BookOpen                from "@lucide/astro/icons/book-open"
 import PencilRuler             from "@lucide/astro/icons/pencil-ruler"
 import MonitorPlay             from "@lucide/astro/icons/monitor-play"
+import RadioTower              from "@lucide/astro/icons/radio-tower"
+import Blocks                  from "@lucide/astro/icons/blocks"
+import Workflow                from "@lucide/astro/icons/workflow"
+import SquareTerminal          from "@lucide/astro/icons/square-terminal"
 import SectionHead             from "./Widget-Section-Head.astro"
-import SplitRow                from "./Widget-Split-Row.astro"
-import Diagram                 from "./Widget-Diagram.astro"
+import ToolRows, { type Tool } from "./Widget-Tool-Rows.astro"
 import T                       from "./Widget-Lang.astro"
 import { useLang }             from "../data/i18n.ts"
 import imgASE                  from "../assets/ase.png"
 import imgSpecBook             from "../assets/specbook.png"
 import imgSketchBook           from "../assets/sketchbook.png"
 import imgLecture              from "../assets/lecture.png"
-
-/*  a supported tool, rendered as one zig-zag row  */
-interface Tool {
-    id:      string
-    icon:    AstroComponent
-    eyebrow: string
-    title:   string
-    lead:    string
-    facts:   string[]
-    links:   { label: string, href: string }[]
-    image:   ImageMetadata
-    alt:     string
-    caption: string
-}
+import imgMQTTPlus             from "../assets/mqtt-plus.png"
+import imgTraitsTS             from "../assets/traits-ts.png"
+import imgGradia               from "../assets/gradia.png"
+import imgClaudeX              from "../assets/claudex.png"
 
 const { t } = useLang(Astro)
 
 /*  the supported tools, in display order  */
 const tools: Tool[] = [
     { id:      "ase",
+      logo:    { src: "/assets/ase-logo.svg", alt: "ASE", width: 604, height: 364, class: "w-28" },
       icon:    Bot,
       eyebrow: "Agentic Software Engineering",
       title:   t("ASE: der Agent erledigt die Routine", "ASE: the agent handles the routine"),
@@ -66,6 +58,7 @@ const tools: Tool[] = [
       alt:     t("Das browserbasierte Task Board von ASE", "The browser-based Task Board of ASE"),
       caption: t("Das browserbasierte Task Board von ASE", "The browser-based Task Board of ASE") },
     { id:      "specbook",
+      logo:    { src: "/assets/specbook-logo.svg", alt: "SpecBook", width: 261, height: 111, class: "w-40" },
       icon:    BookOpen,
       eyebrow: "Specification Book",
       title:   t("SpecBook: Spezifikationen in Markdown", "SpecBook: specifications in Markdown"),
@@ -87,6 +80,7 @@ const tools: Tool[] = [
           "A specification rendered with SpecBook, with diagram and tables"),
       caption: t("Eine mit SpecBook gerenderte Spezifikation", "A specification rendered with SpecBook") },
     { id:      "sketchbook",
+      logo:    { src: "/assets/sketchbook-logo.svg", alt: "SketchBook", width: 255, height: 65, class: "w-40" },
       icon:    PencilRuler,
       eyebrow: "Easy Concept Sketching",
       title:   t("SketchBook: Konzepte skizzieren", "SketchBook: sketching concepts"),
@@ -109,6 +103,28 @@ const tools: Tool[] = [
       alt:     t("Eine handgezeichnete Skizze zweier Klassen in SketchBook",
           "A hand-drawn sketch of two classes in SketchBook"),
       caption: t("Eine handgezeichnete Skizze in SketchBook", "A hand-drawn sketch in SketchBook") },
+    { id:      "claudex",
+      icon:    SquareTerminal,
+      eyebrow: "Claude Code eXtended",
+      title:   t("claudeX: Claude Code, erweitert", "claudeX: Claude Code, extended"),
+      lead:    t(
+          "claudeX ist eine Umgebung für Anthropic Claude Code unter macOS und Linux. Ein schlanker " +
+          "Befehl umhüllt den KI-Agenten und ergänzt, was im Alltag im Terminal fehlt.",
+          "claudeX is an environment for Anthropic Claude Code on macOS and Linux. A thin command " +
+          "wraps the AI agent and adds what is missing in the daily work in the terminal."),
+      facts:   t(
+          [ "Mehrere Sitzungen parallel in einem Terminal, auf Basis von tmux",
+            "Auf Wunsch gekapselte Ausführung in einem Docker-Container mit Capsula",
+            "Ruhiges Farbschema in Braun und Blau, LazyGit und Shell als überlagerte Fenster" ],
+          [ "Multiple sessions in parallel in one terminal, based on tmux",
+            "Optionally encapsulated execution in a Docker container with Capsula",
+            "Unobtrusive color theme in brown and blue, LazyGit and shell as overlaid windows" ]),
+      links:   [ { label: t("claudeX auf GitHub", "claudeX on GitHub"), href: "https://github.com/rse/claudex" } ],
+      image:   imgClaudeX,
+      alt:     t("Drei parallele Sitzungen von Claude Code in einem Terminal mit claudeX",
+          "Three parallel sessions of Claude Code in one terminal with claudeX"),
+      caption: t("Drei parallele Sitzungen von Claude Code in claudeX",
+          "Three parallel sessions of Claude Code in claudeX") },
     { id:      "huds",
       icon:    MonitorPlay,
       eyebrow: "Head-Up-Display Server",
@@ -134,11 +150,81 @@ const tools: Tool[] = [
       caption: t("Head-Up-Display im Videobild, rechts daneben HUDS Pad",
           "Head-up display in the video image, to the right of it HUDS Pad") }
 ]
+
+/*  the supported libraries, in display order  */
+const libraries: Tool[] = [
+    { id:      "gradia",
+      icon:    Workflow,
+      eyebrow: "Object Graph Diagram Rendering",
+      title:   t("Gradia: Diagramme aus Text", "Gradia: diagrams from text"),
+      lead:    t(
+          "Gradia zeichnet gerichtete Objektgraphen als SVG-Diagramme. Beschrieben werden die Graphen in " +
+          "einer knappen, textuellen Sprache, das Layout entsteht automatisch.",
+          "Gradia renders directed object graphs as SVG diagrams. The graphs are described in " +
+          "a concise, textual language, the layout arises automatically."),
+      facts:   t(
+          [ "Elf Diagrammtypen, vom Graphen und Baum über Sequenz- und Zustandsdiagramme bis zum Gantt-Diagramm",
+            "Schichten- und Abhängigkeitsdiagramme, die Verletzungen einer Architektur sichtbar machen",
+            "Als API, CLI und MCP-Service, so daß auch KI-Agenten Diagramme erstellen können" ],
+          [ "Eleven diagram types, from graph and tree through sequence and state diagrams to the Gantt chart",
+            "Layer and dependency diagrams, which make violations of an architecture visible",
+            "As API, CLI, and MCP service, so that AI agents can create diagrams, too" ]),
+      links:   [ { label: t("Gradia auf GitHub", "Gradia on GitHub"), href: "https://github.com/rse/gradia" } ],
+      image:   imgGradia,
+      alt:     t("Schichtenarchitektur als Diagramm, mit einer hervorgehobenen Verletzung der Schichtung",
+          "Layered architecture as a diagram, with a highlighted violation of the layering"),
+      caption: t("Eine mit Gradia gezeichnete Schichtenarchitektur", "A layered architecture rendered with Gradia") },
+    { id:      "mqtt-plus",
+      icon:    RadioTower,
+      eyebrow: "MQTT Communication Patterns",
+      title:   t("MQTT+: Muster für die Kommunikation", "MQTT+: patterns for communication"),
+      lead:    t(
+          "MQTT+ erweitert die TypeScript/JavaScript-API MQTT.js um höherwertige Kommunikationsmuster. " +
+          "Aus dem reinen Publish/Subscribe von MQTT wird so eine strukturierte Kommunikation in beide " +
+          "Richtungen.",
+          "MQTT+ extends the TypeScript/JavaScript API MQTT.js with higher-level communication patterns. " +
+          "The plain publish/subscribe of MQTT thus becomes a structured communication in both " +
+          "directions."),
+      facts:   t(
+          [ "Vier Muster: Event Emission, Service Call, Sink Push und Source Fetch",
+            "Durchgängig typisierte API-Verträge, Nachrichten in CBOR oder JSON",
+            "Besonders geeignet für Systeme mit einer Hub-&-Spoke-Architektur" ],
+          [ "Four patterns: Event Emission, Service Call, Sink Push, and Source Fetch",
+            "Fully typed API contracts, messages in CBOR or JSON",
+            "Particularly well-suited for systems with a Hub & Spoke architecture" ]),
+      links:   [ { label: t("MQTT+ auf GitHub", "MQTT+ on GitHub"), href: "https://github.com/rse/mqtt-plus" } ],
+      image:   imgMQTTPlus,
+      alt:     t("Sequenzdiagramm des Musters Service Call zwischen Client, Broker und Server",
+          "Sequence diagram of the pattern Service Call between client, broker, and server"),
+      caption: t("Das Muster Service Call von MQTT+", "The pattern Service Call of MQTT+") },
+    { id:      "traits-ts",
+      logo:    { src: "/assets/traits-ts-logo.svg", alt: "Traits-TS", width: 640, height: 640, class: "w-20" },
+      icon:    Blocks,
+      eyebrow: "Traits for TypeScript Classes",
+      title:   t("Traits-TS: Klassen aus Bausteinen", "Traits-TS: classes from building blocks"),
+      lead:    t(
+          "Traits-TS erweitert Klassen in TypeScript um Traits, auch Mixins genannt. Eine Klasse erbt so " +
+          "von mehreren Basisfunktionalitäten, obwohl die Sprache keine Mehrfachvererbung kennt.",
+          "Traits-TS extends classes in TypeScript with traits, also known as mixins. A class thus inherits " +
+          "from multiple base functionalities, although the language has no multiple inheritance."),
+      facts:   t(
+          [ "Nur drei API-Funktionen: trait, derive und derived",
+            "Vollständig typsicher, auch für generische und voneinander abhängige Traits",
+            "Standardbibliothek mit wiederverwendbaren Traits wie Configurable, Subscribable und Serializable" ],
+          [ "Only three API functions: trait, derive, and derived",
+            "Fully type-safe, also for generic and interdependent traits",
+            "Standard library with reusable traits like Configurable, Subscribable, and Serializable" ]),
+      links:   [ { label: t("traits-ts.org besuchen", "Visit traits-ts.org"), href: "https://traits-ts.org" } ],
+      image:   imgTraitsTS,
+      alt:     t("Codebeispiel in TypeScript: eine Queue, zusammengesetzt aus vier Traits",
+          "Code example in TypeScript: a queue, composed of four traits"),
+      caption: t("Eine Queue, zusammengesetzt aus vier Traits", "A queue, composed of four traits") }
+]
 ---
-<section id="technology" class="sea-section">
+<section id="tools" class="sea-section">
     <SectionHead>
-        <T lang="de">Technologie für <span class="text-accent">Mensch und KI-Agent</span></T>
-        <T lang="en">Technology for <span class="text-accent">Human and AI Agent</span></T>
+        <T lang="de"><span class="text-accent">Werkzeuge</span> für Mensch und KI-Agent</T>
+        <T lang="en"><span class="text-accent">Tools</span> for Human and AI Agent</T>
         <Fragment slot="note">
             <T lang="de">
                 Alles<br/>
@@ -167,21 +253,39 @@ const tools: Tool[] = [
         </Fragment>
     </SectionHead>
 
-    <div class="mt-12 flex flex-col gap-16">
-        {tools.map((tool, index) =>
-            <SplitRow id={tool.id} index={index} eyebrow={tool.eyebrow} title={tool.title} icon={tool.icon}>
-                <p>{tool.lead}</p>
-                <ul>
-                    {tool.facts.map((fact) => <li>{fact}</li>)}
-                </ul>
-                <p class="split-row-actions link-plain flex flex-wrap gap-2">
-                    {tool.links.map((link) => <a href={link.href} class="sea-btn">{link.label}</a>)}
-                </p>
-                <Diagram slot="figure" image={tool.image} label={tool.alt} compact>
-                    {tool.caption}
-                </Diagram>
-            </SplitRow>
-        )}
-    </div>
+    <ToolRows tools={tools}/>
+</section>
+
+<section id="libraries" class="sea-section">
+    <SectionHead>
+        <T lang="de"><span class="text-accent">Bibliotheken</span> für die eigene Software</T>
+        <T lang="en"><span class="text-accent">Libraries</span> for Your Own Software</T>
+        <Fragment slot="note">
+            <T lang="de">
+                Halbfertigzeug<br/>
+                beschleunigt die<br/>
+                Entwicklung
+            </T>
+            <T lang="en">
+                Semi-finished<br/>
+                parts accelerate<br/>
+                development
+            </T>
+        </Fragment>
+        <Fragment slot="lead">
+            <T lang="de">
+                Neben den Werkzeugen gibt es Bausteine für die eigene Entwicklung. Auch die folgenden Bibliotheken
+                für <b>TypeScript</b> sind <b>Open Source Software</b> von <b>Dr. Ralf S. Engelschall</b> und
+                werden von der <b>Software Engineering Academy</b> unterstützt.
+            </T>
+            <T lang="en">
+                Besides the tools, there are building blocks for your own development. The following libraries
+                for <b>TypeScript</b> are also <b>Open Source Software</b> by <b>Dr. Ralf S. Engelschall</b> and
+                are supported by the <b>Software Engineering Academy</b>.
+            </T>
+        </Fragment>
+    </SectionHead>
+
+    <ToolRows tools={libraries}/>
 </section>
 

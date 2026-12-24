@@ -4,7 +4,7 @@
 **  Licensed under Apache 2.0 <https://spdx.org/licenses/Apache-2.0>
 */
 
-/*  the Vitruv Architecture Tenets of the book project Vitruv.
+/*  the Vitruv Architecture Tenets.
     The tenets and their aspects were coined in German and carry an English
     name, too: each language shows its own name and, as a gloss, the name
     in the other language.  */

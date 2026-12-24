@@ -1,0 +1,56 @@
+---
+/*
+**  Software Engineering Academy (SEA) Website
+**  Copyright (c) 2025-2026 Dr. Ralf S. Engelschall <rse@engelschall.com>
+**  Licensed under Apache 2.0 <https://spdx.org/licenses/Apache-2.0>
+*/
+
+/*  "Tool Rows" widget: a list of tools or libraries as zig-zag rows of the
+    text (with an optional logo) and a click-to-zoom screenshot.  */
+
+import type { ImageMetadata }  from "astro"
+import type { AstroComponent } from "@lucide/astro"
+import SplitRow                from "./Widget-Split-Row.astro"
+import Diagram                 from "./Widget-Diagram.astro"
+
+/*  a tool or library, rendered as one zig-zag row  */
+export interface Tool {
+    id:      string
+    logo?:   { src: string, alt: string, width: number, height: number, class: string }
+    icon:    AstroComponent
+    eyebrow: string
+    title:   string
+    lead:    string
+    facts:   string[]
+    links:   { label: string, href: string }[]
+    image:   ImageMetadata
+    alt:     string
+    caption: string
+}
+
+interface Props {
+    tools: Tool[]
+}
+
+const { tools } = Astro.props
+---
+<div class="mt-12 flex flex-col gap-16">
+    {tools.map((tool, index) =>
+        <SplitRow id={tool.id} index={index} eyebrow={tool.eyebrow} title={tool.title} icon={tool.icon}>
+            <Fragment slot="logo">
+                {tool.logo && <img src={tool.logo.src} alt={tool.logo.alt} width={tool.logo.width} height={tool.logo.height} loading="lazy" class:list={[ "mb-4 h-auto", tool.logo.class ]}/>}
+            </Fragment>
+            <p>{tool.lead}</p>
+            <ul>
+                {tool.facts.map((fact) => <li>{fact}</li>)}
+            </ul>
+            <p class="split-row-actions link-plain flex flex-wrap gap-2">
+                {tool.links.map((link) => <a href={link.href} class="sea-btn">{link.label}</a>)}
+            </p>
+            <Diagram slot="figure" image={tool.image} label={tool.alt} compact>
+                {tool.caption}
+            </Diagram>
+        </SplitRow>
+    )}
+</div>
+

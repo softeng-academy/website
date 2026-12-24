@@ -33,6 +33,15 @@ const current = Astro.url.pathname.replace(/\/*$/, "/")
         class="nav-bar-bg pointer-events-none absolute inset-0 -z-10"
         aria-hidden="true"
     ></div>
+
+    {/*  the ribbon, hanging left of the language switch (or of the menu
+         toggle). It comes first, so the opened collapsed nav covers it.  */}
+    <div class="sea-container pointer-events-none absolute inset-x-0 top-0 hidden justify-end ribbon:flex">
+        <a href={href("/")} class="site-ribbon link-plain pointer-events-auto block shrink-0">
+            <img src="/assets/sea-ribbon.svg" alt="Software Engineering Academy" width="283" height="385" class="block h-auto w-full"/>
+        </a>
+    </div>
+
     {/*  the container carries the very width and padding of the page content,
          so the leading home logo and the trailing language switch sit exactly on
          the left and right border of the pages below.  */}
@@ -65,7 +74,7 @@ const current = Astro.url.pathname.replace(/\/*$/, "/")
             id="nav-menu"
             class="link-plain nav-menu-panel absolute right-6 top-full hidden w-auto flex-col items-end gap-y-1.5 rounded-md rounded-t-none border border-border/60 p-4 shadow-lg data-[open]:flex lg:static lg:top-auto lg:flex lg:flex-1 lg:flex-row lg:items-center lg:justify-between lg:gap-x-5 lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none"
         >
-            <nav aria-label={t("Hauptnavigation", "Main navigation")} class="flex min-w-0 flex-col flex-wrap items-end gap-x-4 gap-y-1 font-display text-base font-semibold lg:flex-row lg:items-center ribbon:gap-x-3">
+            <nav aria-label={t("Hauptnavigation", "Main navigation")} class="flex min-w-0 flex-col flex-wrap items-end gap-x-4 gap-y-1 font-sans text-base font-normal lg:flex-row lg:items-center lg:gap-x-2.5 xl:gap-x-3">
                 {/*  the SEA logo is the label of the home entry, set apart from
                      the textual entries by some extra room on its right  */}
                 <div class="lg:mr-2">
@@ -105,13 +114,6 @@ const current = Astro.url.pathname.replace(/\/*$/, "/")
         </div>
     </div>
     <ProgressBar/>
-
-    {/*  the ribbon, hanging between the nav and the language switch  */}
-    <div class="sea-container pointer-events-none absolute inset-x-0 top-0 hidden justify-end ribbon:flex">
-        <a href={href("/")} class="site-ribbon link-plain pointer-events-auto block shrink-0">
-            <img src="/assets/sea-ribbon.svg" alt="Software Engineering Academy" width="283" height="385" class="block h-auto w-full"/>
-        </a>
-    </div>
 </header>
 
 {/*  header behavior: open/close the collapsed nav panel and the group
@@ -431,7 +433,8 @@ const current = Astro.url.pathname.replace(/\/*$/, "/")
         /*  while its panel is open, the group label wears the very box the
             panel wears, joined to it without a seam. It is drawn as a
             pseudo-element bled out of the label box, so the neighboring nav
-            entries keep their places.  */
+            entries keep their places. A dark line along its top edge sets it
+            off from the light header bar.  */
         .nav-group:hover        .nav-group-toggle::before,
         .nav-group:focus-within .nav-group-toggle::before,
         .nav-group-toggle[aria-expanded="true"]::before {
@@ -440,7 +443,7 @@ const current = Astro.url.pathname.replace(/\/*$/, "/")
             inset: -0.5rem -0.75rem 0;
             z-index: -1;
             border-radius: 0.375rem 0.375rem 0 0;
-            background: var(--nav-group-bg);
+            background: linear-gradient(var(--brown-3xd) 3px, var(--nav-group-bg) 3px);
         }
     }
 

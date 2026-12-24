@@ -6,9 +6,10 @@
 */
 
 /*  "Split Row" widget: one sub-section as a two-column row of its text (the
-    default slot, below an eyebrow and an icon-led headline) and its figure
-    (the "figure" slot), whose columns swap on the odd rows (zig-zag). On
-    narrow screens the columns stack and the text always leads.  */
+    default slot, below an optional logo (the "logo" slot), an eyebrow and an
+    icon-led headline) and its figure (the "figure" slot), whose columns swap
+    on the odd rows (zig-zag). On narrow screens the columns stack and the
+    text always leads.  */
 
 import type { AstroComponent } from "@lucide/astro"
 
@@ -29,6 +30,7 @@ const reversed = index % 2 === 1
 ---
 <div id={id} class="sea-grid-split">
     <div class:list={[ "relative isolate", reversed ? "lg:order-2" : "lg:order-1" ]} data-reveal={reversed ? "left" : "right"}>
+        <slot name="logo"/>
         {eyebrow !== undefined && <p class="sea-eyebrow">{eyebrow}</p>}
         {/*  "mt-1" centers the icon on the first line box of the headline,
              so a headline wrapping to several lines keeps it on top  */}

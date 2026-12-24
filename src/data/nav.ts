@@ -86,10 +86,9 @@ const build = (lang: Lang): Nav => {
                              "Software Architecture, with rationales and examples, plus the Vitruv " +
                              "Architecture Tenets.") },
           items: [
-              { path: p("/lehre/#software-engineering"),  label: "Software Engineering"                         },
-              { path: p("/lehre/#software-architecture"), label: "Software Architecture"                        },
-              { path: p("/lehre/#vitruv"),                label: t("Buchprojekt Vitruv", "Book Project Vitruv") },
-              { path: p("/lehre/#vitruv-tenets"),         label: "Vitruv Tenets"                                }
+              { path: p("/lehre/#software-engineering"),  label: "Software Engineering"       },
+              { path: p("/lehre/#software-architecture"), label: "Software Architecture"      },
+              { path: p("/lehre/#vitruv"),                label: "Vitruv Architecture Tenets" }
           ] },
         { label:       t("Didaktik", "Didactics"),
           page:        { path:        p("/didaktik/"),
@@ -132,17 +131,19 @@ const build = (lang: Lang): Nav => {
                          label:       t("Methodik", "Methodology"),
                          title:       t("Unsere Methodik", "Our Methodology"),
                          description: t(
-                             "Die methodischen Fundamente der Software Engineering Academy: Architecture " +
-                             "Fundamentals (AF), Engineering Fundamentals (EF), TRUE Manifesto und " +
-                             "Standard Versioning.",
-                             "The methodical foundations of the Software Engineering Academy: Architecture " +
-                             "Fundamentals (AF), Engineering Fundamentals (EF), TRUE Manifesto, and " +
-                             "Standard Versioning.") },
+                             "Die methodischen Fundamente der Software Engineering Academy: TRUE Manifesto, " +
+                             "Engineering Fundamentals (EF), Architecture Fundamentals (AF), " +
+                             "Standard Versioning, Multimediale Didaktik und HUICA.",
+                             "The methodical foundations of the Software Engineering Academy: TRUE Manifesto, " +
+                             "Engineering Fundamentals (EF), Architecture Fundamentals (AF), " +
+                             "Standard Versioning, Multimedia Didactics, and HUICA.") },
           items: [
-              { path: p("/methodik/#af"),     label: "Architecture Fundamentals (AF)" },
-              { path: p("/methodik/#ef"),     label: "Engineering Fundamentals (EF)"  },
-              { path: p("/methodik/#true"),   label: "TRUE Manifesto"                 },
-              { path: p("/methodik/#stdver"), label: "Standard Versioning"            }
+              { path: p("/methodik/#true"),      label: "TRUE Manifesto"                                   },
+              { path: p("/methodik/#ef"),        label: "Engineering Fundamentals"                         },
+              { path: p("/methodik/#af"),        label: "Architecture Fundamentals"                        },
+              { path: p("/methodik/#stdver"),    label: "Standard Versioning"                              },
+              { path: p("/methodik/#didactics"), label: t("Multimediale Didaktik", "Multimedia Didactics") },
+              { path: p("/methodik/#huica"),     label: "HUICA Dissertation"                               }
           ] },
         { label:       t("Technologie", "Technology"),
           page:        { path:        p("/technologie/"),
@@ -150,14 +151,20 @@ const build = (lang: Lang): Nav => {
                          title:       t("Unsere Technologie", "Our Technology"),
                          description: t(
                              "Open-Source-Technologie für das Software Engineering, unterstützt von der " +
-                             "Software Engineering Academy: ASE, SpecBook, SketchBook und HUDS.",
+                             "Software Engineering Academy: ASE, SpecBook, SketchBook, claudeX, HUDS, Gradia, " +
+                             "MQTT+ und Traits-TS.",
                              "Open Source technology for Software Engineering, supported by the " +
-                             "Software Engineering Academy: ASE, SpecBook, SketchBook, and HUDS.") },
+                             "Software Engineering Academy: ASE, SpecBook, SketchBook, claudeX, HUDS, Gradia, " +
+                             "MQTT+, and Traits-TS.") },
           items: [
               { path: p("/technologie/#ase"),        label: "ASE"        },
               { path: p("/technologie/#specbook"),   label: "SpecBook"   },
               { path: p("/technologie/#sketchbook"), label: "SketchBook" },
-              { path: p("/technologie/#huds"),       label: "HUDS"       }
+              { path: p("/technologie/#claudex"),    label: "claudeX"    },
+              { path: p("/technologie/#huds"),       label: "HUDS"       },
+              { path: p("/technologie/#gradia"),     label: "Gradia"     },
+              { path: p("/technologie/#mqtt-plus"),  label: "MQTT+"      },
+              { path: p("/technologie/#traits-ts"),  label: "Traits-TS"  }
           ] }
     ]
 

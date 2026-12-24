@@ -56,17 +56,21 @@
 }
 
 /*  the SEA ribbon: its size and its distance to the right border of the page
-    column, which leaves the room for the language switch  */
+    column, which leaves the room for the language switch or, below the `lg`
+    breakpoint, where the ribbon is smaller, for the menu toggle  */
 :root {
-    --ribbon-width:  11.5rem;
+    --ribbon-width:  9rem;
     --ribbon-height: calc(var(--ribbon-width) * 192.3 / 141.5);
     --ribbon-offset: 4.5rem;
+}
+@media (width >= 64rem) {
+    :root { --ribbon-width: 11.5rem; }
 }
 
 /*  Tailwind theme bridge —expose tokens as utilities (bg-*, text-*, …)  */
 @theme inline {
     /*  from here upwards the SEA ribbon hangs at the top right of every page  */
-    --breakpoint-ribbon:          72rem;
+    --breakpoint-ribbon:          48rem;
 
     --color-background:           var(--background);
     --color-background-elevated:  var(--background-elevated);
