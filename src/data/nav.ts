@@ -44,8 +44,8 @@ export type NavEntry = NavItem | NavGroup
 /*  the navigation of one language  */
 export interface Nav {
     home:    NavGroup    /*  the home entry, shown as the leading SEA logo     */
-    items:   NavEntry[]  /*  the main entries, shown as the left-hand group    */
-    academy: NavGroup    /*  the academy entry, shown as the right-hand group  */
+    items:   NavEntry[]  /*  the main entries, shown after the home entry      */
+    academy: NavGroup    /*  the academy entry, shown after the main entries   */
     legal:   NavItem[]   /*  the legal entries, shown in the site footer only  */
     pages:   NavItem[]   /*  all page entries, flattened into a single list    */
 }
