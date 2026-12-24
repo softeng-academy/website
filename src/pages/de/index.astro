@@ -5,20 +5,20 @@
 **  Licensed under Apache 2.0 <https://spdx.org/licenses/Apache-2.0>
 */
 
-/*  the landing page: the hero, the fields of activity, and the
+/*  the landing page: the hero, the portfolio of the academy, and the
     voices of the participants, from which the site header leads on
     into the individual content pages.  */
 
-import BaseLayout     from "../../layouts/BaseLayout.astro"
-import Hero           from "../../components/Section-Title.astro"
-import SectionMission from "../../components/Section-Mission.astro"
-import SectionVoices  from "../../components/Section-Voices.astro"
-import T              from "../../components/Widget-Lang.astro"
-import { voicesHome } from "../../data/voices.ts"
+import BaseLayout       from "../../layouts/BaseLayout.astro"
+import Hero             from "../../components/Section-Title.astro"
+import SectionPortfolio from "../../components/Section-Portfolio.astro"
+import SectionVoices    from "../../components/Section-Voices.astro"
+import T                from "../../components/Widget-Lang.astro"
+import { voicesHome }   from "../../data/voices.ts"
 ---
 <BaseLayout>
     <Hero/>
-    <SectionMission/>
+    <SectionPortfolio/>
     <SectionVoices voices={voicesHome}>
         <T lang="de">Stimmen der <span class="text-accent">Teilnehmer</span></T>
         <T lang="en">Voices of the <span class="text-accent">Participants</span></T>

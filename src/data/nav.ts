@@ -67,9 +67,9 @@ const build = (lang: Lang): Nav => {
         label:       t("Start", "Home"),
         page:        { path: p("/"), label: t("Start", "Home") },
         items: [
-            { path: p("/#overview"), label: t("Überblick", "Overview") },
-            { path: p("/#mission"),  label: t("Auftrag",   "Mission")  },
-            { path: p("/#voices"),   label: t("Stimmen",   "Voices")   }
+            { path: p("/#overview"),  label: t("Überblick", "Overview") },
+            { path: p("/#portfolio"), label: "Portfolio"                },
+            { path: p("/#voices"),    label: t("Stimmen",   "Voices")   }
         ]
     }
 
@@ -167,17 +167,15 @@ const build = (lang: Lang): Nav => {
                        label:       t("Akademie", "Academy"),
                        title:       t("Die Akademie", "The Academy"),
                        description: t(
-                           "Motivation, Auftrag, Portfolio, Historie, Personen und Kontakt der gemeinnützigen " +
+                           "Motivation, Auftrag, Historie, Personen und Kontakt der gemeinnützigen " +
                            "SEA Software Engineering Academy gGmbH.",
-                           "Motivation, mission, portfolio, history, people, and contact of the non-profit " +
+                           "Motivation, mission, history, people, and contact of the non-profit " +
                            "SEA Software Engineering Academy gGmbH.") },
         items: [
-            { path: p("/akademie/#motivation"), label: "Motivation"             },
-            { path: p("/akademie/#academy"),    label: t("Auftrag",  "Mission") },
-            { path: p("/akademie/#portfolio"),  label: "Portfolio"              },
-            { path: p("/akademie/#history"),    label: t("Historie", "History") },
-            { path: p("/akademie/#persons"),    label: t("Personen", "People")  },
-            { path: p("/akademie/#contact"),    label: t("Kontakt",  "Contact") }
+            { path: p("/akademie/#motivation"), label: "Motivation"                                 },
+            { path: p("/akademie/#academy"),    label: t("Auftrag",             "Mission")          },
+            { path: p("/akademie/#history"),    label: t("Historie & Personen", "History & People") },
+            { path: p("/akademie/#contact"),    label: t("Kontakt",             "Contact")          }
         ]
     }
 

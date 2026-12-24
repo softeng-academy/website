@@ -1,0 +1,90 @@
+---
+/*
+**  Software Engineering Academy (SEA) Website
+**  Copyright (c) 2025-2026 Dr. Ralf S. Engelschall <rse@engelschall.com>
+**  Licensed under Apache 2.0 <https://spdx.org/licenses/Apache-2.0>
+*/
+
+/*  "Portfolio" section: the big picture of the SEA as a structure diagram,
+    followed by a column of its sponsors and supporters and a column of its
+    partners, one framed box each.  */
+
+import SectionHead from "./Widget-Section-Head.astro"
+import Structure   from "./Widget-Structure.astro"
+import T           from "./Widget-Lang.astro"
+import { useLang } from "../data/i18n.ts"
+
+const { t } = useLang(Astro)
+
+/*  the supporting organizations of the academy, one column per group, each
+    organization with its logo (and the height of it) and its name set in
+    two lines  */
+const groups = [
+    { title: t("Förderungen & Unterstützung:", "Grants & Support:"),
+      members: [
+          { name: "Gerlind & Ernst Denert", unit: t("Stiftung", "Foundation"),
+            logo: "/assets/stifterverband-logo.svg", logoAlt: "Stifterverband", logoSize: "h-16" },
+          { name: "msg systems ag", unit: "msg Research",
+            logo: "/assets/msg-logo.svg", logoAlt: "msg", logoSize: "h-13" }
+      ] },
+    { title: t("Partner & Ökosystem:", "Partners & Ecosystem:"),
+      members: [
+          { name: t("Technische Universität", "Technical University"), unit: t("München (TUM)", "of Munich (TUM)"),
+            logo: "/assets/tum-logo.svg", logoAlt: "TUM", logoSize: "h-16" },
+          { name: "Open Source", unit: "Community (OSS)",
+            logo: "/assets/oss-logo.svg", logoAlt: "Open Source Initiative", logoSize: "h-16" }
+      ] }
+]
+---
+<section id="portfolio" class="sea-section">
+    <SectionHead>
+        <T lang="de"><span class="text-accent">Portfolio</span> und Beziehungen</T>
+        <T lang="en"><span class="text-accent">Portfolio</span> and Relationships</T>
+        <Fragment slot="lead">
+            <T lang="de">
+                Wir vereinen drei Bereiche in unserem Portfolio: die <b>Ideenschmiede</b> forscht und bewertet, die{" "}
+                <b>Akademie</b> lehrt und berät, die <b>Manufaktur</b> entwickelt und unterstützt.
+                Dabei pflegen wir intensive Kontakte zu Universitäten, der Fachpresse, der Open Source
+                Software Community und der Industrie. Unsere gemeinnützigen Aktivitäten werden über
+                Fördermittel und Spenden finanziert und teilweise über Zuarbeiten unterstützt. Alle
+                unsere Ergebnisse sind öffentlich für jedermann verfügbar.
+            </T>
+            <T lang="en">
+                We unite three areas in our portfolio: the <b>Think Tank</b> researches and assesses, the{" "}
+                <b>Academy</b> teaches and consults, the <b>Manufactory</b> develops and supports.
+                In doing so, we maintain close contacts with universities, the IT press, the Open Source
+                Software community, and the industry. Our non-profit activities are financed through
+                grants and donations and partly supported through contributed work. All our results
+                are publicly available to everyone.
+            </T>
+        </Fragment>
+    </SectionHead>
+
+    <div class="mt-10">
+        <Structure/>
+    </div>
+
+    {/*  both columns together are as wide as the horizontal partner bars of the
+         structure diagram above (472.5 of its 612 units)  */}
+    <div class="mx-auto mt-10 grid gap-x-3 gap-y-10 sm:grid-cols-2 md:w-[77.2%]">
+        {groups.map((group) =>
+            <div>
+                <h3 class="text-center text-[1.2rem] font-bold text-foreground" data-reveal>{group.title}</h3>
+                <ul class="mt-4 grid gap-3">
+                    {group.members.map((member) =>
+                        <li class="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-brown bg-background p-2.5 text-center font-display text-base leading-[1.15]" data-reveal>
+                            <span class="flex h-16 items-center">
+                                <img src={member.logo} alt={member.logoAlt} class:list={[ member.logoSize, "w-auto max-w-full" ]}/>
+                            </span>
+                            <span>
+                                {member.name}<br/>
+                                <b>{member.unit}</b>
+                            </span>
+                        </li>
+                    )}
+                </ul>
+            </div>
+        )}
+    </div>
+</section>
+

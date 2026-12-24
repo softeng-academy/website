@@ -5,10 +5,10 @@
 **  Licensed under Apache 2.0 <https://spdx.org/licenses/Apache-2.0>
 */
 
-/*  "Academy" sections: the motivation and the mission of the SEA, its
-    portfolio and partners, its history, the two persons behind it as a
-    portrait/bio row and a framed card, and the contact panel with the
-    company facts on a light brown band.  */
+/*  "Academy" sections: the motivation of the SEA, its mission on a light
+    brown band, its history together with the two persons behind it in one
+    portrait/bio column each, and the contact panel with the company facts
+    on a light brown band.  */
 
 import { Image }      from "astro:assets"
 import Mail           from "@lucide/astro/icons/mail"
@@ -19,6 +19,7 @@ import SectionHead    from "./Widget-Section-Head.astro"
 import T              from "./Widget-Lang.astro"
 import { site }       from "../data/site.ts"
 import { useLang }    from "../data/i18n.ts"
+import imgDenert      from "../assets/denert.jpg"
 import imgEngelschall from "../assets/engelschall.png"
 
 const { lang, t, href } = useLang(Astro)
@@ -44,62 +45,34 @@ const motives = [
           "Software Engineering in den Hintergrund gedrängt wurde.",
           "Besides its positive aspects, agile software development has unfortunately also caused " +
           "Software Engineering to be pushed into the background.") },
+    { title: t("Notwendiger Fokus Architektur", "Necessary Focus on Architecture"),
+      body:  t("In Zeiten von agentischer KI ist der Fokus auf Architektur umso wichtiger, damit die " +
+          "Ergebnisse der KI qualitativ hochwertig sind und es wenig Nacharbeit benötigt.",
+          "In times of agentic AI, the focus on architecture is all the more important, so that the " +
+          "results of the AI are of high quality and little rework is needed.") },
     { title: t("Wachsende Komplexität", "Growing Complexity"),
       body:  t("Die Komponenten werden immer kleinteiliger und die Gesamtlösungen damit immer komplexer. Das " +
           "erschwert die Software-Entwicklung zusätzlich.",
           "The components become ever more fine-grained and the overall solutions thus ever more complex. " +
           "This makes software development even harder.") }
 ]
-
-/*  the portfolio: the three areas of the academy with their fields of work  */
-const areas = [
-    { name:   t("Ideenschmiede", "Think Tank"),
-      tile:   "sea-tile-dark",
-      fields: [
-          { title: t("Forschung & Evaluierung", "Research & Evaluation"),
-            items: t("Bachelor- und Masterarbeiten, Whitepaper", "Bachelor and master theses, whitepapers") },
-          { title: t("Kuratierung & Bewertung", "Curation & Assessment"),
-            items: t("Galerie, Blog, Kritik und Lob", "Gallery, blog, rant and praise") }
-      ] },
-    { name:   t("Akademie", "Academy"),
-      tile:   "sea-tile-base",
-      fields: [
-          { title: t("Lehre & Publikation", "Education & Publication"),
-            items: t("Vorlesungen, Artikel, Bücher, Vorträge", "Lectures, articles, books, presentations") },
-          { title: t("Schulung & Beratung", "Training & Consulting"),
-            items: t("Schulungen, Master-Classes, Workshops, Reviews, Audits",
-                "Trainings, master classes, workshops, reviews, audits") }
-      ] },
-    { name:   t("Manufaktur", "Manufactory"),
-      tile:   "sea-tile-dark",
-      fields: [
-          { title: t("Entwicklung & Handwerk", "Development & Craftsmanship"),
-            items: t("Bibliotheken, Frameworks, Werkzeuge, Hilfsprogramme", "Libraries, frameworks, tools, utilities") },
-          { title: t("Service & Unterstützung", "Service & Support"),
-            items: t("Wartung, Integration, Anpassung, Portierung", "Maintenance, integration, adaptation, porting") }
-      ] }
-]
-
-/*  the partners of the academy and what connects it with them  */
-const partners = [
-    { name: t("Gerlind & Ernst Denert Stiftung", "Gerlind & Ernst Denert Foundation"),
-      body: t("Unterstützt die Arbeit der Akademie.", "Supports the work of the academy.") },
-    { name: t("Universitäten", "Universities"),
-      body: t("Austausch in der Forschung, Vorlesungen in der Informatik.",
-          "Exchange in research, lectures in computer science.") },
-    { name: t("Fachpresse", "IT press"),
-      body: t("Artikel und Bücher aus unserer Arbeit.", "Articles and books from our work.") },
-    { name: "Open Source Community",
-      body: t("Gemeinsame Entwicklung und Bewertung, dazu Service und Unterstützung.",
-          "Joint development and assessment, plus service and support.") },
-    { name: t("IT-Industrie", "IT industry"),
-      body: t("Schulung und Beratung für die Praxis.", "Training and consulting for the practice.") }
-]
 ---
 <section id="motivation" class="sea-section">
     <SectionHead>
         <T lang="de">Unsere <span class="text-accent">Motivation</span></T>
         <T lang="en">Our <span class="text-accent">Motivation</span></T>
+        <Fragment slot="note">
+            <T lang="de">
+                Wir liefern<br/>
+                die notwendigen<br/>
+                Grundlagen!
+            </T>
+            <T lang="en">
+                We provide<br/>
+                the necessary<br/>
+                foundations!
+            </T>
+        </Fragment>
         <Fragment slot="lead">
             <T lang="de">
                 Sauberes methodisches Vorgehen und Angemessenheit in den Lösungen sind heute nötiger denn je.{" "}
@@ -114,7 +87,7 @@ const partners = [
         </Fragment>
     </SectionHead>
 
-    <div class="mt-10 grid gap-3 lg:grid-cols-3">
+    <div class="mt-10 grid gap-3 sm:grid-cols-2">
         {motives.map((motive) =>
             <div class="sea-card" data-reveal>
                 <h3 class="sea-card-head">{motive.title}</h3>
@@ -124,7 +97,9 @@ const partners = [
     </div>
 </section>
 
-<section id="academy" class="sea-section">
+<section id="academy" class="sea-section sea-band my-[clamp(2.5rem,6.5vw,6rem)]! pt-20">
+    <SwingBand flip/>
+
     <SectionHead>
         <T lang="de">Unser <span class="text-accent">Auftrag</span></T>
         <T lang="en">Our <span class="text-accent">Mission</span></T>
@@ -161,7 +136,7 @@ const partners = [
     </SectionHead>
 
     <div class="mx-auto mt-8 max-w-2xl sea-card" data-reveal>
-        <h3 class="sea-card-head">{t("Zweck der Gesellschaft", "Purpose of the Company")}</h3>
+        <h3 class="sea-card-head bg-brown-6xl">{t("Zweck der Gesellschaft", "Purpose of the Company")}</h3>
         <p class="p-4 sea-justify sm:p-5">
             <T lang="de">
                 Gemeinnützige Förderung von <b>Wissenschaft und Forschung</b>: durch Erforschen, Untersuchen und
@@ -177,101 +152,40 @@ const partners = [
     </div>
 </section>
 
-<section id="portfolio" class="sea-section">
-    <SectionHead>
-        <T lang="de">Portfolio und <span class="text-accent">Beziehungen</span></T>
-        <T lang="en">Portfolio and <span class="text-accent">Relationships</span></T>
-        <Fragment slot="lead">
-            <T lang="de">
-                Die Akademie vereint drei Bereiche: die <b>Ideenschmiede</b> forscht und bewertet, die{" "}
-                <b>Akademie</b> lehrt und berät, die <b>Manufaktur</b> entwickelt und unterstützt.
-            </T>
-            <T lang="en">
-                The academy unites three areas: the <b>Think Tank</b> researches and assesses, the{" "}
-                <b>Academy</b> teaches and consults, the <b>Manufactory</b> develops and supports.
-            </T>
-        </Fragment>
-    </SectionHead>
-
-    <div class="mt-10 grid gap-3 lg:grid-cols-3">
-        {areas.map((area) =>
-            <div class:list={[ area.tile, "p-5 shadow-xl sm:p-6" ]} data-reveal>
-                <h3 class="font-display text-2xl font-bold">{area.name}</h3>
-                <dl>
-                    {area.fields.map((field) =>
-                        <div class="mt-4">
-                            <dt class="font-display text-lg font-semibold">{field.title}</dt>
-                            <dd>{field.items}</dd>
-                        </div>
-                    )}
-                </dl>
-            </div>
-        )}
-    </div>
-
-    <div class="mt-3 sea-card" data-reveal>
-        <h3 class="sea-card-head">{t("Unsere Partner", "Our Partners")}</h3>
-        <dl class="grid gap-x-6 gap-y-1 p-4 sm:grid-cols-[auto_1fr] sm:p-5">
-            {partners.map((partner) =>
-                <>
-                    <dt class="font-display font-semibold text-brown-3xd">{partner.name}</dt>
-                    <dd class="mb-2 sm:mb-0">{partner.body}</dd>
-                </>
-            )}
-        </dl>
-    </div>
-</section>
-
 <section id="history" class="sea-section">
     <SectionHead>
-        <T lang="de">Unsere <span class="text-accent">Historie</span></T>
-        <T lang="en">Our <span class="text-accent">History</span></T>
+        <T lang="de">Unsere <span class="text-accent">Historie</span> und Personen</T>
+        <T lang="en">Our <span class="text-accent">History</span> and People</T>
         <Fragment slot="lead">
             <T lang="de">
                 Im Jahr <b>2021</b> gründeten <b>Dr. Ralf S. Engelschall</b> und <b>Dr. Ernst Denert</b> gemeinsam
                 die <b>Software Engineering Academy (SEA)</b> als gemeinnützige Gesellschaft, um die Lehre von
-                Software Engineering und Software Architecture zu unterstützen.
+                Software Engineering und Software Architecture zu unterstützen. Beide sind die Gesellschafter der
+                Akademie, und Dr. Ralf S. Engelschall leitet sie als Geschäftsführer.
             </T>
             <T lang="en">
                 In <b>2021</b>, <b>Dr. Ralf S. Engelschall</b> and <b>Dr. Ernst Denert</b> together founded
                 the <b>Software Engineering Academy (SEA)</b> as a non-profit company, in order to support the
-                teaching of Software Engineering and Software Architecture.
-            </T>
-        </Fragment>
-    </SectionHead>
-</section>
-
-<section id="persons" class="sea-section">
-    <SectionHead>
-        <T lang="de">Die <span class="text-accent">Personen</span> dahinter</T>
-        <T lang="en">The <span class="text-accent">People</span> Behind It</T>
-        <Fragment slot="lead">
-            <T lang="de">
-                Hinter der Akademie stehen ihre beiden Gründer und Gesellschafter: <b>Dr. Ernst Denert</b> und{" "}
-                <b>Dr. Ralf S. Engelschall</b>, der die Akademie als Geschäftsführer leitet.
-            </T>
-            <T lang="en">
-                Behind the academy are its two founders and shareholders: <b>Dr. Ernst Denert</b> and{" "}
-                <b>Dr. Ralf S. Engelschall</b>, who heads the academy as its managing director.
+                teaching of Software Engineering and Software Architecture. Both are the shareholders of the
+                academy, and Dr. Ralf S. Engelschall heads it as its managing director.
             </T>
         </Fragment>
     </SectionHead>
 
-    <div class="mt-12 flex w-full flex-col items-center gap-12 sm:flex-row sm:items-start">
-        {/*  portrait reveals from the left edge, text from the right, converging
-            toward center ("right"/"left" are inverted per Scroll-Reveal naming)  */}
-        <div class="w-full min-w-0 sm:basis-3/8 sm:shrink-0 sm:grow-0" data-reveal="right">
-            <div class="overflow-hidden rounded-xl bg-brown-9xl ring-1 ring-border">
-                <Image src={imgEngelschall} alt="Dr. Ralf S. Engelschall" widths={[ 400, 800 ]} sizes="(min-width: 40rem) 22rem, 90vw" class="mx-auto aspect-[10/9] h-auto w-full object-cover object-top"/>
+    {/*  one column per person. The columns reveal from the outer edges,
+         converging toward center ("right"/"left" are inverted per Scroll-Reveal
+         naming). Both portraits are shown in the size of the smaller one.  */}
+    <div class="mt-12 grid gap-12 lg:grid-cols-2">
+        <div class="min-w-0" data-reveal="right">
+            <div class="flex items-center gap-5">
+                <Image src={imgEngelschall} alt="Dr. Ralf S. Engelschall" width={140} height={180} densities={[ 1, 2, 3 ]} class="h-[180px] w-[140px] shrink-0 rounded-xl bg-brown-9xl object-cover object-top ring-1 ring-border"/>
+                <div class="min-w-0">
+                    <p class="sea-eyebrow">{t("Geschäftsführer, Mitgründer und Gesellschafter", "Managing Director, Co-Founder, and Shareholder")}</p>
+                    <h3 class="mt-2 text-2xl font-bold text-accent">Dr. Ralf S. Engelschall</h3>
+                    <p class="link-plain mt-3"><a href="https://engelschall.com" class="sea-btn">engelschall.com</a></p>
+                </div>
             </div>
-            <p class="link-plain mt-4">
-                <a href="https://engelschall.com" class="sea-btn w-full justify-center text-lg">Dr. Ralf S. Engelschall</a>
-            </p>
-        </div>
-        <div class="w-full min-w-0 sm:basis-5/8" data-reveal="left">
-            <p class="sea-eyebrow">{t("Geschäftsführer, Mitgründer und Gesellschafter", "Managing Director, Co-Founder, and Shareholder")}</p>
-            <h3 class="sea-h3">Dr. Ralf S. Engelschall</h3>
-            <p class="mt-4 text-foreground-secondary sea-justify">
+            <p class="mt-6 text-foreground-secondary sea-justify">
                 <T lang="de">
                     <b>Dr. Ralf S. Engelschall</b> ist Informatiker, studierte an der Technischen Universität
                     München und promovierte an der Universität Augsburg. Er hat über 40 Jahre Erfahrung in der
@@ -322,24 +236,52 @@ const partners = [
                     <a href="https://www.linkedin.com/in/engelschall">LinkedIn</a>.
                 </T>
             </p>
-
-            <div class="mt-8 sea-card">
-                <h3 class="sea-card-head">Dr. Ernst Denert <span class="font-normal text-brown-5xd">&mdash; {t("Mitgründer und Gesellschafter", "Co-Founder and Shareholder")}</span></h3>
-                <p class="p-4 text-foreground-secondary sea-justify sm:p-5">
-                    <T lang="de">
-                        <b>Dr. Ernst Denert</b> ist der Autor des laufenden Buchprojekts{" "}
-                        <a href={href("/lehre/#vitruv")}>Vitruv</a> zur Software-Architektur, dessen Grundsätze einen
-                        Kern unserer Lehre bilden. Nach ihm ist der Ernst-Denert-Software-Engineering-Preis
-                        benannt.
-                    </T>
-                    <T lang="en">
-                        <b>Dr. Ernst Denert</b> is the author of the ongoing book project{" "}
-                        <a href={href("/lehre/#vitruv")}>Vitruv</a> on Software Architecture, whose tenets form a
-                        core of our teaching. The Ernst Denert Software Engineering Prize is named
-                        after him.
-                    </T>
-                </p>
+        </div>
+        <div class="min-w-0" data-reveal="left">
+            <div class="flex items-center gap-5">
+                <Image src={imgDenert} alt="Dr. Ernst Denert" width={140} height={180} class="h-[180px] w-[140px] shrink-0 rounded-xl bg-brown-9xl object-cover object-top ring-1 ring-border"/>
+                <div class="min-w-0">
+                    <p class="sea-eyebrow">{t("Mitgründer und Gesellschafter", "Co-Founder and Shareholder")}</p>
+                    <h3 class="mt-2 text-2xl font-bold text-accent">Dr. Ernst Denert</h3>
+                    <p class="link-plain mt-3"><a href="https://www.professoren.tum.de/honorarprofessoren/d/denert-ernst" class="sea-btn">{t("Profil an der TUM", "Profile at TUM")}</a></p>
+                </div>
             </div>
+            <p class="mt-6 text-foreground-secondary sea-justify">
+                <T lang="de">
+                    <b>Dr. Ernst Denert</b> ist Diplom-Ingenieur der Elektrotechnik und promovierte in Informatik
+                    an der TU Berlin. 1982 gründete er in München das Software- und Beratungshaus sd&amp;m, das er
+                    19 Jahre lang führte. Danach war er bis 2009 Vorstandsvorsitzender der IVU Traffic
+                    Technologies AG in Berlin.
+                </T>
+                <T lang="en">
+                    <b>Dr. Ernst Denert</b> holds a degree in electrical engineering and received his doctorate in
+                    computer science from TU Berlin. In 1982, he founded the software and consulting company
+                    sd&amp;m in Munich, which he led for 19 years. Afterwards, he was CEO of IVU Traffic
+                    Technologies AG in Berlin until 2009.
+                </T>
+            </p>
+            <p class="text-foreground-secondary sea-indent-p sea-justify">
+                <T lang="de">
+                    Seit 1991 ist er Honorarprofessor der Technischen Universität München, der er im Jahr 2000
+                    einen Lehrstuhl für Software Engineering stiftete. Er ist Ehrensenator der TU München, Fellow
+                    der Gesellschaft für Informatik und Träger des Bundesverdienstkreuzes.
+                </T>
+                <T lang="en">
+                    Since 1991, he has been an honorary professor of the Technical University of Munich (TUM), to
+                    which he donated a chair for Software Engineering in 2000. He is an honorary senator of TUM, a
+                    fellow of the German Informatics Society, and a holder of the Federal Cross of Merit.
+                </T>
+            </p>
+            <p class="text-foreground-secondary sea-indent-p sea-justify">
+                <T lang="de">
+                    Seine 1989 ins Leben gerufene Stiftung fördert die Informatik und speziell das Software
+                    Engineering. Nach ihm ist der Ernst-Denert-Software-Engineering-Preis benannt.
+                </T>
+                <T lang="en">
+                    His foundation, established in 1989, promotes computer science and especially Software
+                    Engineering. The Ernst Denert Software Engineering Prize is named after him.
+                </T>
+            </p>
         </div>
     </div>
 </section>

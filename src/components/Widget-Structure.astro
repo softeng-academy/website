@@ -1,0 +1,178 @@
+---
+/*
+**  Software Engineering Academy (SEA) Website
+**  Copyright (c) 2025-2026 Dr. Ralf S. Engelschall <rse@engelschall.com>
+**  Licensed under Apache 2.0 <https://spdx.org/licenses/Apache-2.0>
+*/
+
+/*  "Structure" widget: the big picture of the academy as an inline SVG, with
+    its three areas and their six fields of work in the center, surrounded by
+    the partners, and arrows for the relationships between all of them. On
+    narrow viewports it keeps a readable size and scrolls horizontally.  */
+
+import { useLang } from "../data/i18n.ts"
+
+const { t } = useLang(Astro)
+
+/*  the areas: a box each, with the name in a header strip above its fields of
+    work, set flush with their texts  */
+const areas = [
+    { name: t("Ideenschmiede", "Think Tank"),  right: false, x: 132,   y: 166, w: 448.5, h: 99    },
+    { name: t("Akademie",      "Academy"),     right: false, x: 132,   y: 275, w: 219,   h: 173.5 },
+    { name: t("Manufaktur",    "Manufactory"), right: true,  x: 361.5, y: 275, w: 219,   h: 173.5 }
+]
+
+/*  the fields of work: the left column is set flush left, the right one flush right  */
+const fields = [
+    { x: 138, y: 191, right: false,
+      title: t([ "Forschung", "Evaluierung" ], [ "Research", "Evaluation" ]),
+      items: t([ "Bachelor-/Masterarbeiten,", "Whitepaper" ], [ "Bachelor/Master Theses,", "Whitepapers" ]) },
+    { x: 367.5, y: 191, right: true,
+      title: t([ "Kuratierung", "Bewertung" ], [ "Curation", "Assessment" ]),
+      items: t([ "Galerie, Blog,", "Kritik und Lob" ], [ "Gallery, Blog,", "Rant and Praise" ]) },
+    { x: 138, y: 300, right: false,
+      title: t([ "Lehre", "Publikation" ], [ "Education", "Publication" ]),
+      items: t([ "Vorlesungen, Artikel,", "Bücher, Vorträge" ], [ "Lectures, Articles,", "Books, Presentations" ]) },
+    { x: 367.5, y: 300, right: true,
+      title: t([ "Entwicklung", "Handwerk" ], [ "Development", "Craftsmanship" ]),
+      items: t([ "Bibliotheken, Frameworks,", "Werkzeuge, Hilfsprogramme" ], [ "Libraries, Frameworks,", "Tools, Utilities" ]) },
+    { x: 138, y: 374.5, right: false,
+      title: t([ "Schulung", "Beratung" ], [ "Training", "Consulting" ]),
+      items: t([ "Schulungen, Master-Classes,", "Workshops, Reviews, Audits" ], [ "Trainings, Master Classes,", "Workshops, Reviews, Audits" ]) },
+    { x: 367.5, y: 374.5, right: true,
+      title: t([ "Service", "Unterstützung" ], [ "Service", "Support" ]),
+      items: t([ "Wartung, Integration,", "Anpassung, Portierung" ], [ "Maintenance, Integration,", "Adaptation, Porting" ]) }
+]
+
+/*  the partners: a horizontal bar or a vertical one with its text running upwards  */
+const partners = [
+    { name:     t([ "Förderungen & Unterstützung", "Partner" ], [ "Grants & Support", "Partners" ]),
+      vertical: false, x: 119.5, y: 107.5, w: 472.5, h: 37 },
+    { name:     t([ "Informatik an den", "Universitäten" ], [ "Computer Science", "Universities" ]),
+      vertical: true,  x: 51,    y: 155.5, w: 53,    h: 166.5 },
+    { name:     t([ "Informationstechnik", "Fachpresse" ], [ "Information Technology", "Press" ]),
+      vertical: true,  x: 51,    y: 328.5, w: 53,    h: 130.5 },
+    { name:     [ "Open Source Software", "Community" ],
+      vertical: true,  x: 607.5, y: 155.5, w: 53,    h: 303.5 },
+    { name:     t([ "Praxis & Anwendung", "Partner" ], [ "Practice & Application", "Partner" ]),
+      vertical: false, x: 119.5, y: 470,   w: 472.5, h: 37 }
+]
+
+/*  the relationships to the partners. All line ends carrying an arrow head stop
+    short of the target by the length of that head (5.8 units).  */
+const outer = [
+    { x1: 356.5, y1: 144.5, x2: 356.5, y2: 170.2, both: false, dashed: false },
+    { x1: 109.8, y1: 225,   x2: 132.2, y2: 225,   both: true,  dashed: false },
+    { x1: 138,   y1: 311,   x2: 109.8, y2: 311,   both: false, dashed: false },
+    { x1: 138,   y1: 350.5, x2: 109.8, y2: 350.5, both: false, dashed: false },
+    { x1: 138,   y1: 385.5, x2: 109.8, y2: 385.5, both: false, dashed: true  },
+    { x1: 580.3, y1: 225,   x2: 601.7, y2: 225,   both: true,  dashed: false },
+    { x1: 580.3, y1: 311,   x2: 601.7, y2: 311,   both: true,  dashed: false },
+    { x1: 574.5, y1: 385.5, x2: 601.7, y2: 385.5, both: false, dashed: false },
+    { x1: 241.5, y1: 442.5, x2: 241.5, y2: 464.2, both: false, dashed: false },
+    { x1: 471,   y1: 442.5, x2: 471,   y2: 464.2, both: false, dashed: true  }
+]
+
+/*  the flow between the fields of work, with shorter arrow heads (3.8 units)  */
+const inner = [
+    { x1: 335.5, y1: 225,   x2: 373.7, y2: 225   },
+    { x1: 322,   y1: 254,   x2: 322,   y2: 304.2 },
+    { x1: 390.5, y1: 254,   x2: 390.5, y2: 304.2 },
+    { x1: 377.5, y1: 334,   x2: 339.3, y2: 334   },
+    { x1: 322,   y1: 361.5, x2: 322,   y2: 380.7 },
+    { x1: 390.5, y1: 361.5, x2: 390.5, y2: 380.7 },
+    { x1: 377.5, y1: 408.5, x2: 339.3, y2: 408.5 }
+]
+---
+<div class="overflow-x-auto" data-reveal>
+    <svg
+        viewBox="50 106.5 612 401.5"
+        role="img"
+        aria-label={t("Strukturbild der Akademie: ihre drei Bereiche mit ihren Arbeitsfeldern und die Beziehungen zu den Partnern",
+            "Structure diagram of the academy: its three areas with their fields of work and the relationships to the partners")}
+        class="structure block h-auto w-full min-w-[42rem]"
+    >
+        <defs>
+            <marker id="structure-head-outer" markerUnits="userSpaceOnUse" markerWidth="5.8" markerHeight="9.6" refX="0" refY="4.8" orient="auto-start-reverse">
+                <path d="M 0 0 L 5.8 4.8 L 0 9.6 Z" fill="var(--brown-3xd)"/>
+            </marker>
+            <marker id="structure-head-inner" markerUnits="userSpaceOnUse" markerWidth="3.8" markerHeight="3.8" refX="0" refY="1.9" orient="auto-start-reverse">
+                <path d="M 0 0 L 3.8 1.9 L 0 3.8 Z" fill="var(--brown-9xl)"/>
+            </marker>
+        </defs>
+
+        {/*  the boxes  */}
+        <rect x="119.5" y="155.5" width="472.5" height="303.5" fill="var(--brown-9xl)"/>
+        {partners.map((box) =>
+            <rect x={box.x} y={box.y} width={box.w} height={box.h} fill="var(--brown-9xl)"/>
+        )}
+        {areas.map((box) =>
+            <rect x={box.x} y={box.y} width={box.w} height={box.h} fill="var(--brown-3xl)"/>
+        )}
+        {fields.map((box) =>
+            <rect x={box.x} y={box.y} width="207" height="68" fill="var(--brown)"/>
+        )}
+
+        {/*  the arrows  */}
+        {outer.map((line) =>
+            <line
+                x1={line.x1} y1={line.y1} x2={line.x2} y2={line.y2}
+                stroke="var(--brown-3xd)"
+                stroke-width="3"
+                stroke-dasharray={line.dashed ? "3 3" : undefined}
+                marker-start={line.both ? "url(#structure-head-outer)" : undefined}
+                marker-end="url(#structure-head-outer)"
+            />
+        )}
+        {inner.map((line) =>
+            <line
+                x1={line.x1} y1={line.y1} x2={line.x2} y2={line.y2}
+                stroke="var(--brown-9xl)"
+                stroke-width="1"
+                marker-end="url(#structure-head-inner)"
+            />
+        )}
+
+        {/*  the texts  */}
+        {partners.map((box) =>
+            <text
+                transform={box.vertical ?
+                    `translate(${box.x + box.w / 2} ${box.y + box.h / 2}) rotate(-90)` :
+                    `translate(${box.x + box.w / 2} ${box.y + box.h / 2})`}
+                text-anchor="middle"
+                font-size="11"
+                fill="var(--brown-5xd)"
+            >
+                <tspan x="0" y="-3">{box.name[0]}</tspan>
+                <tspan x="0" y="10" font-weight="700">{box.name[1]}</tspan>
+            </text>
+        )}
+        {areas.map((box) =>
+            <text
+                x={box.right ? box.x + box.w - 14 : box.x + 14}
+                y={box.y + 18}
+                text-anchor={box.right ? "end" : "start"}
+                font-size="19"
+                font-weight="700"
+                letter-spacing="-0.03em"
+                fill="#FFFFFF"
+            >{box.name.toUpperCase()}</text>
+        )}
+        {fields.map((box) => {
+            const x = box.right ? box.x + 199 : box.x + 8
+            return (
+                <text text-anchor={box.right ? "end" : "start"} fill="#FFFFFF">
+                    <tspan x={x} y={box.y + 18} font-size="14" font-weight="700">{box.title[0]}<tspan dx="4" font-weight="400">&amp;</tspan></tspan>
+                    <tspan x={x} y={box.y + 33} font-size="14">{box.title[1]}</tspan>
+                    <tspan x={x} y={box.y + 49} font-size="9">{box.items[0]}</tspan>
+                    <tspan x={x} y={box.y + 60} font-size="9">{box.items[1]}</tspan>
+                </text>
+            )
+        })}
+    </svg>
+</div>
+
+<style>
+    .structure text { font-family: var(--font-display); }
+</style>
+
