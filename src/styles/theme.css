@@ -104,9 +104,10 @@
     --font-mono:    ui-monospace, monospace;
 }
 
-/*  width-constrained, centered page column shared by header, sections, and footer  */
+/*  width-constrained, centered page column shared by header, sections, and
+    footer: 55.5rem (999px) of content plus the padding on both sides  */
 @utility sea-container {
-    @apply mx-auto max-w-5xl px-6;
+    @apply mx-auto max-w-[58.5rem] px-6;
 }
 
 /*  justified, first-line-indented section body copy  */
