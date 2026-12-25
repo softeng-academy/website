@@ -180,10 +180,11 @@ const build = (lang: Lang): Nav => {
                            "Motivation, mission, history, people, and contact of the non-profit " +
                            "SEA Software Engineering Academy gGmbH.") },
         items: [
-            { path: p("/akademie/#motivation"), label: "Motivation"                                 },
-            { path: p("/akademie/#academy"),    label: t("Auftrag",             "Mission")          },
-            { path: p("/akademie/#history"),    label: t("Historie & Personen", "History & People") },
-            { path: p("/akademie/#contact"),    label: t("Kontakt",             "Contact")          }
+            { path: p("/akademie/#motivation"), label: "Motivation"                                      },
+            { path: p("/akademie/#academy"),    label: t("Auftrag",             "Mission")               },
+            { path: p("/akademie/#history"),    label: t("Historie & Personen", "History & People")      },
+            { path: p("/akademie/#partners"),   label: t("Förderer & Partner",  "Supporters & Partners") },
+            { path: p("/akademie/#contact"),    label: t("Kontakt",             "Contact")               }
         ]
     }
 
