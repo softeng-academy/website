@@ -151,15 +151,16 @@ const build = (lang: Lang): Nav => {
                          title:       t("Unsere Technologie", "Our Technology"),
                          description: t(
                              "Open-Source-Technologie für das Software Engineering, unterstützt von der " +
-                             "Software Engineering Academy: ASE, SpecBook, SketchBook, claudeX, HUDS, Gradia, " +
+                             "Software Engineering Academy: ASE, SpecBook, SketchBook, SML, claudeX, HUDS, Gradia, " +
                              "MQTT+ und Traits-TS.",
                              "Open Source technology for Software Engineering, supported by the " +
-                             "Software Engineering Academy: ASE, SpecBook, SketchBook, claudeX, HUDS, Gradia, " +
+                             "Software Engineering Academy: ASE, SpecBook, SketchBook, SML, claudeX, HUDS, Gradia, " +
                              "MQTT+, and Traits-TS.") },
           items: [
               { path: p("/technologie/#ase"),        label: "ASE"        },
               { path: p("/technologie/#specbook"),   label: "SpecBook"   },
               { path: p("/technologie/#sketchbook"), label: "SketchBook" },
+              { path: p("/technologie/#sml"),        label: "SML"        },
               { path: p("/technologie/#claudex"),    label: "claudeX"    },
               { path: p("/technologie/#huds"),       label: "HUDS"       },
               { path: p("/technologie/#gradia"),     label: "Gradia"     },

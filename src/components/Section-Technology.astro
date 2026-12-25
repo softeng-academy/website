@@ -12,6 +12,7 @@
 import Bot                     from "@lucide/astro/icons/bot"
 import BookOpen                from "@lucide/astro/icons/book-open"
 import PencilRuler             from "@lucide/astro/icons/pencil-ruler"
+import Box                     from "@lucide/astro/icons/box"
 import MonitorPlay             from "@lucide/astro/icons/monitor-play"
 import RadioTower              from "@lucide/astro/icons/radio-tower"
 import Blocks                  from "@lucide/astro/icons/blocks"
@@ -24,6 +25,7 @@ import { useLang }             from "../data/i18n.ts"
 import imgASE                  from "../assets/ase.png"
 import imgSpecBook             from "../assets/specbook.png"
 import imgSketchBook           from "../assets/sketchbook.png"
+import imgSML                  from "../assets/sml.png"
 import imgLecture              from "../assets/lecture.png"
 import imgMQTTPlus             from "../assets/mqtt-plus.png"
 import imgTraitsTS             from "../assets/traits-ts.png"
@@ -103,6 +105,28 @@ const tools: Tool[] = [
       alt:     t("Eine handgezeichnete Skizze zweier Klassen in SketchBook",
           "A hand-drawn sketch of two classes in SketchBook"),
       caption: t("Eine handgezeichnete Skizze in SketchBook", "A hand-drawn sketch in SketchBook") },
+    { id:      "sml",
+      logo:    { src: "/assets/sml-logo.png", alt: "SML", width: 1024, height: 1024, class: "w-20" },
+      icon:    Box,
+      eyebrow: "Simple Modeling Language",
+      title:   t("SML: alles ist eine Box", "SML: everything is a box"),
+      lead:    t(
+          "SML ist eine leichtgewichtige Alternative zur UML. Statt vieler verschiedener Modellarten gibt " +
+          "es nur ein Grundprinzip: Alles ist eine Box.",
+          "SML is a lightweight alternative to UML. Instead of many different model types, there is " +
+          "only one core principle: everything is a box."),
+      facts:   t(
+          [ "Ein Diagramm, zwei Wege: mit der Maus in der Oberfläche oder als Text in einer eigenen Sprache (DSL)",
+            "Export als SVG-Datei, die sich im Editor wieder öffnen und weiter bearbeiten läßt",
+            "Desktop-Anwendung für Windows, Linux und macOS" ],
+          [ "One diagram, two ways: with the mouse in the user interface or as text in a dedicated language (DSL)",
+            "Export as an SVG file, which can be opened again in the editor for further editing",
+            "Desktop application for Windows, Linux, and macOS" ]),
+      links:   [ { label: t("sml.rocks besuchen", "Visit sml.rocks"), href: "https://sml.rocks" } ],
+      image:   imgSML,
+      alt:     t("Der Editor von SML mit einem Diagramm aus zwei Entitäten und dem zugehörigen Text",
+          "The editor of SML with a diagram of two entities and the corresponding text"),
+      caption: t("Diagramm und Text im Editor von SML", "Diagram and text in the editor of SML") },
     { id:      "claudex",
       icon:    SquareTerminal,
       eyebrow: "Claude Code eXtended",
@@ -239,14 +263,14 @@ const libraries: Tool[] = [
         </Fragment>
         <Fragment slot="lead">
             <T lang="de">
-                Gute Methodik braucht gute Technologie. Die folgenden Werkzeuge sind <b>Open Source Software</b> von{" "}
-                <b>Dr. Ralf S. Engelschall</b> und werden von der{" "}
+                Gute Methodik braucht gute Technologie. Die folgenden Werkzeuge sind <b>Open Source Software</b>, überwiegend von{" "}
+                <b>Dr. Ralf S. Engelschall</b>, und werden von der{" "}
                 <b>Software Engineering Academy</b> unterstützt. Die Details stehen jeweils auf der eigenen Website
                 des Werkzeugs.
             </T>
             <T lang="en">
-                Good methodology needs good technology. The following tools are <b>Open Source Software</b> by{" "}
-                <b>Dr. Ralf S. Engelschall</b> and are supported by the{" "}
+                Good methodology needs good technology. The following tools are <b>Open Source Software</b>, mostly by{" "}
+                <b>Dr. Ralf S. Engelschall</b>, and are supported by the{" "}
                 <b>Software Engineering Academy</b>. The details are found on the tool’s own website
                 in each case.
             </T>
