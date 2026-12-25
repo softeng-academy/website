@@ -23,8 +23,8 @@ const { company } = site
 ---
 <BaseLayout title={page.title} description={page.description}>
     <Banner eyebrow={t("Rechtliches", "Legal")} title={page.title}>
-        {t("Diese Website kommt ohne Cookies, ohne Tracking und ohne Inhalte von fremden Servern aus.",
-            "This website gets by without cookies, without tracking, and without content from third-party servers.")}
+        {t("Diese Website kommt ohne Cookies, ohne Tracking und ohne eingebettete Inhalte Dritter aus.",
+            "This website gets by without cookies, without tracking, and without embedded third-party content.")}
     </Banner>
     <SectionLegal id="privacy">
         <h2>{t("Verantwortlicher", "Controller")}</h2>
@@ -41,6 +41,16 @@ const { company } = site
                 Website auszuliefern und sicher zu betreiben. Rechtsgrundlage ist Art.&nbsp;6 Abs.&nbsp;1
                 lit.&nbsp;f DSGVO.
             </p>
+            <p>
+                Diese Website wird bei GitHub Pages gehostet, einem Dienst der GitHub&nbsp;B.V., Prins
+                Bernhardplein&nbsp;200, Amsterdam, Niederlande, und der GitHub,&nbsp;Inc., 88&nbsp;Colin
+                P.&nbsp;Kelly Jr.&nbsp;St., San Francisco, CA&nbsp;94107, USA. GitHub protokolliert und speichert
+                dabei die IP-Adresse der Besucher zu Sicherheitszwecken. Die Daten können auch in den USA
+                verarbeitet werden. GitHub ist nach eigenen Angaben unter dem EU-U.S. Data Privacy Framework
+                zertifiziert und stützt Übermittlungen im Übrigen in der Regel auf die
+                Standardvertragsklauseln der Europäischen Kommission. Einzelheiten nennt die{" "}
+                <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a>.
+            </p>
         </T>
         <T lang="en">
             <p>
@@ -48,14 +58,24 @@ const { company } = site
                 IP address, time, requested address, and information about the browser. This is required to
                 deliver the website and to operate it securely. The legal basis is Art.&nbsp;6(1)(f) GDPR.
             </p>
+            <p>
+                This website is hosted on GitHub Pages, a service of GitHub&nbsp;B.V., Prins
+                Bernhardplein&nbsp;200, Amsterdam, Netherlands, and GitHub,&nbsp;Inc., 88&nbsp;Colin
+                P.&nbsp;Kelly Jr.&nbsp;St., San Francisco, CA&nbsp;94107, USA. GitHub logs and stores the IP
+                address of visitors for security purposes. The data may also be processed in the USA.
+                GitHub states that it is certified under the EU-U.S. Data Privacy Framework and otherwise
+                generally bases transfers on the standard contractual clauses of the European Commission.
+                For details, see the{" "}
+                <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>.
+            </p>
         </T>
 
         <h2>{t("Keine Cookies, kein Tracking", "No Cookies, No Tracking")}</h2>
         <T lang="de">
             <p>
-                Diese Website setzt keine Cookies, verwendet keine Analysewerkzeuge und lädt keine Inhalte von
-                fremden Servern. Auch die Schriften, Bilder und Skripte werden von unserem eigenen Webserver
-                geladen.
+                Diese Website setzt keine Cookies, verwendet keine Analysewerkzeuge und bettet keine Inhalte
+                Dritter ein. Auch die Schriften, Bilder und Skripte sind Teil dieser Website und werden
+                zusammen mit ihr über GitHub Pages ausgeliefert.
             </p>
             <p>
                 Wenn Sie über den Sprachumschalter eine Sprache wählen, speichert Ihr Browser diese Wahl unter
@@ -66,9 +86,9 @@ const { company } = site
         </T>
         <T lang="en">
             <p>
-                This website sets no cookies, uses no analytics tools, and loads no content from
-                third-party servers. The fonts, images, and scripts are loaded from our own web server,
-                too.
+                This website sets no cookies, uses no analytics tools, and embeds no
+                third-party content. The fonts, images, and scripts are part of this website, too, and
+                are delivered together with it via GitHub Pages.
             </p>
             <p>
                 When you choose a language via the language switch, your browser stores this choice under

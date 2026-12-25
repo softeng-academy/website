@@ -6,10 +6,9 @@
 */
 
 /*  "Vitruv" section: the six Vitruv Architecture Tenets, introduced by the
-    history of their name as a text/figure row and shown as one two-column row
-    per tenet, in the two groups of the approach and of the realization.  */
+    history of their name as a text row and shown as one two-column row per
+    tenet, in the two groups of the approach and of the realization.  */
 
-import { Image }                             from "astro:assets"
 import Landmark                              from "@lucide/astro/icons/landmark"
 import Brain                                 from "@lucide/astro/icons/brain"
 import Scale                                 from "@lucide/astro/icons/scale"
@@ -23,7 +22,6 @@ import Diagram                               from "./Widget-Diagram.astro"
 import T                                     from "./Widget-Lang.astro"
 import { useLang }                           from "../data/i18n.ts"
 import { vitruvApproach, vitruvRealization } from "../data/vitruv.ts"
-import imgVitruvian                          from "../assets/vitruvian.jpg"
 import imgVitruvTenets                       from "../assets/vitruv-tenets.png"
 
 const { lang, t } = useLang(Astro)
@@ -113,7 +111,6 @@ const quoteClose = t("“", "”")
                     venustas”, that is, stability, utility, and appearance.
                 </p>
             </T>
-            <Image slot="figure" src={imgVitruvian} alt={t("Der vitruvianische Mensch als bronzene Figur in Kreis und Quadrat", "The Vitruvian Man as a bronze figure in circle and square")} widths={[ 400, 697 ]} sizes="(min-width: 64rem) 22rem, 70vw" class="mx-auto h-auto w-2/3 max-w-sm"/>
         </SplitRow>
     </div>
 

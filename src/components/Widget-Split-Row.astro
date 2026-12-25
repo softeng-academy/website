@@ -9,7 +9,7 @@
     default slot, below an optional logo (the "logo" slot), an eyebrow and an
     icon-led headline) and its figure (the "figure" slot), whose columns swap
     on the odd rows (zig-zag). On narrow screens the columns stack and the
-    text always leads.  */
+    text always leads. Without a figure the text is a single, centered column.  */
 
 import type { AstroComponent } from "@lucide/astro"
 
@@ -27,8 +27,10 @@ const { id, index = 0, eyebrow, title, icon: Icon } = Astro.props
     inverted `data-reveal` naming of Scroll-Reveal ("left" starts
     off-screen to the right), swapped on the reversed rows  */
 const reversed = index % 2 === 1
+
+const hasFigure = Astro.slots.has("figure")
 ---
-<div id={id} class="sea-grid-split">
+<div id={id} class={hasFigure ? "sea-grid-split" : "mx-auto max-w-2xl"}>
     <div class:list={[ "relative isolate", reversed ? "lg:order-2" : "lg:order-1" ]} data-reveal={reversed ? "left" : "right"}>
         <slot name="logo"/>
         {eyebrow !== undefined && <p class="sea-eyebrow">{eyebrow}</p>}
@@ -42,9 +44,9 @@ const reversed = index % 2 === 1
             <slot/>
         </div>
     </div>
-    <div class={reversed ? "lg:order-1" : "lg:order-2"} data-reveal={reversed ? "right" : "left"}>
+    {hasFigure && <div class={reversed ? "lg:order-1" : "lg:order-2"} data-reveal={reversed ? "right" : "left"}>
         <slot name="figure"/>
-    </div>
+    </div>}
 </div>
 
 <style is:global>
