@@ -118,7 +118,7 @@ const quoteClose = t("“", "”")
     </div>
 
     <div class="mx-auto mt-12 max-w-3xl" data-reveal>
-        <Diagram image={imgVitruvTenets} label={t("Diagramm Vitruv Architecture Tenets mit den drei Grundsätzen zum Ansatz und den drei Grundsätzen zur Realisierung", "Diagram Vitruv Architecture Tenets with the three tenets on the approach and the three tenets on the realization")} compact>
+        <Diagram image={imgVitruvTenets} label={t("Diagramm Vitruv Architecture Tenets mit den drei Grundsätzen zum Ansatz und den drei Grundsätzen zur Realisierung", "Diagram Vitruv Architecture Tenets with the three tenets on the approach and the three tenets on the realization")} sizes="(min-width: 64rem) 54rem, 92vw" compact>
             {t("Diagramm „Vitruv Architecture Tenets“ von Dr. Ralf S. Engelschall", "Diagram “Vitruv Architecture Tenets” by Dr. Ralf S. Engelschall")}
         </Diagram>
     </div>
@@ -139,7 +139,7 @@ const quoteClose = t("“", "”")
                                 </h4>
                                 <figure class="mt-3">
                                     <blockquote class="sea-quote text-base text-accent" lang={tenet.lang}>{quoteOpen}{tenet.quote}{quoteClose}</blockquote>
-                                    <figcaption class="font-edge text-xs text-foreground-muted">&ndash; {tenet.author}</figcaption>
+                                    <figcaption class="font-edge text-xs text-foreground-muted">&mdash; {tenet.author}</figcaption>
                                 </figure>
                                 <p class="mt-3 sea-justify"><b>{tenet.statement}</b></p>
                                 <p class="mt-2 sea-justify">{tenet.rationale}</p>

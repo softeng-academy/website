@@ -9,6 +9,7 @@
     honest evaluation of the approach, the Balzert Prize it was awarded,
     and the material for digging deeper.  */
 
+import { Image }      from "astro:assets"
 import Check          from "@lucide/astro/icons/check"
 import TriangleAlert  from "@lucide/astro/icons/triangle-exclamation-point"
 import FileText       from "@lucide/astro/icons/file-text"
@@ -21,6 +22,7 @@ import T              from "./Widget-Lang.astro"
 import Diagram        from "./Widget-Diagram.astro"
 import { pros, cons } from "../data/didactics.ts"
 import imgLecture     from "../assets/lecture.png"
+import imgAward       from "../assets/award.png"
 import { useLang }    from "../data/i18n.ts"
 
 const { lang, t } = useLang(Astro)
@@ -59,11 +61,11 @@ const caption = t(
     "Lecture SEIP in the studio with an overlaid quiz, to the right of it the application HUDS Pad")
 ---
 <section id="studio" class="sea-section sea-band">
-    <SwingBand flip/>
+    <SwingBand/>
 
     <SectionHead>
-        <T lang="de">So sieht das im <span class="text-accent">Studio</span> aus</T>
-        <T lang="en">How This Looks in the <span class="text-accent">Studio</span></T>
+        <T lang="de">So <span class="text-accent">sieht das aus</span> und <span class="text-accent">fühlt sich an</span></T>
+        <T lang="en">How This <span class="text-accent">Looks and Feels</span></T>
         <Fragment slot="lead">
             <T lang="de">
                 Dozent, Inhalt und <b>Head-Up-Display (HUD)</b> verschmelzen zu einem einzigen Videobild. Über die
@@ -79,7 +81,7 @@ const caption = t(
     </SectionHead>
 
     <div class="mt-10" data-reveal>
-        <Diagram image={imgLecture} label={caption} compact>
+        <Diagram image={imgLecture} label={caption} sizes="(min-width: 64rem) 61rem, 92vw" compact>
             {caption}
         </Diagram>
     </div>
@@ -110,9 +112,9 @@ const caption = t(
         </div>
     </div>
 
-    <p class="sea-note mx-auto mt-10 max-w-2xl -rotate-1 text-center text-2xl sm:text-3xl" lang="en" data-reveal>
-        Yes, indeed, if today's lectures are not to be boring and are to really reach students
-        of Generation Y, they had better be produced like a TV show&hellip;
+    <p class="sea-note mx-auto mt-10 max-w-xl -rotate-1 text-balance text-center text-xl sm:text-2xl" lang="en" data-reveal>
+        Yes, indeed, if today’s lectures are not to be boring and are to really reach students
+        of <span class="whitespace-nowrap">Generation Y</span>, they had better be produced like a TV show&hellip;
     </p>
 </section>
 
@@ -141,7 +143,7 @@ const caption = t(
                 Inhalten der Informatik“. Das Preisgeld erhielt die gemeinnützige Software Engineering Academy.
             </T>
             <T lang="en">
-                On September 28, 2023, the <a href="https://gi.de/">Gesellschaft für Informatik (GI)</a>,
+                On September 28, 2023, the <a href="https://gi.de/"><span lang="de">Gesellschaft für Informatik (GI)</span></a>,
                 at its annual conference in Berlin, awarded <b>Dr. Ralf S. Engelschall</b> the{" "}
                 <a href="https://gi.de/balzert-preis/"><span lang="de">Helmut-und-Heide-Balzert-Preis für Digitale Didaktik 2023</span></a>{" "}
                 (Balzert Prize for Digital Didactics). The jury selected the Multimedia Didactics as an{" "}
@@ -152,19 +154,25 @@ const caption = t(
         </Fragment>
     </SectionHead>
 
-    {/*  the quote of the laudation stays in its original German  */}
-    <figure class="mx-auto mt-10 max-w-2xl sea-tile-base p-6 shadow-xl sm:p-8" data-reveal="scale">
-        <blockquote class="sea-quote text-2xl sm:text-3xl" lang="de">
-            „Damit setzen Sie, Herr Engelschall, ein nachahmenswertes Beispiel für moderne
-            Online-Live-Vorlesungen!“
-        </blockquote>
-        <figcaption class="mt-3 font-edge text-sm text-brown-9xl">
-            &ndash; Prof. Dr. Helmut Balzert, {t("Laudatio vom 28. September 2023", "laudation of September 28, 2023")}
-        </figcaption>
-    </figure>
+    {/*  the photo of the award ceremony beside the quote of the laudation,
+         which stays in its original German  */}
+    <div class="mx-auto mt-10 grid max-w-2xl gap-3 lg:max-w-none lg:grid-cols-2" data-reveal="scale">
+        <Image src={imgAward} alt={t("Zwei Männer mit der Urkunde bei der Preisverleihung auf dem INFORMATIK FESTIVAL 2023", "Two men with the certificate at the award ceremony of the INFORMATIK FESTIVAL 2023")} class="h-full w-full rounded-xl object-cover shadow-xl"/>
+        <figure class="flex flex-col justify-center sea-tile-base p-6 shadow-xl sm:p-8">
+            <blockquote class="sea-quote text-xl sm:text-2xl" lang="de">
+                „Damit setzen Sie, Herr Engelschall, ein nachahmenswertes Beispiel für moderne
+                Online-Live-Vorlesungen!“
+            </blockquote>
+            <figcaption class="mt-3 font-edge text-sm text-brown-10xl">
+                &mdash; Prof. Dr. Helmut Balzert, {t("Laudatio vom 28. September 2023", "laudation of September 28, 2023")}
+            </figcaption>
+        </figure>
+    </div>
 </section>
 
-<section id="material" class="sea-section">
+<section id="material" class="sea-section sea-band">
+    <SwingBand flip/>
+
     <SectionHead>
         <T lang="de">Material zum <span class="text-accent">Vertiefen</span></T>
         <T lang="en">Material for <span class="text-accent">Digging Deeper</span></T>
@@ -188,12 +196,12 @@ const caption = t(
                 recognized as a component and not as an HTML element  */
             const Icon = entry.icon
             return (
-                <div class="flex flex-col sea-card">
+                <div class="sea-card sea-card-aligned">
                     <h3 class="sea-card-head flex items-center gap-2">
                         <Icon class="h-5 w-5 shrink-0" stroke-width={1}/>
                         {entry.title}
                     </h3>
-                    <div class="flex flex-1 flex-col gap-3 p-4 text-sm">
+                    <div class="flex flex-col gap-3 p-4 text-sm">
                         <p>{entry.body}</p>
                         <p class="mt-auto flex flex-col gap-1 font-display font-semibold">
                             {entry.links.map((link) => <a href={link.href}>{link.label}</a>)}

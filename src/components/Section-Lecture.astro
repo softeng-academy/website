@@ -15,6 +15,7 @@ import MonitorPlay    from "@lucide/astro/icons/monitor-play"
 import FileText       from "@lucide/astro/icons/file-text"
 import Users          from "@lucide/astro/icons/users"
 import Radio          from "@lucide/astro/icons/radio"
+import SwingBand      from "./Widget-Swing-Band.astro"
 import SectionHead    from "./Widget-Section-Head.astro"
 import SplitRow       from "./Widget-Split-Row.astro"
 import T              from "./Widget-Lang.astro"
@@ -63,14 +64,13 @@ const facts = [
         </Fragment>
         <Fragment slot="lead">
             <T lang="de">
-                Die Vorlesung <b>Software Engineering in der industriellen Praxis (SEIP, IN2235)</b> an der{" "}
+                Die Vorlesung <b><span lang="en">Software Engineering in Industrial Practice</span> (SEIP, IN2235)</b> an der{" "}
                 <a href="https://www.tum.de/">Technischen Universität München (TUM)</a> vermittelt die wesentlichen
                 Konzepte des Software Engineering aus Sicht der Industrie, mit <b>Software Architecture</b> im
                 Mittelpunkt. Termine, Unterlagen und Zugang stehen auf <a href="https://seip.direct">seip.direct</a>.
             </T>
             <T lang="en">
-                The lecture <b><span lang="de">Software Engineering in der industriellen Praxis</span> (SEIP, IN2235)</b>{" "}
-                (Software Engineering in Industrial Practice) at the{" "}
+                The lecture <b>Software Engineering in Industrial Practice (SEIP, IN2235)</b> at the{" "}
                 <a href="https://www.tum.de/">Technical University of Munich (TUM)</a> conveys the essential
                 concepts of Software Engineering from the perspective of the industry, with <b>Software Architecture</b> at
                 its center. Dates, materials, and access are available on <a href="https://seip.direct">seip.direct</a>.
@@ -84,7 +84,7 @@ const facts = [
                 recognized as a component and not as an HTML element  */
             const Icon = fact.icon
             return (
-                <div class="sea-card">
+                <div class="sea-card sea-card-aligned">
                     <h3 class="sea-card-head flex items-center gap-2">
                         <Icon class="h-5 w-5 shrink-0" stroke-width={1}/>
                         {fact.title}
@@ -96,7 +96,9 @@ const facts = [
     </div>
 </section>
 
-<section id="participation" class="sea-section">
+<section id="participation" class="sea-section sea-band">
+    <SwingBand flip/>
+
     <SectionHead>
         <T lang="de">So nehmen Studierende <span class="text-accent">teil</span></T>
         <T lang="en">How Students <span class="text-accent">Participate</span></T>

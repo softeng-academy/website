@@ -39,7 +39,7 @@ const { t }                    = useLang(Astro)
     >
         ✕
     </button>
-    <slot />
+    <slot/>
 </div>
 
 {/*  close behavior plus a page scroll-lock while the overlay is visible. Callers
@@ -86,7 +86,7 @@ const { t }                    = useLang(Astro)
                 modal.querySelector("[data-modal-close]").focus()
         })
 
-        /*  mirror the body scroll-lock to the overlay's visibility, regardless
+        /*  mirror the page scroll-lock to the overlay's visibility, regardless
             of whether it was opened/closed via the shell or directly by a caller.  */
         let opener = null
         new MutationObserver(function () {

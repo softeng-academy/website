@@ -43,7 +43,7 @@ const facts = [
             {facts.map(([ term, value ]) => (
                 <>
                     <dt>{term}</dt>
-                    <dd>{value}</dd>
+                    <dd>{value === company.email ? <a href={`mailto:${value}`}>{value}</a> : value}</dd>
                 </>
             ))}
         </dl>

@@ -25,6 +25,11 @@ const navLegal    = nav[lang].legal
 <footer id="page-footer" class="relative mt-[clamp(4rem,9vw,8rem)] bg-brown-3xd text-brown-3xd">
     <Swing edge="top" class="absolute inset-x-0 bottom-full -mb-px h-[clamp(1.5rem,5vw,4.5rem)] w-full"/>
     <div class="sea-container flex flex-wrap items-start gap-x-8 gap-y-6 pb-8 pt-10 text-sm text-white">
+        {/*  the negative margins of the logo and the QR code compensate their
+             built-in margins, so both visually start at the top of the company
+             facts, and the logo at the left edge of the page column.  */}
+        <img src="/assets/sea-logo-white.svg" alt="Software Engineering Academy" class="-ml-4 -mt-2.5 h-24 w-auto"/>
+
         {/*  QR-code trigger: opens the `#qr-modal` popup showing the QR code for
              the site URL. Opening is wired in Modal-QR.astro (which owns the
              popup and its closing).  */}
@@ -33,22 +38,18 @@ const navLegal    = nav[lang].legal
             type="button"
             aria-label={t("QR-Code für diese Website anzeigen", "Show the QR code of this website")}
             aria-controls="qr-modal"
-            class="inline-flex shrink-0 cursor-pointer items-center text-brown-6xl transition-colors hover:text-white"
+            class="-mt-2 inline-flex shrink-0 cursor-pointer items-center text-brown-6xl transition-colors hover:text-white"
         >
             <QRCode class="h-24 w-24"/>
         </button>
 
-        <address class="not-italic">
-            <img src="/assets/sea-logo-white.svg" alt="Software Engineering Academy" class="mb-3 h-12 w-auto"/>
-            <strong>{company.name}</strong><br/>
-            {company.street}, {company.city}, {company.country[lang]}
-        </address>
-
         <dl class="grid grid-cols-[auto_1fr] gap-x-4 gap-y-0.5">
+            <dt class="text-brown-6xl">{t("Gesellschaft", "Company")}:</dt>
+            <dd><strong>{company.name}</strong></dd>
+            <dt class="text-brown-6xl">{t("Anschrift", "Address")}:</dt>
+            <dd>{company.street}, {company.city}, {company.country[lang]}</dd>
             <dt class="text-brown-6xl">{t("E-Mail", "Email")}:</dt>
             <dd><a href={`mailto:${company.email}`}>{company.email}</a></dd>
-            <dt class="text-brown-6xl">{t("Telefon", "Phone")}:</dt>
-            <dd><a href={`tel:${company.phone.replace(/\s+/g, "")}`}>{company.phone}</a></dd>
             <dt class="text-brown-6xl">{t("Geschäftsführer", "Managing Director")}:</dt>
             <dd>{company.director}</dd>
             <dt class="text-brown-6xl">Register:</dt>
@@ -56,7 +57,7 @@ const navLegal    = nav[lang].legal
         </dl>
 
         <div class="ml-auto text-right">
-            <p class="font-note text-3xl leading-none text-brown-9xl" aria-hidden="true">
+            <p class="font-note text-2xl leading-none text-brown-9xl" aria-hidden="true">
                 {t("Danke für Ihr Interesse!", "Thanks for your interest!")}
             </p>
             <nav aria-label={t("Rechtliches", "Legal")} class="mt-4 flex justify-end gap-x-5 font-display font-semibold">

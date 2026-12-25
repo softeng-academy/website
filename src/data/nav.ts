@@ -58,7 +58,7 @@ export const isNavGroup = (entry: NavEntry): entry is NavGroup =>
 export const isNavPage = (entry: NavItem | NavSection): entry is NavItem =>
     "title" in entry
 
-/*  build the navigation of a language, out of the German route paths  */
+/*  build the navigation of a language, out of the page keys  */
 const build = (lang: Lang): Nav => {
     const t = (de: string, en: string) => lang === "de" ? de : en
     const p = (path: string) => localPath(lang, path)
@@ -114,10 +114,10 @@ const build = (lang: Lang): Nav => {
                          label:       t("Vorlesung", "Lecture"),
                          title:       t("Vorlesung SEIP", "Lecture SEIP"),
                          description: t(
-                             "Software Engineering in der industriellen Praxis (SEIP, IN2235) an der " +
+                             "Software Engineering in Industrial Practice (SEIP, IN2235) an der " +
                              "Technischen Universität München: Aufbau, Teilnahme, Stimmen und Bewertungen " +
                              "der Studierenden.",
-                             "Software Engineering in der industriellen Praxis (SEIP, IN2235) at the " +
+                             "Software Engineering in Industrial Practice (SEIP, IN2235) at the " +
                              "Technical University of Munich: structure, participation, voices, and " +
                              "ratings of the students.") },
           items: [
@@ -134,7 +134,7 @@ const build = (lang: Lang): Nav => {
                              "Die methodischen Fundamente der Software Engineering Academy: TRUE Manifesto, " +
                              "Engineering Fundamentals (EF), Architecture Fundamentals (AF), " +
                              "Standard Versioning, Multimediale Didaktik und HUICA.",
-                             "The methodical foundations of the Software Engineering Academy: TRUE Manifesto, " +
+                             "The methodological foundations of the Software Engineering Academy: TRUE Manifesto, " +
                              "Engineering Fundamentals (EF), Architecture Fundamentals (AF), " +
                              "Standard Versioning, Multimedia Didactics, and HUICA.") },
           items: [
@@ -205,10 +205,8 @@ const build = (lang: Lang): Nav => {
         list and the bare link entries of the pull-down menus left out  */
     const pages: NavItem[] = [
         ...[ home, ...items, academy ]
-            .flatMap((entry) => !isNavGroup(entry) ? [ entry ] : [
-                ...(entry.page !== undefined && isNavPage(entry.page) ? [ entry.page ] : []),
-                ...entry.items.filter(isNavPage)
-            ]),
+            .flatMap((entry) => isNavGroup(entry) ? [ entry.page, ...entry.items ] : [ entry ])
+            .filter((entry) => entry !== undefined && isNavPage(entry)),
         ...legal
     ]
 
@@ -218,7 +216,7 @@ const build = (lang: Lang): Nav => {
 /*  the navigation of each language  */
 export const nav: L10n<Nav> = { de: build("de"), en: build("en") }
 
-/*  look up a navigation entry of a language by its German route path  */
+/*  look up a navigation entry of a language by its page key  */
 export const navItem = (lang: Lang, path: string): NavItem => {
     const route = localPath(lang, path)
     const item  = nav[lang].pages.find((entry) => entry.path === route)

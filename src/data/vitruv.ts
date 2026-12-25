@@ -9,7 +9,7 @@
     name, too: each language shows its own name and, as a gloss, the name
     in the other language.  */
 
-import type { L10n } from "./i18n.ts"
+import type { Lang, L10n } from "./i18n.ts"
 
 /*  a single aspect of a Vitruv tenet, in one language  */
 export interface VitruvAspect {
@@ -25,7 +25,7 @@ export interface VitruvTenet {
     foreign:    string          /*  its name in the other language        */
     quote:      string          /*  the quote introducing the tenet       */
     author:     string          /*  the author of the quote               */
-    lang:       "de" | "en"     /*  the language of the quote             */
+    lang:       Lang            /*  the language of the quote             */
     statement:  string          /*  the tenet itself                      */
     rationale:  string          /*  why the tenet matters                 */
     aspects:    VitruvAspect[]  /*  the three aspects of the tenet        */
@@ -187,7 +187,7 @@ const vitruvApproachEN: VitruvTenet[] = [
       statement: "As an architect, one should keep adequacy in the back of one’s mind, in order to likewise act " +
                  "efficiently and effectively.",
       rationale: "Adequacy is one of the most difficult virtues of all for software architects. For the IT world " +
-                 "offers so many useful partial solutions that many an architect feels like being in “Charlie and " +
+                 "offers so many useful partial solutions that many an architect feels as if he were in “Charlie and " +
                  "the Chocolate Factory”, senses an “experience of omnipotence”, and thus always runs the risk of " +
                  "very quickly overdoing it completely in finding the solution.",
       aspects: [
@@ -243,7 +243,7 @@ const vitruvApproachEN: VitruvTenet[] = [
             text:    "This third view concerns the implementation, or rather its coding. It is usually the " +
                      "result of the disciplines Software Development and Software Refactoring. Following the " +
                      "modified saying “In Code Veritas”, the truth always lies here in the end. That is why Vitruv " +
-                     "deliberately knows a dedicated Program View, although most textbooks on architecture do not. " +
+                     "deliberately has a dedicated Program View, although most textbooks on architecture do not. " +
                      "But programming is nothing other than architecture, merely expressed through many more " +
                      "details (code) and on a lower level of abstraction." }
       ] }

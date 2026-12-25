@@ -77,10 +77,10 @@ export const thesisParts: L10n<ThesisPart[]> = {
 /*  the derivation of the central education thesis  */
 export const thesisSteps: L10n<{ whole: string, parts: string }[]> = {
     de: [
-        { whole: "Vorlesung",   parts: "60 % Emotionen + 40 % Wissen"       },
-        { whole: "Emotionen",   parts: "60 % Eindruck + 40 % Einbindung"    },
-        { whole: "Eindruck",    parts: "80 % Performance + 20 % Details"    },
-        { whole: "Einbindung",  parts: "80 % Interaktion + 20 % Abstimmung" }
+        { whole: "Vorlesung",   parts: "60\u00A0% Emotionen + 40\u00A0% Wissen"       },
+        { whole: "Emotionen",   parts: "60\u00A0% Eindruck + 40\u00A0% Einbindung"    },
+        { whole: "Eindruck",    parts: "80\u00A0% Performance + 20\u00A0% Details"    },
+        { whole: "Einbindung",  parts: "80\u00A0% Interaktion + 20\u00A0% Abstimmung" }
     ],
     en: [
         { whole: "Lecture",     parts: "60% Emotions + 40% Knowledge"       },

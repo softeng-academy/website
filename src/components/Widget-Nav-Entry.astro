@@ -5,26 +5,26 @@
 **  Licensed under Apache 2.0 <https://spdx.org/licenses/Apache-2.0>
 */
 
-/*  one entry of the site header navigation: a group entry renders as a label opening the pull-down panel below it, which
-    lists the member entries; the label is a link when the group is a page of
-    its own and a bare toggle button otherwise -- the latter leads to no page
-    itself and hence deliberately carries no `nav-spy` hover. A plain entry
-    renders as the direct link to its page.  */
+/*  one entry of the site header navigation: a group entry renders as a label
+    opening the pull-down panel below it, which lists the member entries; the
+    label is a link when the group is a page of its own and a bare toggle
+    button otherwise -- the latter leads to no page itself and hence
+    deliberately carries no `nav-spy` hover. A plain entry renders as the
+    direct link to its page.  */
 
 import { isNavGroup, type NavEntry } from "../data/nav.ts"
 
 interface Props {
-    entry:        NavEntry           /*  the navigation entry to render                    */
-    current:      string             /*  route path of the currently rendered page         */
-    align?:       "left" | "right"   /*  edge the pull-down panel is anchored to           */
-    labelHidden?: boolean            /*  render the slot alone, the label as the aria one  */
+    entry:        NavEntry  /*  the navigation entry to render                    */
+    current:      string    /*  route path of the currently rendered page         */
+    labelHidden?: boolean   /*  render the slot alone, the label as the aria one  */
 }
 
-const { entry, current, align, labelHidden = false } = Astro.props
+const { entry, current, labelHidden = false } = Astro.props
 
 /*  an entry whose label is replaced by its slot content (an icon) still has
     to name itself to assistive technology  */
-const ariaLabel = labelHidden ?entry.label : undefined
+const ariaLabel = labelHidden ? entry.label : undefined
 
 /*  the DOM id of the pull-down panel of a navigation group  */
 const groupId = (label: string) =>
@@ -37,11 +37,11 @@ const groupId = (label: string) =>
 const isActive = (path: string) =>
     !path.includes("#") && current === path
 
-/*  the panel of a right-hand entry hangs off the right edge instead, so it
-    stays inside the viewport. Below the `xl` breakpoint the nav entries sit
-    closer together, so the panel bleeds less beyond its label.  */
-const anchor = align === "right" ? "lg:-right-1 xl:-right-3" : "lg:-left-1 xl:-left-3"
-const corner = align === "right" ? "lg:rounded-tr-none" : "lg:rounded-tl-none"
+/*  the panel hangs off the left edge of its label. Below the `xl` breakpoint
+    the nav entries sit closer together, so the panel bleeds less beyond its
+    label.  */
+const anchor = "lg:-left-1 xl:-left-3"
+const corner = "lg:rounded-tl-none"
 
 /*  the panel is always 0.75rem wider than the label box (the label plus its
     bleed on both sides), so its free rounded corner clears the label box  */
@@ -93,10 +93,12 @@ const width = "lg:min-w-[calc(100%+1.25rem)] xl:min-w-[calc(100%+2.25rem)]"
     <a
         href={entry.path}
         data-nav-path={entry.path}
+        aria-label={ariaLabel}
         aria-current={isActive(entry.path) ? "page" : undefined}
         class:list={[ "nav-spy transition-colors", { "is-active": isActive(entry.path) } ]}
     >
-        {entry.label}
+        <slot/>
+        {!labelHidden && entry.label}
     </a>
 }
 

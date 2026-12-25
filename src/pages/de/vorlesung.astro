@@ -8,6 +8,7 @@
 /*  the "Vorlesung" page: the TUM course SEIP at a glance, the ways of
     participating, the voices of the students, and their overall ratings.  */
 
+import { Image }         from "astro:assets"
 import BaseLayout        from "../../layouts/BaseLayout.astro"
 import Banner            from "../../components/Section-Banner.astro"
 import SectionLecture    from "../../components/Section-Lecture.astro"
@@ -19,25 +20,26 @@ import { navItem }       from "../../data/nav.ts"
 import { voicesLecture } from "../../data/voices.ts"
 import { useLang }       from "../../data/i18n.ts"
 import imgLecture        from "../../assets/lecture.png"
+import imgThumbsUp       from "../../assets/thumbs-up-2.png"
 
 const { lang, t } = useLang(Astro)
 const page        = navItem(lang, "/vorlesung/")
 ---
 <BaseLayout title={page.title} description={page.description}>
-    <Banner eyebrow={t("Vorlesung SEIP", "Lecture SEIP")} title="Software Engineering in der industriellen Praxis" titleLang="de">
+    <Banner eyebrow={t("Vorlesung SEIP", "Lecture SEIP")} title="Software Engineering in Industrial Practice" titleLang="en">
         <T lang="de">
             Die Vorlesung SEIP (IN2235) an der Technischen Universität München vermittelt die wesentlichen Konzepte
             des Software Engineering und seiner „Königsdisziplin“ Software Architecture aus Sicht der Industrie.
         </T>
         <T lang="en">
-            The lecture SEIP (IN2235, Software Engineering in Industrial Practice) at the Technical University of
-            Munich (TUM) conveys the essential concepts of Software Engineering and its “supreme discipline”
-            Software Architecture from the perspective of the industry.
+            The lecture SEIP (IN2235) at the Technical University of Munich (TUM) conveys the essential concepts
+            of Software Engineering and its “supreme discipline” Software Architecture from the perspective of
+            the industry.
         </T>
-        <Diagram slot="aside" image={imgLecture} label={t("Vorlesung SEIP im Studio mit eingeblendetem Quiz", "Lecture SEIP in the studio with an overlaid quiz")} compact class="w-full"/>
+        <Diagram slot="aside" image={imgLecture} label={t("Vorlesung SEIP im Studio mit eingeblendetem Quiz", "Lecture SEIP in the studio with an overlaid quiz")} frameless class="w-full"/>
     </Banner>
     <SectionLecture/>
-    <SectionVoices voices={voicesLecture} flip>
+    <SectionVoices voices={voicesLecture} band={false}>
         <T lang="de">Weitere Stimmen der <span class="text-accent">Studierenden</span></T>
         <T lang="en">More Voices of the <span class="text-accent">Students</span></T>
         <Fragment slot="lead">
@@ -50,6 +52,7 @@ const page        = navItem(lang, "/vorlesung/")
                 lecture: the format, the media, and the style of the presentation.
             </T>
         </Fragment>
+        <Image slot="picture" src={imgThumbsUp} alt={t("Eine lächelnde Frau mit zwei erhobenen Daumen", "A smiling woman giving two thumbs up")} widths={[ 232, 464, 696 ]} sizes="(min-width: 48rem) 232px, 180px" class="block h-auto w-full"/>
     </SectionVoices>
     <SectionRatings/>
 </BaseLayout>

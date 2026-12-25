@@ -13,7 +13,6 @@
 
 import { Image }      from "astro:assets"
 import Mail           from "@lucide/astro/icons/mail"
-import Phone          from "@lucide/astro/icons/phone"
 import MapPin         from "@lucide/astro/icons/map-pin"
 import SwingBand      from "./Widget-Swing-Band.astro"
 import SectionHead    from "./Widget-Section-Head.astro"
@@ -110,7 +109,7 @@ const groups = [
 
     <div class="mt-10 grid gap-3 sm:grid-cols-2">
         {motives.map((motive) =>
-            <div class="sea-card" data-reveal>
+            <div class="sea-card sea-card-aligned" data-reveal>
                 <h3 class="sea-card-head">{motive.title}</h3>
                 <p class="p-4 sm:p-5">{motive.body}</p>
             </div>
@@ -195,11 +194,12 @@ const groups = [
 
     {/*  one column per person. The columns reveal from the outer edges,
          converging toward center ("right"/"left" are inverted per Scroll-Reveal
-         naming). Both portraits are shown in the size of the smaller one.  */}
+         naming). Both portraits are shown in the size of the smaller one, and the
+         cut-out one gets the grey studio background of the other one.  */}
     <div class="mt-12 grid gap-12 lg:grid-cols-2">
         <div class="min-w-0" data-reveal="right">
             <div class="flex items-center gap-5">
-                <Image src={imgEngelschall} alt="Dr. Ralf S. Engelschall" width={140} height={180} densities={[ 1, 2, 3 ]} class="h-[180px] w-[140px] shrink-0 rounded-xl bg-brown-9xl object-cover object-top ring-1 ring-border"/>
+                <Image src={imgEngelschall} alt="Dr. Ralf S. Engelschall" width={140} height={180} densities={[ 1, 2, 3 ]} class="h-[180px] w-[140px] shrink-0 rounded-xl bg-linear-to-r from-grey-6xl to-grey-9xl object-cover object-top ring-1 ring-brown-3xd"/>
                 <div class="min-w-0">
                     <p class="sea-eyebrow">{t("Geschäftsführer, Mitgründer und Gesellschafter", "Managing Director, Co-Founder, and Shareholder")}</p>
                     <h3 class="mt-2 text-2xl font-bold text-accent">Dr. Ralf S. Engelschall</h3>
@@ -260,7 +260,7 @@ const groups = [
         </div>
         <div class="min-w-0" data-reveal="left">
             <div class="flex items-center gap-5">
-                <Image src={imgDenert} alt="Dr. Ernst Denert" width={140} height={180} class="h-[180px] w-[140px] shrink-0 rounded-xl bg-brown-9xl object-cover object-top ring-1 ring-border"/>
+                <Image src={imgDenert} alt="Dr. Ernst Denert" width={140} height={180} class="h-[180px] w-[140px] shrink-0 rounded-xl bg-brown-9xl object-cover object-top ring-1 ring-brown-3xd"/>
                 <div class="min-w-0">
                     <p class="sea-eyebrow">{t("Mitgründer und Gesellschafter", "Co-Founder and Shareholder")}</p>
                     <h3 class="mt-2 text-2xl font-bold text-accent">Dr. Ernst Denert</h3>
@@ -349,22 +349,19 @@ const groups = [
         </Fragment>
     </SectionHead>
 
-    <div class="mt-10 grid gap-3 lg:grid-cols-2">
+    <div class="mt-10 grid gap-3 lg:grid-cols-[4fr_5fr]">
         <div class="sea-tile-dark flex flex-col gap-4 p-5 shadow-xl sm:p-6" data-reveal="right">
             <a href={`mailto:${company.email}`} class="contact-link flex items-center gap-3 font-display text-xl font-semibold sm:text-2xl">
                 <Mail class="h-7 w-7 shrink-0" stroke-width={1}/>
                 {company.email}
-            </a>
-            <a href={`tel:${company.phone.replace(/\s+/g, "")}`} class="contact-link flex items-center gap-3 font-display text-xl font-semibold sm:text-2xl">
-                <Phone class="h-7 w-7 shrink-0" stroke-width={1}/>
-                {company.phone}
             </a>
             <address class="flex items-start gap-3 not-italic">
                 <MapPin class="mt-0.5 h-7 w-7 shrink-0" stroke-width={1}/>
                 <span>
                     {company.name}<br/>
                     {company.street}<br/>
-                    {company.city}, {company.country[lang]}
+                    {company.city}<br/>
+                    {company.country[lang]}
                 </span>
             </address>
         </div>
@@ -382,7 +379,7 @@ const groups = [
     </div>
 </section>
 
-<style is:global>
+<style>
     /*  on the dark brown tile the contact links are white  */
     a.contact-link {
         color: #FFFFFF;

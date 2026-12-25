@@ -36,23 +36,26 @@ const { t, href } = useLang(Astro)
             the practical experiences of industrial Software Engineering and Software Architecture.
         </T>
     </p>
-    <p class="link-plain mt-8 grid w-fit gap-1.5 min-[28rem]:grid-cols-2">
+    <p class="link-plain mt-8 grid w-fit gap-3 min-[28rem]:grid-flow-col min-[28rem]:grid-cols-2 min-[28rem]:grid-rows-3">
         <a href={href("/lehre/")} class="sea-btn sea-btn-light justify-center">{t("Unsere Lehre", "Our Teaching")}</a>
         <a href={href("/didaktik/")} class="sea-btn sea-btn-light justify-center">{t("Unsere Didaktik", "Our Didactics")}</a>
-        <a href={href("/vorlesung/")} class="sea-btn justify-center">{t("Unsere Vorlesung", "Our Lecture")}</a>
+        <a href={href("/vorlesung/")} class="sea-btn sea-btn-light justify-center">{t("Unsere Vorlesung", "Our Lecture")}</a>
         <a href={href("/methodik/")} class="sea-btn justify-center">{t("Unsere Methodik", "Our Methodology")}</a>
-        <a href={href("/technologie/")} class="sea-btn justify-center min-[28rem]:col-span-2">{t("Unsere Technologie", "Our Technology")}</a>
+        <a href={href("/technologie/")} class="sea-btn justify-center">{t("Unsere Technologie", "Our Technology")}</a>
+        <a href={href("/akademie/")} class="sea-btn justify-center">{t("Unsere Akademie", "Our Academy")}</a>
     </p>
 
     <Fragment slot="aside">
         <div class="w-full max-w-sm">
             <Image src={imgPeople} alt={t("Eine jubelnde Gruppe von Menschen", "A cheering group of people")} loading="eager" widths={[ 400, 800, 1200 ]} sizes="(min-width: 64rem) 20rem, 64vw" class="mx-auto h-auto w-[85%]"/>
-            <p class="sea-note mt-5 -rotate-2 pb-2 text-center text-xl sm:text-2xl" lang="en">
-                Tell me and I forget.<br/>
-                Teach me and I remember.<br/>
-                Involve me and I learn.
-                <span class="mt-1 block font-edge text-sm text-brown-10xl">&mdash; Benjamin Franklin</span>
-            </p>
+            <figure class="mt-5 -rotate-2 pb-2 text-center" lang="en">
+                <blockquote class="sea-note text-xl sm:text-2xl">
+                    Tell me and I forget.<br/>
+                    Teach me and I remember.<br/>
+                    Involve me and I learn.
+                </blockquote>
+                <figcaption class="mt-1 font-edge text-sm text-brown-10xl">&mdash; Benjamin Franklin</figcaption>
+            </figure>
         </div>
     </Fragment>
 </Cover>

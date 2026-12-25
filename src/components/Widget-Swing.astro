@@ -21,7 +21,7 @@ const { edge, class: className = "" } = Astro.props
 
 /*  the strip as drawn is solid at its bottom (hence extends a box at its top
     edge) and is rotated for the opposite edge  */
-const path ="M841.2,233.8C737.3,261,664.1,262,629.8,262c-206.6,0.5-210.2-56.6-403.8-57.2c-27.2-0.1-119,0.3-226.4,28.9V263.5H841.2z"
+const path = "M841.2,233.8C737.3,261,664.1,262,629.8,262c-206.6,0.5-210.2-56.6-403.8-57.2c-27.2-0.1-119,0.3-226.4,28.9V263.5H841.2z"
 ---
 <svg
     class:list={[ "pointer-events-none block", { "rotate-180": edge === "bottom" }, className ]}

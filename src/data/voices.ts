@@ -6,7 +6,7 @@
 
 /*  excerpts from the official TUM evaluations of the lecture SEIP, taken
     verbatim (including their spelling), and from the feedback on the
-    trainings at msg.
+    trainings at msg, plus the overall ratings of the TUM evaluations.
     Omissions are marked with "[…]". Only real quotes belong here.  */
 
 /*  a single voice: one quote together with its source  */
@@ -72,8 +72,8 @@ export const voicesLecture: Voice[] = [
     die Veranstaltung..." (1 = sehr gut, 6 = ungenügend), and share of "ja" for
     "Die Veranstaltung kann ich weiterempfehlen"  */
 export interface Rating {
-    term:      string
-    grade:     number  /*  mean of the overall grades             */
+    term:      string  /*  the semester of the evaluation         */
+    grade:    number  /*  mean of the overall grades             */
     recommend: number  /*  share of recommendations in percent    */
     forms:     number  /*  number of the returned questionnaires  */
 }

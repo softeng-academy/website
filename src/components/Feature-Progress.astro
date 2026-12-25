@@ -20,7 +20,7 @@
         let ticking  = false
 
         /*  apply the current scroll progress to all present elements  */
-        function update() {
+        const update = function () {
             ticking = false
             const doc = document.documentElement
             const max = doc.scrollHeight - doc.clientHeight
@@ -36,7 +36,7 @@
         }
 
         /*  throttle the updates to at most one per animation frame  */
-        function onScroll() {
+        const onScroll = function () {
             if (!ticking) {
                 ticking = true
                 requestAnimationFrame(update)

@@ -367,7 +367,7 @@ const tenetsArchitectureEN: Tenet[] = [
                  "Pollio stated concisely what always matters in order to meet the usual expectations: " +
                  "“firmitas, utilitas et venustas”, that is, stability, utility, and appearance.",
       rationale: "Software Architecture is an architecture discipline which relates to virtual solutions, but which " +
-                 "nevertheless has to meet the same expectations of people as building architecture does." +
+                 "nevertheless has to meet the same expectations of people as building architecture does. " +
                  "Software Architecture therefore has to take the same triad into account.",
       example:   "An application has to be stable, in the sense of “not crashing”, “handling a high request load”, " +
                  "and “being able to process massive amounts of data”. It naturally has to fulfill the functional " +

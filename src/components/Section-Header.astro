@@ -63,7 +63,8 @@ const current = Astro.url.pathname.replace(/\/*$/, "/")
             aria-expanded="false"
             class="flex cursor-pointer items-center rounded-md border border-border px-2 py-1 text-foreground-secondary transition-colors hover:border-border-strong hover:text-foreground lg:hidden"
         >
-            <span class="nav-toggle-open w-5 justify-center text-xl leading-none text-accent not-[.hidden]:inline-flex">☰</span><span class="nav-toggle-close hidden w-5 justify-center text-xl leading-none text-accent not-[.hidden]:inline-flex">✕</span>
+            <span class="nav-toggle-open w-5 justify-center text-xl leading-none text-accent not-[.hidden]:inline-flex">☰</span>
+            <span class="nav-toggle-close hidden w-5 justify-center text-xl leading-none text-accent not-[.hidden]:inline-flex">✕</span>
         </button>
 
         {/*  the collapsible navigation panel: a horizontal in-line nav from the
@@ -72,7 +73,7 @@ const current = Astro.url.pathname.replace(/\/*$/, "/")
              via the `data-open` attribute.  */}
         <div
             id="nav-menu"
-            class="link-plain nav-menu-panel absolute right-6 top-full hidden w-auto flex-col items-end gap-y-1.5 rounded-md rounded-t-none border border-border/60 p-4 shadow-lg data-[open]:flex lg:static lg:top-auto lg:flex lg:flex-1 lg:flex-row lg:items-center lg:justify-between lg:gap-x-5 lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none"
+            class="link-plain nav-menu-panel absolute right-6 top-full hidden w-auto flex-col items-end gap-y-1.5 rounded-md rounded-t-none border border-border/60 p-4 shadow-lg data-[open]:flex lg:static lg:top-auto lg:flex lg:flex-1 lg:flex-row lg:items-center lg:justify-between lg:gap-x-5 lg:rounded-none lg:border-0 lg:p-0 lg:shadow-none"
         >
             <nav aria-label={t("Hauptnavigation", "Main navigation")} class="flex min-w-0 flex-col flex-wrap items-end gap-x-4 gap-y-1 font-sans text-base font-normal lg:flex-row lg:items-center lg:gap-x-2.5 xl:gap-x-3">
                 {/*  the SEA logo is the label of the home entry, set apart from
@@ -124,6 +125,8 @@ const current = Astro.url.pathname.replace(/\/*$/, "/")
         const btn  = document.getElementById("nav-toggle")
         const menu = document.getElementById("nav-menu")
         if (!btn || !menu) return
+
+        /*  open/close the collapsed nav panel and swap the toggle icon  */
         const setOpen = function (open) {
             menu.toggleAttribute("data-open", open)
             btn.setAttribute("aria-expanded", open ? "true" : "false")
@@ -143,6 +146,8 @@ const current = Astro.url.pathname.replace(/\/*$/, "/")
             if (toggle.tagName === "BUTTON")
                 toggle.setAttribute("aria-expanded", open ? "true" : "false")
         }
+
+        /*  close all navigation groups, optionally except a given one  */
         const closeGroups = function (except) {
             groups.forEach(function (group) {
                 if (group !== except)

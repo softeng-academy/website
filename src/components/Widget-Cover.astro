@@ -25,7 +25,7 @@ const { id } = Astro.props
 <section id={id} class="relative isolate mb-[clamp(3rem,7vw,6.5rem)] bg-brown-3xl text-brown-3xl sm:mb-[calc(clamp(3rem,7vw,6.5rem)+2.25rem)]">
     <Swing edge="bottom" class="absolute inset-x-0 top-full -mt-px h-[clamp(1.5rem,5vw,4.5rem)] w-full"/>
 
-    {/*  the bottom padding has to exceed the 40px extent of the card shadow, as the swing covers the rest  */}
+    {/*  the bottom padding has to exceed the extent of the picture shadow, as the swing covers the rest  */}
     <div class="sea-container grid items-center gap-x-16 gap-y-10 pb-12 pt-28 ribbon:min-h-[calc(var(--ribbon-height)+1.5rem)] lg:grid-cols-[1fr_calc(var(--ribbon-width)+2*var(--ribbon-offset))] lg:items-start lg:gap-x-10 lg:pt-32">
         <div class="cover-stagger text-white ribbon:max-lg:pr-[calc(var(--ribbon-width)+var(--ribbon-offset)+1.5rem)]">
             <slot/>
@@ -71,19 +71,9 @@ const { id } = Astro.props
         color: #FFFFFF;
     }
 
-    /*  a picture on the cover sits on its own white canvas, and a hand-written
-        note is set in white, or in dark brown on such a canvas  */
-    .cover-card {
-        border-radius: 1rem;
-        background: #FFFFFF;
-        padding: 1rem;
-        box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.25);
-    }
+    /*  a hand-written note on the cover is set in white  */
     .cover-aside .sea-note {
         color: #FFFFFF;
-    }
-    .cover-card .sea-note {
-        color: var(--brown-3xd);
     }
 </style>
 

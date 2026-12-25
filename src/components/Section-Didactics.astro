@@ -15,7 +15,7 @@ import SwingBand                                        from "./Widget-Swing-Ban
 import SectionHead                                      from "./Widget-Section-Head.astro"
 import T                                                from "./Widget-Lang.astro"
 import { challenges, thesisParts, thesisSteps, blocks } from "../data/didactics.ts"
-import imgAudience                                      from "../assets/audience.png"
+import imgEmotion                                       from "../assets/emotion.png"
 import { useLang }                                      from "../data/i18n.ts"
 
 const { lang, t } = useLang(Astro)
@@ -23,6 +23,13 @@ const { lang, t } = useLang(Astro)
 /*  the quotation marks of the page language  */
 const quoteOpen  = t("„", "“")
 const quoteClose = t("“", "”")
+
+/*  the composition of a lecture: the knowledge, followed by all the emotional parts  */
+const [ knowledge, ...emotions ] = thesisParts[lang]
+const thesisGroups = [
+    { title: undefined,                  parts: [ knowledge ] },
+    { title: t("Emotionen", "Emotions"), parts: emotions      }
+]
 ---
 <section id="challenges" class="sea-section">
     <SectionHead>
@@ -60,7 +67,7 @@ const quoteClose = t("“", "”")
                 recognized as a component and not as an HTML element  */
             const Icon = challenge.icon
             return (
-                <div class="sea-card" data-reveal={i % 2 === 0 ? "right" : "left"}>
+                <div class="sea-card sea-card-aligned" data-reveal={i % 2 === 0 ? "right" : "left"}>
                     <h3 class="sea-card-head flex items-center gap-2">
                         <Icon class="h-5 w-5 shrink-0" stroke-width={1}/>
                         {challenge.title}
@@ -72,8 +79,9 @@ const quoteClose = t("“", "”")
     </div>
 </section>
 
-<section id="thesis" class="sea-section sea-band">
-    <SwingBand/>
+{/*  the enlarged top padding keeps the annotation within the swing of the band  */}
+<section id="thesis" class="sea-section sea-band sm:pt-16">
+    <SwingBand flip/>
 
     <SectionHead>
         <T lang="de">Die zentrale <span class="text-accent">These</span></T>
@@ -91,53 +99,73 @@ const quoteClose = t("“", "”")
             </T>
         </Fragment>
         <Fragment slot="lead">
-            <T lang="de">
-                Eine gute Vorlesung besteht nur zu 40&nbsp;% aus <b>Wissen</b>. Den Rest machen <b>Eindruck</b>
-                und <b>Einbindung</b> aus &mdash; denn Menschen vergessen, was man gesagt hat, aber nie, wie
-                sie sich dabei gefühlt haben.
-            </T>
-            <T lang="en">
-                A good lecture consists of only 40% <b>knowledge</b>. The rest is made up of <b>impression</b>
-                and <b>involvement</b> &mdash; because people forget what was said, but never how
-                they felt about it.
-            </T>
+            {/*  as narrow as the derivation below, to stay clear of the figure  */}
+            <span class="mx-auto block max-w-xl">
+                <T lang="de">
+                    Eine gute Vorlesung besteht nur zu 40&nbsp;% aus <b>Wissen</b>. Den Rest machen <b>Eindruck</b>
+                    und <b>Einbindung</b> aus &mdash; denn Menschen vergessen, was man gesagt hat, aber nie, wie
+                    sie sich dabei gefühlt haben.
+                </T>
+                <T lang="en">
+                    A good lecture consists of only 40% <b>knowledge</b>. The rest is made up of <b>impression</b>
+                    and <b>involvement</b> &mdash; because people forget what was said, but never how
+                    they felt about it.
+                </T>
+            </span>
         </Fragment>
     </SectionHead>
 
-    {/*  the derivation of the thesis  */}
-    <dl class="mx-auto mt-10 grid max-w-xl grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-lg" data-reveal>
-        {thesisSteps[lang].map((step) =>
-            <>
-                <dt class="font-display font-bold text-brown-3xd">{step.whole}</dt>
-                <dd class="flex gap-3"><span aria-hidden="true">=</span> {step.parts}</dd>
-            </>
-        )}
-    </dl>
+    {/*  the derivation of the thesis, with the figure on its right side
+         standing on the top edge of the composition below  */}
+    <div class="relative mt-5">
+        <dl class="mx-auto grid max-w-xl grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-lg" data-reveal>
+            {thesisSteps[lang].map((step) =>
+                <>
+                    <dt class="font-display font-bold text-brown-3xd">{step.whole}</dt>
+                    <dd class="flex gap-3"><span aria-hidden="true">=</span> {step.parts}</dd>
+                </>
+            )}
+        </dl>
+        <Image src={imgEmotion} alt={t("Eine herzlich lächelnde Frau mit einer Tasse in der Hand", "A warmly smiling woman with a mug in her hand")} widths={[ 300, 600, 900 ]} sizes="(min-width: 64rem) 11rem, (min-width: 48rem) 10rem, 60vw" class="pointer-events-none mx-auto -mb-12 mt-8 h-auto w-3/5 max-w-60 md:absolute md:-bottom-12 md:right-0 md:-z-1 md:m-0 md:w-40 lg:-bottom-8 lg:w-44" data-reveal/>
+    </div>
 
     {/*  the resulting composition of a lecture, with each part as wide as
-         its share (but never narrower than its label)  */}
-    <ul class="thesis mt-8 flex flex-col gap-1.5 lg:flex-row" data-reveal>
-        {thesisParts[lang].map((part) =>
-            <li style={`--share: ${part.share}`} class:list={[ "px-4 py-3", part.tile ]}>
-                <span class="block font-display text-3xl font-bold tracking-tight">{part.share}{t("\u00A0%", "%")}</span>
-                <span class="leading-tight">{part.label}</span>
+         its share (but never narrower than its label), and with the emotional
+         parts enclosed by a titled, dotted box  */}
+    <ul class="mt-12 flex flex-col gap-x-5 gap-y-8 lg:flex-row" data-reveal>
+        {thesisGroups.map((group) =>
+            <li class:list={[ "relative", group.title !== undefined ? "thesis-box" : "thesis-rest" ]}>
+                {group.title !== undefined && (
+                    <>
+                        <div class="pointer-events-none absolute -inset-x-2.5 -bottom-2.5 -top-4 rounded-2xl border-2 border-dotted border-brown" aria-hidden="true"/>
+                        <p class="absolute -top-4 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-brown-9xl px-2 font-display font-bold leading-none text-brown">{group.title}</p>
+                    </>
+                )}
+                <ul class="thesis flex h-full flex-col gap-1.5 lg:flex-row">
+                    {group.parts.map((part) =>
+                        <li style={`--share: ${part.share}`} class:list={[ "px-4 py-3", part.tile ]}>
+                            <span class="block font-display text-3xl font-bold tracking-tight">{part.share}{t("\u00A0%", "%")}</span>
+                            <span class="leading-tight">{part.label}</span>
+                        </li>
+                    )}
+                </ul>
             </li>
         )}
     </ul>
 
-    <div class="mt-10 grid gap-6 sm:grid-cols-2" data-reveal>
+    <div class="mt-10 grid justify-center gap-x-12 gap-y-6 text-balance sm:grid-cols-[repeat(2,minmax(0,18rem))]" data-reveal>
         <figure>
             <blockquote class="sea-quote text-xl text-brown-3xd" lang="en">
                 {quoteOpen}I learned that people will forget what you said, people will forget what you did, but
                 people will never forget how you made them feel.{quoteClose}
             </blockquote>
-            <figcaption class="mt-1 font-edge text-sm text-foreground-muted">&ndash; Maya Angelou</figcaption>
+            <figcaption class="mt-1 font-edge text-sm text-accent">&mdash; Maya Angelou</figcaption>
         </figure>
         <figure>
             <blockquote class="sea-quote text-xl text-brown-3xd" lang="en">
                 {quoteOpen}Tell me and I forget. Teach me and I remember. Involve me and I learn.{quoteClose}
             </blockquote>
-            <figcaption class="mt-1 font-edge text-sm text-foreground-muted">&ndash; Benjamin Franklin</figcaption>
+            <figcaption class="mt-1 font-edge text-sm text-accent">&mdash; Benjamin Franklin</figcaption>
         </figure>
     </div>
 </section>
@@ -172,20 +200,17 @@ const quoteClose = t("“", "”")
         </Fragment>
     </SectionHead>
 
-    <div class="relative mt-12">
-        <div class="grid gap-2 sm:grid-cols-3 lg:w-[76%]" data-reveal-children>
-            {blocks.map((column) =>
-                <ul class="grid gap-2" lang="en">
-                    {column.items.map((item) =>
-                        <li class:list={[ "flex min-h-20 items-center justify-between gap-3 px-4 py-3", column.tile ]}>
-                            <span class="font-display text-lg font-semibold leading-tight">{item.label}</span>
-                            <span class="block-icon" aria-hidden="true" style={`--icon: url("/assets/icons/${item.icon}.svg")`}></span>
-                        </li>
-                    )}
-                </ul>
-            )}
-        </div>
-        <Image src={imgAudience} alt={t("Ein Mann in Rückenansicht mit weit ausgebreiteten Armen", "A man seen from behind with his arms spread wide")} widths={[ 400, 782 ]} sizes="(min-width: 64rem) 22rem, 80vw" class="pointer-events-none mx-auto mt-8 h-auto w-4/5 lg:absolute lg:-right-10 lg:bottom-0 lg:mt-0 lg:w-[34%]"/>
+    <div class="mt-12 grid gap-2 sm:grid-cols-3" data-reveal-children>
+        {blocks.map((column) =>
+            <ul class="grid gap-2" lang="en">
+                {column.items.map((item) =>
+                    <li class:list={[ "flex min-h-20 items-center justify-between gap-3 px-4 py-3", column.tile ]}>
+                        <span class="font-display text-lg font-semibold leading-tight">{item.label}</span>
+                        <span class="block-icon" aria-hidden="true" style={`--icon: url("/assets/icons/${item.icon}.svg")`}></span>
+                    </li>
+                )}
+            </ul>
+        )}
     </div>
 </section>
 
@@ -195,6 +220,15 @@ const quoteClose = t("“", "”")
         .thesis li {
             flex: var(--share) 1 0;
             min-width: 9rem;
+        }
+
+        /*  the box is wide enough to keep its largest part visibly larger  */
+        .thesis-box {
+            flex: none;
+            width: 40rem;
+        }
+        .thesis-rest {
+            flex: 1;
         }
     }
 

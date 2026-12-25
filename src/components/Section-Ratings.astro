@@ -8,6 +8,7 @@
 /*  "Ratings" section: the overall ratings of the last official TUM
     evaluations of the lecture SEIP, one stat tile per semester.  */
 
+import SwingBand   from "./Widget-Swing-Band.astro"
 import SectionHead from "./Widget-Section-Head.astro"
 import T           from "./Widget-Lang.astro"
 import { ratings } from "../data/voices.ts"
@@ -22,22 +23,12 @@ const tiles = [ "sea-tile-dark", "sea-tile-base", "sea-tile-light" ]
 const num = (value: number, digits = 0) =>
     value.toLocaleString(lang, { minimumFractionDigits: digits })
 ---
-<section id="ratings" class="sea-section">
+<section id="ratings" class="sea-section sea-band">
+    <SwingBand/>
+
     <SectionHead>
         <T lang="de">So <span class="text-accent">bewerten</span> uns die Studierenden</T>
         <T lang="en">How the Students <span class="text-accent">Rate</span> Us</T>
-        <Fragment slot="note">
-            <T lang="de">
-                Schulnoten:<br/>
-                1 ist<br/>
-                sehr gut!
-            </T>
-            <T lang="en">
-                German grades:<br/>
-                1 is<br/>
-                very good!
-            </T>
-        </Fragment>
         <Fragment slot="lead">
             <T lang="de">
                 Die Technische Universität München (TUM) evaluiert ihre Lehrveranstaltungen jedes Semester. Die

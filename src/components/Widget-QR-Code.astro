@@ -23,9 +23,9 @@ const { class: className = "h-16 w-16" } = Astro.props
 const { t }                              = useLang(Astro)
 
 /*  one horizontal stroke per run of dark modules in a row  */
-const quiet   = 4
-const modules = QRCode.create(site.url, { errorCorrectionLevel: "M" }).modules
-const size    = modules.size
+const quiet          = 4
+const modules        = QRCode.create(site.url, { errorCorrectionLevel: "M" }).modules
+const size           = modules.size
 const runs: string[] = []
 for (let y = 0; y < size; y++) {
     let start = -1

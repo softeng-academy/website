@@ -67,7 +67,7 @@
     :root { --ribbon-width: 11.5rem; }
 }
 
-/*  Tailwind theme bridge —expose tokens as utilities (bg-*, text-*, …)  */
+/*  Tailwind theme bridge — expose tokens as utilities (bg-*, text-*, …)  */
 @theme inline {
     /*  from here upwards the SEA ribbon hangs at the top right of every page  */
     --breakpoint-ribbon:          48rem;
@@ -177,6 +177,12 @@
 /*  header strip of a framed content card  */
 @utility sea-card-head {
     @apply border-b border-border bg-brown-9xl px-4 py-2 font-display text-lg text-brown-3xd sm:px-5;
+}
+
+/*  framed content card in a grid of cards: its header strip and its body share
+    the row tracks of the grid, so all headers of a card row are equally high  */
+@utility sea-card-aligned {
+    @apply row-span-2 grid grid-rows-subgrid gap-y-0;
 }
 
 /*  the three solid tiles: dark, base, and light brown  */
@@ -319,6 +325,11 @@ b, strong {
 :focus-visible {
     outline: 2px solid var(--ring);
     outline-offset: 2px;
+}
+
+/*  on the brown page cover the regular focus ring would be invisible  */
+:is(.cover-stagger, .cover-aside) :focus-visible {
+    outline-color: var(--brown-5xd);
 }
 
 /*  unfoldable details share one summary look: a brand-colored caret label  */
