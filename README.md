@@ -5,10 +5,6 @@ Software Engineering Academy (SEA) Website
 Static website of the *SEA Software Engineering Academy gGmbH*, based on
 [Astro](https://astro.build) and [Tailwind CSS](https://tailwindcss.com).
 
-Its skeleton (header with pull-down navigation, sections, scroll reveal,
-modals, footer) is derived from the website of [ASE](https://ase.tools).
-Its theme is the SEA corporate design: SEA colors, SEA fonts, and the SEA swing.
-
 Usage
 -----
 
@@ -34,30 +30,4 @@ Structure
 - `src/fonts/`: WOFF2 subsets of the SEA fonts
 - `src/assets/`: the images, optimized at build time
 - `public/assets/`: the logos and icons, served as they are
-
-Languages
----------
-
-- The site is bilingual: German is served from `/de/`, English from `/en/`,
-  each under route paths of its own (see `routes` in `src/data/i18n.ts`).
-- Every component picks its text via `useLang(Astro)`: `t(de, en)` for
-  strings and `href(path)` for internal links, which are always given as
-  German route paths without the `/de` prefix.
-- Whole blocks of markup are given once per language, as the sibling
-  elements `<T lang="de">` and `<T lang="en">` of `Widget-Lang.astro`.
-- The header carries the language switch, which stores the choice in the
-  `localStorage` key `sea-lang`.
-- The root `/` redirects to `/de/` or `/en/`: the stored choice wins, else
-  the first German or English entry of the browser languages, else English
-  (see the inline script in `src/pages/index.astro`). All other pages are
-  served as requested, without any redirect.
-
-Theme
------
-
-- `Widget-Swing.astro` draws the SEA swing.
-- `Widget-Cover.astro` lays out a page cover: a full-width brown panel,
-  bounded by the horizontal swing along its bottom edge.
-- `Widget-Swing-Band.astro` lays a full-bleed band behind a section, bounded
-  by the horizontal swing.
 
