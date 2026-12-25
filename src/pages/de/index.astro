@@ -5,13 +5,14 @@
 **  Licensed under Apache 2.0 <https://spdx.org/licenses/Apache-2.0>
 */
 
-/*  the landing page: the hero, the portfolio of the academy, and the
-    voices of the participants, from which the site header leads on
-    into the individual content pages.  */
+/*  the landing page: the hero, the slider introducing ASE, the portfolio
+    of the academy, and the voices of the participants, from which the
+    site header leads on into the individual content pages.  */
 
 import { Image }        from "astro:assets"
 import BaseLayout       from "../../layouts/BaseLayout.astro"
 import Hero             from "../../components/Section-Title.astro"
+import SectionASE       from "../../components/Section-ASE.astro"
 import SectionPortfolio from "../../components/Section-Portfolio.astro"
 import SectionVoices    from "../../components/Section-Voices.astro"
 import T                from "../../components/Widget-Lang.astro"
@@ -23,6 +24,7 @@ const { t } = useLang(Astro)
 ---
 <BaseLayout>
     <Hero/>
+    <SectionASE/>
     <SectionPortfolio/>
     <SectionVoices voices={voicesHome}>
         <T lang="de">Stimmen der <span class="text-accent">Teilnehmer</span></T>

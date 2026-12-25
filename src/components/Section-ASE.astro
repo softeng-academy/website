@@ -1,0 +1,368 @@
+---
+/*
+**  Software Engineering Academy (SEA) Website
+**  Copyright (c) 2025-2026 Dr. Ralf S. Engelschall <rse@engelschall.com>
+**  Licensed under Apache 2.0 <https://spdx.org/licenses/Apache-2.0>
+*/
+
+/*  "ASE" section: a second hero, introducing Agentic Software Engineering (ASE)
+    as a slider on a full-bleed light brown band. The slides are based on the ASE
+    flyer and presentation: a title, and one collage of screenshots per topic.  */
+
+import type { ImageMetadata } from "astro"
+import { Image, getImage }    from "astro:assets"
+import SwingBand              from "./Widget-Swing-Band.astro"
+import T                      from "./Widget-Lang.astro"
+import { useLang }            from "../data/i18n.ts"
+import imgTUI                 from "../assets/ase-tui.png"
+import imgBoard               from "../assets/ase.png"
+import imgAgents              from "../assets/ase-agents.png"
+import imgStats               from "../assets/ase-stats.png"
+import imgPipeline            from "../assets/ase-pipeline.png"
+import imgGrilling            from "../assets/ase-grilling.png"
+import imgSpecSource          from "../assets/ase-spec-source.png"
+import imgSpecRendering       from "../assets/ase-spec-rendering.png"
+import imgSkillCommand        from "../assets/ase-skill-command.png"
+import imgTaskContent         from "../assets/ase-task-content.png"
+import imgModes               from "../assets/ase-modes.png"
+import imgTaskEditor          from "../assets/ase-task-editor.png"
+import imgAgentGraph          from "../assets/ase-agent-graph.png"
+import imgSketchCanvas        from "../assets/ase-sketch-canvas.png"
+import imgSketchAgent         from "../assets/ase-sketch-agent.png"
+import imgSketchDiagram       from "../assets/ase-sketch-diagram.png"
+import imgManpages            from "../assets/ase-manpages.png"
+import imgSkillFind           from "../assets/ase-skill-find.png"
+import imgSkillCompose        from "../assets/ase-skill-compose.png"
+import {
+    Swiper,
+    SwiperWrapper,
+    SwiperSlide,
+    SwiperButtonPrev,
+    SwiperButtonNext,
+    SwiperPagination
+}                             from "astro-swiper"
+
+/*  a screenshot and a label of a collage, both positioned
+    in percent of the width and height of the flyer slide  */
+interface Shot {
+    image: ImageMetadata
+    alt:   string
+    x:     number
+    y:     number
+    width: number
+}
+interface Label {
+    text:   string    /*  the light first part                      */
+    strong: string    /*  the bold second part                      */
+    x:      number
+    y:      number
+    stack?: boolean   /*  set the two parts on lines of their own   */
+    right?: boolean   /*  let the label end (not start) at its "x"  */
+}
+interface Topic {
+    title:    string
+    subtitle: string
+    shots:    Shot[]
+    labels:   Label[]
+    points?:  { mode: string, text: string }[]  /*  bullet points left of the shots  */
+}
+
+const { t, href } = useLang(Astro)
+
+/*  the topics, in display order  */
+const topics: Topic[] = [
+    { title:    t("Erweiterte Betriebsmodi", "Advanced Operation Modes"),
+      subtitle: t("Für jede Aufgabe der passende Gang", "Pick the Gear That Fits the Task at Hand"),
+      shots:    [
+          { image: imgModes, x: 44.50, y: 20.20, width: 51.00,
+            alt:   t("Die Betriebsmodi von ASE: Direct Mode, Task Mode und Sync Mode",
+                "The operation modes of ASE: Direct Mode, Task Mode, and Sync Mode") }
+      ],
+      labels:   [],
+      points:   [
+          { mode: "Direct Mode", text: t("ändert Artefakte ad hoc", "edits artifacts ad hoc") },
+          { mode: "Task Mode",   text: t("folgt einem Aufgabenplan", "follows a task plan") },
+          { mode: "Sync Mode",   text: t("gleicht Spec und Code ab", "aligns spec and code") }
+      ] },
+    { title:    t("Agentische Entwicklungs-Pipelines", "Agentic Development Pipelines"),
+      subtitle: t("Enge Zusammenarbeit von Menschen und Agenten", "Close Cooperation of Humans and Agents"),
+      shots:    [
+          { image: imgTUI,      x: 4.54,  y: 20.17, width: 34.89,
+            alt:   t("Das Task Board von ASE im Terminal", "The Task Board of ASE in the terminal") },
+          { image: imgBoard,    x: 21.44, y: 28.24, width: 34.89,
+            alt:   t("Das Task Board von ASE im Browser", "The Task Board of ASE in the browser") },
+          { image: imgAgents,   x: 39.42, y: 36.21, width: 35.00,
+            alt:   t("Die Agenten von ASE mit ihren Protokollen", "The agents of ASE with their logs") },
+          { image: imgPipeline, x: 4.44,  y: 73.27, width: 26.38,
+            alt:   t("Die Pipeline von ASE, von der Planung bis zur Integration",
+                "The pipeline of ASE, from planning to integration") },
+          { image: imgStats,    x: 60.61, y: 43.53, width: 34.83,
+            alt:   t("Die Statistiken von ASE zu Aufgaben, Zeit, Token und Kosten",
+                "The statistics of ASE on tasks, time, tokens, and costs") }
+      ],
+      labels:   [
+          { text: t("Aufgaben", "Task"),            strong: t("steuern", "States"),           x: 41.6, y: 22.1 },
+          { text: t("Agenten", "Agent"),            strong: t("beobachten", "Observability"), x: 58.2, y: 29.3 },
+          { text: t("Nutzung", "Usage"),            strong: t("erfassen", "Tracking"),        x: 75.9, y: 36.6 },
+          { text: t("Ingenieure &", "Engineers &"), strong: t("Agenten", "Agents"),           x: 32.5, y: 89.5 }
+      ] },
+    { title:    t("Aufgaben und Agenten im Blick", "Tasks and Agents at a Glance"),
+      subtitle: t("Pläne gemeinsam verfeinern, Agenten autonom arbeiten lassen",
+          "Refine Plans Together, Let Agents Work Autonomously"),
+      shots:    [
+          { image: imgTaskEditor, x: 4.54,  y: 20.20, width: 54.00,
+            alt:   t("Der Plan einer Aufgabe, daneben der Chat mit dem Agenten",
+                "The plan of a task, next to it the chat with the agent") },
+          { image: imgAgentGraph, x: 53.50, y: 35.40, width: 42.00,
+            alt:   t("Der Graph der Agenten und Zustände von ASE", "The graph of the agents and states of ASE") }
+      ],
+      labels:   [
+          { text: t("Pläne", "Plan"),    strong: t("verfeinern", "Refinement"),       x: 4.9,  y: 89.5 },
+          { text: t("Agenten", "Agent"), strong: t("orchestrieren", "Orchestration"), x: 60.2, y: 28.5 }
+      ] },
+    { title:    t("Gemeinsames Skizzieren", "Context Sketching"),
+      subtitle: t("Komplexe Aspekte zeichnen statt beschreiben", "Draw Complex Aspects Instead of Describing Them"),
+      shots:    [
+          { image: imgSketchCanvas,  x: 4.54,  y: 20.20, width: 48.00,
+            alt:   t("Eine handgezeichnete Skizze in SketchBook", "A hand-drawn sketch in SketchBook") },
+          { image: imgSketchAgent,   x: 25.00, y: 57.00, width: 40.00,
+            alt:   t("Der Agent beschreibt die Skizze in eigenen Worten", "The agent describes the sketch in its own words") },
+          { image: imgSketchDiagram, x: 57.50, y: 38.00, width: 38.00,
+            alt:   t("Das aus der Skizze erzeugte Diagramm", "The diagram generated from the sketch") }
+      ],
+      labels:   [
+          { text: t("Konzepte", "Concept"),  strong: t("skizzieren", "Sketching"),    x: 57.9, y: 24.5, stack: true },
+          { text: t("Skizzen", "Sketch"),    strong: t("verstehen", "Understanding"), x: 4.9,  y: 84.2, stack: true },
+          { text: t("Diagramme", "Diagram"), strong: t("erzeugen", "Generation"),     x: 67.0, y: 75.0, stack: true }
+      ] },
+    { title:    t("Agentisches Spec-Driven Development","Agentic Spec-Driven Development"),
+      subtitle: t("Spezifikationen für Menschen und Agenten", "Specifications for Humans and Agents"),
+      shots:    [
+          { image: imgSpecRendering, x: 62.19, y: 29.26, width: 33.28,
+            alt:   t("Eine gerenderte Spezifikation mit Diagrammen und Tabellen",
+                "A rendered specification with diagrams and tables") },
+          { image: imgGrilling,      x: 4.53,  y: 19.22, width: 42.70,
+            alt:   t("ASE befragt den Entwickler zu den offenen Punkten einer Aufgabe",
+                "ASE interviews the developer about the open points of a task") },
+          { image: imgSpecSource,    x: 30.19, y: 46.41, width: 34.21,
+            alt:   t("Der Markdown-Quelltext einer Spezifikation", "The Markdown source of a specification") }
+      ],
+      labels:   [
+          { text: t("Aufgaben", "Task"),              strong: t("hinterfragen", "Grilling"), x: 4.9,  y: 84.2, stack: true },
+          { text: t("Spezifikation", "Specification"), strong: t("modellieren", "Modeling"), x: 47.9, y: 33.8, stack: true },
+          { text: t("Spezifikation", "Specification"), strong: t("rendern", "Rendering"),    x: 65.4, y: 17.6, stack: true }
+      ] },
+    { title:    t("Verbesserungen am Agent Harness", "Agent Harness Improvements"),
+      subtitle: t("Tiefe, optionale Integration in die Oberfläche von Claude Code", "Deep Optional Claude Code UI Integration"),
+      shots:    [
+          { image: imgSkillCommand, x: 4.27,  y: 20.17, width: 77.07,
+            alt:   t("Die Eingabehilfe von ASE für ein Skill-Kommando", "The input assistance of ASE for a skill command") },
+          { image: imgTaskContent,  x: 37.33, y: 35.44, width: 58.40,
+            alt:   t("Der Inhalt einer Aufgabe, eingebettet in Claude Code", "The content of a task, embedded into Claude Code") }
+      ],
+      labels:   [
+          { text: t("Skill-Kommandos", "Skill Command"), strong: t("inline verfassen", "Inline Crafting"),
+            x: 4.7,  y: 57.0, stack: true },
+          { text: t("Aufgaben-Inhalte", "Task Content"), strong: t("inline beobachten", "Inline Observability"),
+            x: 35.0, y: 84.2, stack: true, right: true }
+      ] },
+    { title:    t("Hilfe direkt zur Hand", "Help at Your Fingertips"),
+      subtitle: t("Den richtigen Skill finden, verstehen und aufrufen", "Find, Understand, and Invoke the Right Skill"),
+      shots:    [
+          { image: imgManpages,     x: 4.54,  y: 20.20, width: 46.00,
+            alt:   t("Der Katalog der Skills und Kommandos von ASE", "The catalog of the skills and commands of ASE") },
+          { image: imgSkillFind,    x: 47.50, y: 27.50, width: 48.00,
+            alt:   t("ASE schlägt zu einer Absicht den passenden Skill vor", "ASE proposes the matching skill for an intention") },
+          { image: imgSkillCompose, x: 28.50, y: 58.50, width: 45.00,
+            alt:   t("ASE stellt die Optionen eines Skills zusammen", "ASE composes the options of a skill") }
+      ],
+      labels:   [
+          { text: "Skill", strong: t("finden", "Intention"),         x: 52.0, y: 20.7 },
+          { text: "Skill", strong: t("nachschlagen", "Lookup"),      x: 4.9,  y: 81.5, stack: true },
+          { text: "Skill", strong: t("zusammenstellen", "Crafting"), x: 75.5, y: 81.5, stack: true }
+      ] }
+]
+
+/*  the enlarged variants of the screenshots, shown in the image modal  */
+const large = new Map<ImageMetadata, string>()
+for (const { image } of topics.flatMap((topic) => topic.shots))
+    large.set(image, (await getImage({ src: image, width: image.width })).src)
+
+/*  the area of the flyer slide covered by the collage, in percent of the slide  */
+const area = { x: 4.2, y: 19.0, width: 91.6, height: 76.2 }
+const left = (x: number) => `${((x - area.x) / area.width  * 100).toFixed(2)}%`
+const top  = (y: number) => `${((y - area.y) / area.height * 100).toFixed(2)}%`
+---
+<section id="ase" class="sea-section sea-band pt-7 pb-3" aria-label="Agentic Software Engineering (ASE)">
+    <SwingBand/>
+
+    <div data-reveal>
+        <Swiper
+            class="ase-slider"
+            options={{
+                slidesPerView: 1,
+                spaceBetween:  48,
+                loop:          true,
+                autoplay:      { delay: 8000, disableOnInteraction: false, pauseOnMouseEnter: true },
+                navigation:    { prevEl: ".ase-prev", nextEl: ".ase-next" },
+                pagination:    { el: ".ase-pagination", clickable: true },
+                a11y:          {
+                    enabled:                 true,
+                    prevSlideMessage:        t("Vorherige Folie", "Previous slide"),
+                    nextSlideMessage:        t("Nächste Folie", "Next slide"),
+                    paginationBulletMessage: t("Zur Folie {{index}}", "Go to slide {{index}}")
+                },
+                keyboard:      { enabled: true },
+                astro:         { intersectionObserver: { controlAutoplay: true } }
+            }}
+        >
+            <SwiperWrapper>
+                {/*  the title slide  */}
+                <SwiperSlide class="ase-title text-center">
+                    <p class="mb-4 font-edge text-lg uppercase tracking-wider text-brown-3xd sm:text-xl">
+                        {t("Unser Flaggschiff-Projekt", "Our flagship project")}
+                    </p>
+                    <img src="/assets/ase-logo-brown.svg" alt="ASE" width="604" height="364" class="h-auto w-36 sm:w-56"/>
+                    <h2 class="mt-4 text-4xl font-bold sm:text-5xl lg:text-6xl">
+                        Agentic <span class="text-accent">Software Engineering</span>
+                    </h2>
+                    <p class="mt-4 max-w-xl text-balance min-[50rem]:max-w-none">
+                        {/*  one sentence per line, as nearly equally long
+                             centered lines would look like an indentation  */}
+                        <T lang="de">
+                            <b>ASE</b> verbindet Agentic AI Coding mit klassischem Software Engineering.{" "}
+                            <br class="hidden min-[50rem]:inline"/>
+                            Der KI-Agent übernimmt die wiederkehrenden Arbeitsschritte, der Mensch behält das Steuer.
+                        </T>
+                        <T lang="en">
+                            <b>ASE</b> combines Agentic AI Coding with classical Software Engineering.{" "}
+                            <br class="hidden min-[50rem]:inline"/>
+                            The AI agent takes over the recurring work steps, the human stays at the helm.
+                        </T>
+                    </p>
+                    <p class="link-plain mt-6 flex flex-wrap justify-center gap-2 max-sm:text-sm sm:gap-3">
+                        <a href="https://ase.tools" class="sea-btn sea-btn-light max-sm:px-3">{t("ase.tools besuchen", "Visit ase.tools")}</a>
+                        <a href={href("/technologie/#ase")} class="sea-btn max-sm:px-3">{t("Unsere Technologie", "Our Technology")}</a>
+                    </p>
+                </SwiperSlide>
+
+                {/*  the topic slides, narrower than the page column to limit their height  */}
+                {topics.map((topic) => (
+                    <SwiperSlide>
+                        <header class="mx-auto flex max-w-[44.5rem] items-start justify-between gap-6">
+                            <div>
+                                <h3 class="text-2xl font-bold sm:text-3xl">{topic.title}</h3>
+                                <p class="mt-1 text-lg italic leading-snug text-brown-3xd sm:text-xl">{topic.subtitle}</p>
+                            </div>
+                            <a href="https://ase.tools" class="link-plain hidden w-20 shrink-0 sm:block">
+                                <img src="/assets/ase-logo-brown.svg" alt="ase.tools" width="604" height="364" class="h-auto w-full"/>
+                            </a>
+                        </header>
+
+                        {/*  the collage scales as a whole, so its labels are sized relative
+                             to its width; on small screens they move below it instead  */}
+                        <div class="ase-collage relative mx-auto mt-3 max-w-[44.5rem]" style={`aspect-ratio: ${area.width * 16} / ${area.height * 9}`}>
+                            {topic.shots.map((shot) => (
+                                <button
+                                    type="button"
+                                    class="absolute block cursor-zoom-in shadow-xl transition-transform hover:-translate-y-0.5"
+                                    style={`left: ${left(shot.x)}; top: ${top(shot.y)}; width: ${(shot.width / area.width * 100).toFixed(2)}%`}
+                                    data-image-src={large.get(shot.image)}
+                                    data-image-label={shot.alt}
+                                    aria-label={t(`${shot.alt} vergrößern`, `Enlarge: ${shot.alt}`)}
+                                >
+                                    <Image
+                                        src={shot.image}
+                                        alt={shot.alt}
+                                        widths={[ 320, 640, 960, 1250 ]}
+                                        sizes={`(min-width: 64rem) ${Math.ceil(shot.width * 8.8)}px, ${Math.ceil(shot.width)}vw`}
+                                        class="block h-auto w-full"
+                                    />
+                                </button>
+                            ))}
+                            {topic.labels.map((label) => (
+                                <p
+                                    class:list={[ "ase-label absolute hidden whitespace-nowrap sm:block", { "-translate-x-full text-right": label.right } ]}
+                                    style={`left: ${left(label.x)}; top: ${top(label.y)}`}
+                                >
+                                    {label.text}{label.stack ? <br/> : " "}<b>{label.strong}</b>
+                                </p>
+                            ))}
+                            {topic.points && (
+                                <ul class="ase-label absolute inset-y-0 left-0 hidden list-disc flex-col justify-center gap-[1em] pl-[1.2em] sm:flex">
+                                    {topic.points.map((point) => <li>{point.mode}<br/><span class="font-sans">{point.text}</span></li>)}
+                                </ul>
+                            )}
+                        </div>
+                        <ul class:list={[ "mt-5 grid gap-1 text-brown-3xd sm:hidden", { "list-disc pl-5": topic.points } ]}>
+                            {topic.labels.map((label) => <li>{label.text} <b>{label.strong}</b></li>)}
+                            {topic.points?.map((point) => <li>{point.mode} {point.text}</li>)}
+                        </ul>
+                    </SwiperSlide>
+                ))}
+            </SwiperWrapper>
+        </Swiper>
+
+        {/*  the controls live outside the slider, so they never cover a collage  */}
+        <div class="ase-controls flex items-center justify-center gap-4">
+            <SwiperButtonPrev class="ase-prev"/>
+            <SwiperPagination class="ase-pagination flex items-center justify-center" addDefaultClass={false}/>
+            <SwiperButtonNext class="ase-next"/>
+        </div>
+    </div>
+</section>
+
+<style is:global>
+    /*  keep less distance to the next section than a regular band, but still clear its swing  */
+    #ase.sea-band {
+        margin-bottom: clamp(2rem, 6vw, 5.5rem);
+    }
+
+    /*  the slider clips its content, so leave room for the screenshot shadows  */
+    .swiper.ase-slider {
+        padding-bottom: 1.5rem;
+    }
+
+    /*  all slides are as high as the highest one, with the title centered  */
+    .ase-slider .swiper-slide {
+        height: auto;
+    }
+    .ase-slider .ase-title {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /*  the title is set tighter than the regular headings because of its large size  */
+    .ase-title h2 {
+        letter-spacing: -0.045em;
+    }
+
+    .ase-collage {
+        container-type: inline-size;
+    }
+    .ase-label {
+        color: var(--brown-3xd);
+        font-family: var(--font-display);
+        font-size: 2.6cqw;
+        line-height: 1.2;
+    }
+
+    /*  the controls, taken out of the absolute positioning of Swiper  */
+    .ase-controls {
+        --swiper-navigation-color:                   var(--brown);
+        --swiper-navigation-size:                    28px;
+        --swiper-pagination-color:                   var(--brown);
+        --swiper-pagination-bullet-inactive-color:   var(--brown);
+        --swiper-pagination-bullet-inactive-opacity: 0.35;
+    }
+    .ase-controls :is(.ase-prev, .ase-next) {
+        position: static;
+        margin: 0;
+    }
+    .ase-controls .ase-pagination {
+        width: auto;
+    }
+</style>
+
